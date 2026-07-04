@@ -4,27 +4,11 @@ export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 
-/** 音声未生成時のプレビュー用デフォルト尺（3秒） */
-export const DEFAULT_LINE_DURATION_FRAMES = FPS * 3;
+/** 音声未生成時のプレビュー用デフォルト尺 */
+export const DEFAULT_SPEECH_DURATION_SECONDS = 3;
+export const DEFAULT_SFX_DURATION_SECONDS = 1;
 
-export const SPEAKER_LABELS: Record<string, SpeakerId> = {
-  アリス: 'alice',
-  パチュリー: 'patchouli',
-};
-
-export const SFX_LABEL = 'SE';
-
-/** TSV の SE 行テキスト → public/ 以下の音声ファイル */
-export const SFX_FILES: Record<string, string> = {
-  テッテレー: 'sfx/announcement.mp3',
-  ピロリーン: 'sfx/right.mp3',
-  ドカーン: 'sfx/bomb2.mp3',
-};
-
-export const SFX_VOLUME = 0.85;
-
-/** sfx 行のプレビュー用デフォルト尺（1秒） */
-export const DEFAULT_SFX_DURATION_FRAMES = FPS * 1;
+export const SPEAKER_IDS = new Set<SpeakerId>(['alice', 'patchouli']);
 
 /** .env の環境変数名（話者ごとの ElevenLabs Voice ID） */
 export const SPEAKER_VOICE_ENV: Record<SpeakerId, string> = {
@@ -50,6 +34,9 @@ export const SPEAKER_DISPLAY: Record<
   },
 };
 
+export const BGM_VOLUME = 0.35;
+export const SFX_VOLUME = 0.85;
+
 export const SAFE_AREA = {
   top: 100,
   bottom: 100,
@@ -66,3 +53,15 @@ export const SUBTITLE_STYLE = {
     color: '#e2e8f0',
   },
 };
+
+/** 台本で参照できる音声アセット（public/ 以下の相対パス） */
+export const AUDIO_ASSETS = {
+  sfx: {
+    announcement: 'sfx/announcement.mp3',
+    right: 'sfx/right.mp3',
+    bomb: 'sfx/bomb2.mp3',
+  },
+  bgm: {
+    main: 'bgm/main.mp3',
+  },
+} as const;

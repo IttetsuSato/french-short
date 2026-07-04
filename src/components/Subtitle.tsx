@@ -1,15 +1,15 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {SAFE_AREA, SUBTITLE_STYLE} from '../lib/constants';
-import type {ScriptLine} from '../lib/types';
 
 type SubtitleProps = {
-  line: ScriptLine;
+  text: string;
+  language: 'fr' | 'ja';
 };
 
-export const Subtitle: React.FC<SubtitleProps> = ({line}) => {
+export const Subtitle: React.FC<SubtitleProps> = ({text, language}) => {
   const style =
-    line.language === 'fr' ? SUBTITLE_STYLE.french : SUBTITLE_STYLE.japanese;
+    language === 'fr' ? SUBTITLE_STYLE.french : SUBTITLE_STYLE.japanese;
 
   return (
     <AbsoluteFill
@@ -34,7 +34,7 @@ export const Subtitle: React.FC<SubtitleProps> = ({line}) => {
           whiteSpace: 'pre-wrap',
         }}
       >
-        {line.text}
+        {text}
       </div>
     </AbsoluteFill>
   );

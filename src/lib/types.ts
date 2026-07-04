@@ -1,34 +1,84 @@
 export type SpeakerId = 'alice' | 'patchouli';
 
-export type LineKind = 'dialogue' | 'sfx';
-
-export type ScriptLine = {
-  id: string;
-  kind: LineKind;
-  speakerLabel: string;
-  text: string;
-  /** dialogue のみ */
-  speaker?: SpeakerId;
-  /** dialogue のみ */
-  language?: 'fr' | 'ja';
-  /** sfx のみ — public/ 以下のパス（例: sfx/right.mp3） */
-  sfxFile?: string;
+export type ScriptStartRef = {
+  ref: 'video.start' | `${string}.start` | `${string}.end`;
+  offset?: number;
 };
 
+export type ScriptSpeechEvent = {
+  id: string;
+  type: 'speech';
+  speaker: SpeakerId;
+  text: string;
+  start: ScriptStartRef;
+};
+
+export type ScriptBgmEvent = {
+  id: string;
+  type: 'bgm';
+  file: string;
+  start: ScriptStartRef;
+};
+
+export type ScriptSfxEvent = {
+  id: string;
+  type: 'sfx';
+  file: string;
+  start: ScriptStartRef;
+};
+
+export type ScriptEvent = ScriptSpeechEvent | ScriptBgmEvent | ScriptSfxEvent;
+
+export type VideoScript = {
+  version: 1;
+  events: ScriptEvent[];
+};
+
+export type ResolvedSpeechEvent = {
+  id: string;
+  type: 'speech';
+  speaker: SpeakerId;
+  text: string;
+  language: 'fr' | 'ja';
+  startSeconds: number;
+  durationSeconds: number;
+  audioFile?: string;
+};
+
+export type ResolvedBgmEvent = {
+  id: string;
+  type: 'bgm';
+  file: string;
+  startSeconds: number;
+};
+
+export type ResolvedSfxEvent = {
+  id: string;
+  type: 'sfx';
+  file: string;
+  startSeconds: number;
+  durationSeconds: number;
+};
+
+export type ResolvedEvent =
+  | ResolvedSpeechEvent
+  | ResolvedBgmEvent
+  | ResolvedSfxEvent;
+
 export type FrenchShortProps = {
-  lines: ScriptLine[];
-  /** 各セリフの表示フレーム数（音声生成後は calculateMetadata で上書き） */
-  lineDurationsInFrames: number[];
-  /** dialogue 行のみ MP3 ファイル名。sfx 行は空文字 */
-  audioFiles: string[];
+  events: ResolvedEvent[];
+  durationInFrames: number;
 };
 
 export type VoiceoverManifest = {
   compositionId: string;
-  lines: Array<{
+  generatedAt: string;
+  sourceScript: string;
+  speeches: Array<{
     id: string;
-    kind: LineKind;
+    speaker: SpeakerId;
+    text: string;
+    language: 'fr' | 'ja';
     audioFile: string;
-    durationInSeconds: number;
   }>;
 };

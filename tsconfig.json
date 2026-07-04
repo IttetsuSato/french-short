@@ -10,8 +10,9 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true,
+    "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts"],
+  "include": ["src", "scripts", "data"],
   "exclude": ["remotion.config.ts"]
 }

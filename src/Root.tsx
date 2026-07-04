@@ -1,71 +1,95 @@
 import './index.css';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {getAudioDurationInSeconds} from '@remotion/media-utils';
-import {FrenchShort} from './compositions/FrenchShort';
-import {sampleLines} from './data/sample-script';
-import {voiceoverAudioFiles} from './data/voiceover-manifest';
-import {DEFAULT_SFX_DURATION_FRAMES, FPS, HEIGHT, WIDTH} from './lib/constants';
-import {buildDefaultDurations} from './lib/parse-tsv';
-import type {FrenchShortProps} from './lib/types';
+import {FrenchShort, secondsToFramesAtFps} from './compositions/FrenchShort';
+import {sampleScript} from './data/sample-script';
+import {speechAudioFiles} from './data/voiceover-manifest';
+import {
+  DEFAULT_SPEECH_DURATION_SECONDS,
+  FPS,
+  HEIGHT,
+  WIDTH,
+} from './lib/constants';
+import {
+  getTimelineDurationSeconds,
+  resolveTimeline,
+} from './lib/resolve-timeline';
+import type {FrenchShortProps, ResolvedEvent} from './lib/types';
 
-const defaultLineDurations = buildDefaultDurations(sampleLines);
+const buildDefaultProps = (): FrenchShortProps => {
+  const events = resolveTimeline(sampleScript, {}, {}, speechAudioFiles);
+  const durationInSeconds = getTimelineDurationSeconds(events);
 
-const resolveAudioFiles = (): string[] => {
-  if (voiceoverAudioFiles.length === sampleLines.length) {
-    return voiceoverAudioFiles;
+  return {
+    events,
+    durationInFrames: secondsToFramesAtFps(durationInSeconds),
+  };
+};
+
+const getAudioDuration = async (
+  publicPath: string,
+  fallbackSeconds: number,
+): Promise<number> => {
+  try {
+    const durationInSeconds = await getAudioDurationInSeconds(
+      staticFile(publicPath),
+    );
+
+    return Math.max(durationInSeconds, 0.1);
+  } catch {
+    return fallbackSeconds;
+  }
+};
+
+const resolveEventsWithAudio = async (
+  events: ResolvedEvent[],
+): Promise<ResolvedEvent[]> => {
+  const speechDurations: Record<string, number> = {};
+  const sfxDurations: Record<string, number> = {};
+
+  for (const event of events) {
+    if (event.type === 'speech') {
+      if (event.audioFile) {
+        speechDurations[event.id] = await getAudioDuration(
+          `voiceover/${event.audioFile}`,
+          event.durationSeconds,
+        );
+      } else {
+        speechDurations[event.id] = DEFAULT_SPEECH_DURATION_SECONDS;
+      }
+
+      continue;
+    }
+
+    if (event.type === 'sfx') {
+      sfxDurations[event.id] = await getAudioDuration(
+        event.file,
+        event.durationSeconds,
+      );
+    }
   }
 
-  return sampleLines.map(() => '');
+  return resolveTimeline(
+    sampleScript,
+    speechDurations,
+    sfxDurations,
+    speechAudioFiles,
+  );
 };
 
-export const defaultFrenchShortProps: FrenchShortProps = {
-  lines: sampleLines,
-  lineDurationsInFrames: defaultLineDurations,
-  audioFiles: resolveAudioFiles(),
-};
+export const defaultFrenchShortProps = buildDefaultProps();
 
 const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
   props,
 }) => {
-  const durations = await Promise.all(
-    props.lines.map(async (line, index) => {
-      if (line.kind === 'sfx' && line.sfxFile) {
-        try {
-          const durationInSeconds = await getAudioDurationInSeconds(
-            staticFile(line.sfxFile),
-          );
-
-          return Math.max(Math.ceil(durationInSeconds * FPS), 1);
-        } catch {
-          return props.lineDurationsInFrames[index] ?? DEFAULT_SFX_DURATION_FRAMES;
-        }
-      }
-
-      const audioFile = props.audioFiles[index];
-
-      if (!audioFile) {
-        return props.lineDurationsInFrames[index] ?? FPS * 3;
-      }
-
-      try {
-        const durationInSeconds = await getAudioDurationInSeconds(
-          staticFile(`voiceover/${audioFile}`),
-        );
-
-        return Math.max(Math.ceil(durationInSeconds * FPS), 1);
-      } catch {
-        return props.lineDurationsInFrames[index] ?? FPS * 3;
-      }
-    }),
-  );
-
-  const durationInFrames = durations.reduce((sum, value) => sum + value, 0);
+  const events = await resolveEventsWithAudio(props.events);
+  const durationInSeconds = getTimelineDurationSeconds(events);
 
   return {
-    durationInFrames,
+    durationInFrames: secondsToFramesAtFps(durationInSeconds),
     props: {
-      ...props,
-      lineDurationsInFrames: durations,
+      events,
+      durationInFrames: secondsToFramesAtFps(durationInSeconds),
     },
   };
 };
@@ -76,7 +100,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="FrenchShort"
         component={FrenchShort}
-        durationInFrames={defaultLineDurations.reduce((a, b) => a + b, 0)}
+        durationInFrames={defaultFrenchShortProps.durationInFrames}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
