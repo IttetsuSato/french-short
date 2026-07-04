@@ -1,0 +1,63 @@
+import './index.css';
+import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
+import {getAudioDurationInSeconds} from '@remotion/media-utils';
+import {FrenchShort} from './compositions/FrenchShort';
+import {sampleLines} from './data/sample-script';
+import {FPS, HEIGHT, WIDTH} from './lib/constants';
+import {buildDefaultDurations} from './lib/parse-tsv';
+import type {FrenchShortProps} from './lib/types';
+
+const defaultLineDurations = buildDefaultDurations(sampleLines.length);
+
+export const defaultFrenchShortProps: FrenchShortProps = {
+  lines: sampleLines,
+  lineDurationsInFrames: defaultLineDurations,
+  audioFiles: sampleLines.map(() => ''),
+};
+
+const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
+  props,
+}) => {
+  const durations = await Promise.all(
+    props.lines.map(async (_line, index) => {
+      const audioFile = props.audioFiles[index];
+
+      if (!audioFile) {
+        return props.lineDurationsInFrames[index] ?? FPS * 3;
+      }
+
+      const durationInSeconds = await getAudioDurationInSeconds(
+        staticFile(`voiceover/${audioFile}`),
+      );
+
+      return Math.max(Math.ceil(durationInSeconds * FPS), 1);
+    }),
+  );
+
+  const durationInFrames = durations.reduce((sum, value) => sum + value, 0);
+
+  return {
+    durationInFrames,
+    props: {
+      ...props,
+      lineDurationsInFrames: durations,
+    },
+  };
+};
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="FrenchShort"
+        component={FrenchShort}
+        durationInFrames={defaultLineDurations.reduce((a, b) => a + b, 0)}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={defaultFrenchShortProps}
+        calculateMetadata={calculateMetadata}
+      />
+    </>
+  );
+};
