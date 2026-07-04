@@ -12,6 +12,20 @@ export const SPEAKER_LABELS: Record<string, SpeakerId> = {
   パチュリー: 'patchouli',
 };
 
+export const SFX_LABEL = 'SE';
+
+/** TSV の SE 行テキスト → public/ 以下の音声ファイル */
+export const SFX_FILES: Record<string, string> = {
+  テッテレー: 'sfx/announcement.mp3',
+  ピロリーン: 'sfx/right.mp3',
+  ドカーン: 'sfx/bomb2.mp3',
+};
+
+export const SFX_VOLUME = 0.85;
+
+/** sfx 行のプレビュー用デフォルト尺（1秒） */
+export const DEFAULT_SFX_DURATION_FRAMES = FPS * 1;
+
 /** .env の環境変数名（話者ごとの ElevenLabs Voice ID） */
 export const SPEAKER_VOICE_ENV: Record<SpeakerId, string> = {
   alice: 'ELEVENLABS_VOICE_ID_ALICE',

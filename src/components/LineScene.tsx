@@ -3,19 +3,35 @@ import {AbsoluteFill, Sequence, staticFile} from 'remotion';
 import {Audio} from '@remotion/media';
 import {CharacterPanel} from './CharacterPanel';
 import {Subtitle} from './Subtitle';
-import type {ScriptLine} from '../lib/types';
+import {SFX_VOLUME} from '../lib/constants';
+import type {ScriptLine, SpeakerId} from '../lib/types';
 
 type LineSceneProps = {
   line: ScriptLine;
-  activeSpeakers: ScriptLine['speaker'][];
-  audioFile?: string;
+  activeSpeakers: SpeakerId[];
+  voiceoverFile?: string;
 };
 
 export const LineScene: React.FC<LineSceneProps> = ({
   line,
   activeSpeakers,
-  audioFile,
+  voiceoverFile,
 }) => {
+  if (line.kind === 'sfx' && line.sfxFile) {
+    return (
+      <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
+        {activeSpeakers.map((speaker) => (
+          <CharacterPanel
+            key={speaker}
+            speaker={speaker}
+            isActive={false}
+          />
+        ))}
+        <Audio src={staticFile(line.sfxFile)} volume={SFX_VOLUME} />
+      </AbsoluteFill>
+    );
+  }
+
   return (
     <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
       {activeSpeakers.map((speaker) => (
@@ -25,16 +41,18 @@ export const LineScene: React.FC<LineSceneProps> = ({
           isActive={speaker === line.speaker}
         />
       ))}
-      <Subtitle line={line} />
-      {audioFile ? <Audio src={staticFile(`voiceover/${audioFile}`)} /> : null}
+      {line.kind === 'dialogue' ? <Subtitle line={line} /> : null}
+      {voiceoverFile ? (
+        <Audio src={staticFile(`voiceover/${voiceoverFile}`)} />
+      ) : null}
     </AbsoluteFill>
   );
 };
 
 type TimedLineProps = {
   line: ScriptLine;
-  activeSpeakers: ScriptLine['speaker'][];
-  audioFile?: string;
+  activeSpeakers: SpeakerId[];
+  voiceoverFile?: string;
   from: number;
   durationInFrames: number;
 };
@@ -42,7 +60,7 @@ type TimedLineProps = {
 export const TimedLine: React.FC<TimedLineProps> = ({
   line,
   activeSpeakers,
-  audioFile,
+  voiceoverFile,
   from,
   durationInFrames,
 }) => {
@@ -51,7 +69,7 @@ export const TimedLine: React.FC<TimedLineProps> = ({
       <LineScene
         line={line}
         activeSpeakers={activeSpeakers}
-        audioFile={audioFile}
+        voiceoverFile={voiceoverFile}
       />
     </Sequence>
   );

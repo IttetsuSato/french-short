@@ -10,9 +10,13 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
 }) => {
   const activeSpeakers = useMemo(() => {
     const speakers = new Set<SpeakerId>();
+
     for (const line of lines) {
-      speakers.add(line.speaker);
+      if (line.kind === 'dialogue' && line.speaker) {
+        speakers.add(line.speaker);
+      }
     }
+
     return [...speakers];
   }, [lines]);
 
@@ -30,7 +34,7 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
             key={line.id}
             line={line}
             activeSpeakers={activeSpeakers}
-            audioFile={audioFiles[index]}
+            voiceoverFile={audioFiles[index] || undefined}
             from={from}
             durationInFrames={durationInFrames}
           />

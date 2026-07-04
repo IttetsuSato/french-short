@@ -1,4 +1,10 @@
-import {DEFAULT_LINE_DURATION_FRAMES, SPEAKER_LABELS} from './constants';
+import {
+  DEFAULT_LINE_DURATION_FRAMES,
+  DEFAULT_SFX_DURATION_FRAMES,
+  SFX_FILES,
+  SFX_LABEL,
+  SPEAKER_LABELS,
+} from './constants';
 import type {ScriptLine} from './types';
 
 const FRENCH_PATTERN = /[àâäéèêëïîôùûüçœæÀÂÄÉÈÊËÏÎÔÙÛÜÇŒÆ]/;
@@ -23,27 +29,53 @@ export const parseTsv = (raw: string): ScriptLine[] => {
     .map((line, index) => {
       const [speakerLabel, ...textParts] = line.split('\t');
       const text = textParts.join('\t').trim();
+      const id = `line-${String(index + 1).padStart(3, '0')}`;
 
       if (!speakerLabel || !text) {
         throw new Error(`Invalid TSV line at row ${index + 1}: ${line}`);
       }
 
-      const speaker = SPEAKER_LABELS[speakerLabel.trim()];
+      const label = speakerLabel.trim();
+
+      if (label === SFX_LABEL) {
+        const sfxFile = SFX_FILES[text];
+
+        if (!sfxFile) {
+          throw new Error(
+            `Unknown SFX "${text}" at row ${index + 1}. Available: ${Object.keys(SFX_FILES).join(', ')}`,
+          );
+        }
+
+        return {
+          id,
+          kind: 'sfx' as const,
+          speakerLabel: SFX_LABEL,
+          text,
+          sfxFile,
+        };
+      }
+
+      const speaker = SPEAKER_LABELS[label];
 
       if (!speaker) {
-        throw new Error(`Unknown speaker "${speakerLabel}" at row ${index + 1}`);
+        throw new Error(`Unknown speaker "${label}" at row ${index + 1}`);
       }
 
       return {
-        id: `line-${String(index + 1).padStart(3, '0')}`,
+        id,
+        kind: 'dialogue' as const,
         speaker,
-        speakerLabel: speakerLabel.trim(),
+        speakerLabel: label,
         text,
         language: detectLanguage(text),
       };
     });
 };
 
-export const buildDefaultDurations = (lineCount: number): number[] => {
-  return Array.from({length: lineCount}, () => DEFAULT_LINE_DURATION_FRAMES);
+export const buildDefaultDurations = (lines: ScriptLine[]): number[] => {
+  return lines.map((line) =>
+    line.kind === 'sfx'
+      ? DEFAULT_SFX_DURATION_FRAMES
+      : DEFAULT_LINE_DURATION_FRAMES,
+  );
 };

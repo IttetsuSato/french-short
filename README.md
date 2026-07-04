@@ -55,13 +55,16 @@ npm run render
 発言者	セリフ
 アリス	Quelle taille, s'il vous plaît ?
 アリス	サイズはどうしますか？
+SE	テッテレー
 パチュリー	Un petit.
 パチュリー	スモールで
+SE	ピロリーン
 ```
 
 - 話者: `アリス` / `パチュリー`（`src/lib/constants.ts` で定義）
+- 効果音: 話者 `SE` + 効果音名（`テッテレー` / `ピロリーン` / `ドカーン`）。`public/sfx/` の MP3 を再生
 - 音声: 話者ごとに Voice ID を設定（`ELEVENLABS_VOICE_ID_ALICE` / `ELEVENLABS_VOICE_ID_PATCHOULI`）。`eleven_multilingual_v2` によりフランス語・日本語は同一ボイスで読み上げ
-- 字幕スタイル: 言語は自動判定（フランス語 / 日本語）
+- 字幕スタイル: 言語は自動判定（フランス語 / 日本語）。`SE` 行は字幕なし
 
 
 
@@ -79,6 +82,7 @@ data/
   sample.tsv                    # サンプル台本
 public/
   voiceover/                    # 生成された MP3
+  sfx/                          # 効果音 MP3
 ```
 
 
@@ -86,7 +90,7 @@ public/
 ## 今後の拡張
 
 - [ ] 立ち絵 PNG を `public/assets/characters/` に配置
-- [ ] 効果音（テッテレー、ピロリーン等）の `Sequence` 追加
+- [x] 効果音（テッテレー、ピロリーン等）の `Sequence` 追加
 - [ ] BGM トラック
 - [ ] 口パク（`visualizeAudio` ベース）
 - [ ] Notion / LLM からの TSV 自動取り込み
