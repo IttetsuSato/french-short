@@ -3,16 +3,25 @@ import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {FrenchShort} from './compositions/FrenchShort';
 import {sampleLines} from './data/sample-script';
+import {voiceoverAudioFiles} from './data/voiceover-manifest';
 import {FPS, HEIGHT, WIDTH} from './lib/constants';
 import {buildDefaultDurations} from './lib/parse-tsv';
 import type {FrenchShortProps} from './lib/types';
 
 const defaultLineDurations = buildDefaultDurations(sampleLines.length);
 
+const resolveAudioFiles = (): string[] => {
+  if (voiceoverAudioFiles.length === sampleLines.length) {
+    return voiceoverAudioFiles;
+  }
+
+  return sampleLines.map(() => '');
+};
+
 export const defaultFrenchShortProps: FrenchShortProps = {
   lines: sampleLines,
   lineDurationsInFrames: defaultLineDurations,
-  audioFiles: sampleLines.map(() => ''),
+  audioFiles: resolveAudioFiles(),
 };
 
 const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
@@ -26,11 +35,15 @@ const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
         return props.lineDurationsInFrames[index] ?? FPS * 3;
       }
 
-      const durationInSeconds = await getAudioDurationInSeconds(
-        staticFile(`voiceover/${audioFile}`),
-      );
+      try {
+        const durationInSeconds = await getAudioDurationInSeconds(
+          staticFile(`voiceover/${audioFile}`),
+        );
 
-      return Math.max(Math.ceil(durationInSeconds * FPS), 1);
+        return Math.max(Math.ceil(durationInSeconds * FPS), 1);
+      } catch {
+        return props.lineDurationsInFrames[index] ?? FPS * 3;
+      }
     }),
   );
 

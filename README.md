@@ -33,8 +33,15 @@ npm run generate:voiceover -- data/my-script.tsv
 
 - `public/voiceover/*.mp3` — セリフごとの音声
 - `public/voiceover/manifest.json` — メタデータ
+- `src/data/voiceover-manifest.ts` — Remotion 用（自動生成）
 
-## レンダリング
+## プレビュー
+
+音声生成後、Remotion Studio で確認:
+
+```bash
+npm run dev
+```
 
 ```bash
 npm run render
