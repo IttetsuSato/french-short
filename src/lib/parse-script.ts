@@ -16,7 +16,11 @@ import type {
 } from './types';
 
 const EXPRESSION_ID_SET = new Set<string>(EXPRESSION_IDS);
-const SUBTITLE_VARIANTS = new Set<SubtitleVariant>(['question', 'answer']);
+const SUBTITLE_VARIANTS = new Set<SubtitleVariant>([
+  'question',
+  'question_anchor',
+  'answer',
+]);
 
 const isSpeakerId = (value: string): value is SpeakerId =>
   SPEAKER_IDS.has(value as SpeakerId);
@@ -99,7 +103,7 @@ const parseSubtitleEvent = (
     throw new Error(`Missing id at ${context}`);
   }
 
-  if (typeof raw.text !== 'string' || !raw.text.trim()) {
+  if (typeof raw.text !== 'string' || raw.text.length === 0) {
     throw new Error(`Missing text at ${context} (${raw.id})`);
   }
 
@@ -113,7 +117,7 @@ const parseSubtitleEvent = (
     id: raw.id,
     type: 'subtitle',
     variant: raw.variant,
-    text: raw.text.trim(),
+    text: raw.text,
     start: parseStartRef(raw.start, `${context}.start`),
     end: parseStartRef(raw.end, `${context}.end`),
   };

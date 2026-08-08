@@ -160,7 +160,6 @@ export const resolveTimeline = (
         type: 'subtitle',
         variant: event.variant,
         text: event.text,
-        language: detectLanguage(event.text),
         startSeconds,
         durationSeconds: durations.get(event.id)!,
       };

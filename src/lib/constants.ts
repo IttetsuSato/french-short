@@ -48,16 +48,35 @@ export const SUBTITLE_VARIANT_STYLE = {
     backgroundColor: '#ffffff',
     color: '#000000',
   },
+  question_anchor: {
+    backgroundColor: '#ffffff',
+    color: '#000000',
+  },
   answer: {
     backgroundColor: '#000000',
     color: '#ffffff',
   },
 } as const;
 
-export const SUBTITLE_FONT_SIZE = {
-  french: 56,
-  japanese: 44,
+export const SUBTITLE_HERO_LAYOUT = {
+  horizontalMargin: 64,
+  top: HEIGHT / 2,
+  paddingX: 40,
+  paddingY: 36,
+  borderRadius: 16,
 } as const;
+
+export const SUBTITLE_ANCHOR_LAYOUT = {
+  left: 48,
+  bottom: 400,
+  width: 480,
+  paddingX: 20,
+  paddingY: 16,
+  borderRadius: 12,
+} as const;
+
+export const SUBTITLE_FONT_SIZE = 68;
+export const SUBTITLE_ANCHOR_FONT_SIZE = 36;
 
 /** 台本で参照できる音声アセット（public/ 以下の相対パス） */
 export const AUDIO_ASSETS = {

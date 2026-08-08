@@ -94,7 +94,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 | プロパティ | 説明 |
 | --- | --- |
-| `variant` | 見た目の種類（`question` / `answer`） |
+| `variant` | 見た目の種類（`question` / `question_anchor` / `answer`） |
 | `text` | 表示テキスト |
 | `end` | 終了位置（参照 + 任意の `offset`）。形式は `start` と同じ |
 
@@ -102,10 +102,9 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 | `variant` | 見た目 |
 | --- | --- |
-| `question` | 白いボックスに黒文字 |
-| `answer` | 黒いボックスに白文字 |
-
-字幕テキストの言語（フランス語 / 日本語）はテキストから自動判定し、フォントサイズに反映します。
+| `question` | 画面中央の大きな白いボックスに黒文字（質問の紹介） |
+| `question_anchor` | 左下の小さな白いボックスに黒文字（お題として常時表示）。文言は `フランス語 /\n日本語` 形式 |
+| `answer` | 画面中央の大きな黒いボックスに白文字 |
 
 ### `expression`（表情）
 
@@ -199,23 +198,31 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "id": "subtitle_q_fr",
       "type": "subtitle",
       "variant": "question",
-      "text": "Quelle taille, s'il vous plaît ?",
+      "text": "Quelle taille, s'il vous plaît ?\n ",
       "start": {"ref": "speech_intro.start"},
       "end": {"ref": "speech_intro.end"}
     },
     {
-      "id": "subtitle_q_ja",
+      "id": "subtitle_q_both",
       "type": "subtitle",
       "variant": "question",
-      "text": "サイズはどうしますか？",
+      "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？",
       "start": {"ref": "speech_ja.start"},
       "end": {"ref": "speech_ja.end"}
+    },
+    {
+      "id": "subtitle_topic",
+      "type": "subtitle",
+      "variant": "question_anchor",
+      "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？",
+      "start": {"ref": "speech_reply.start"},
+      "end": {"ref": "speech_reply.end"}
     },
     {
       "id": "subtitle_a",
       "type": "subtitle",
       "variant": "answer",
-      "text": "Un petit.",
+      "text": "Un petit.\n ",
       "start": {"ref": "speech_reply.start"},
       "end": {"ref": "speech_reply.end"}
     },
@@ -234,7 +241,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - BGM と最初のセリフは動画開始と同時（アリスは笑顔）
 - 2 つ目のセリフは 1 つ目の終了後に開始
 - パチュリーの返答はジト目
-- 字幕は各セリフと同じ区間に、`question` / `answer` の見た目で表示
+- 字幕は `question`（紹介）→ `question_anchor`（お題）＋ `answer`（返答）で表示
+- 仏語 speech 中は `フランス語\n `（改行＋スペース）、日本語 speech 中は `フランス語\n日本語` を表示。anchor は `フランス語 /\n日本語`
 - 効果音は 1 つ目のセリフ開始から 0.2 秒後（重なり再生）
 
 ### LLM 向けルール
@@ -246,7 +254,10 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - 画面に出す文言は `subtitle` イベントとして別途出力する（`speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
 - `expression` は任意。使う場合は上表の ID のみ
-- `subtitle.variant` は `question` / `answer` のみ
+- `subtitle.variant` は `question` / `question_anchor` / `answer` のみ
+- 質問の初出は `question`、それ以降お題として残すなら `question_anchor` を使う
+- 仏語 speech に対応する字幕は `フランス語\n `（末尾は改行＋スペース）。日本語 speech に対応する字幕は `フランス語\n日本語`
+- `question_anchor` の `text` は `フランス語 /\n日本語` 形式（`/` の直後で改行）
 
 ## プロジェクト構成
 

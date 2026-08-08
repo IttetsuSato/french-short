@@ -21,11 +21,7 @@ export const SubtitleLayer: React.FC<SubtitleLayerProps> = ({
       name={event.id}
       layout="none"
     >
-      <Subtitle
-        text={event.text}
-        language={event.language}
-        variant={event.variant}
-      />
+      <Subtitle text={event.text} variant={event.variant} />
     </Sequence>
   );
 };

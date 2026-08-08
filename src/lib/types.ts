@@ -7,7 +7,7 @@ export type ScriptStartRef = {
   offset?: number;
 };
 
-export type SubtitleVariant = 'question' | 'answer';
+export type SubtitleVariant = 'question' | 'question_anchor' | 'answer';
 
 export type ScriptSpeechEvent = {
   id: string;
@@ -69,7 +69,6 @@ export type ResolvedSubtitleEvent = {
   type: 'subtitle';
   variant: SubtitleVariant;
   text: string;
-  language: 'fr' | 'ja';
   startSeconds: number;
   durationSeconds: number;
 };

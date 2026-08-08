@@ -1,19 +1,20 @@
 import React from 'react';
+import {HEIGHT} from '../../lib/constants';
+import type {SpeakerId} from '../../lib/types';
 import {Alice} from '../character/Alice';
 import {Patchouli} from '../character/Patchouli';
 import type {ExpressionId} from '../character/characterFace/face-types';
-import type {SpeakerId} from '../../lib/types';
 
 const ALICE_STYLE: React.CSSProperties = {
   position: 'absolute',
   left: 24,
-  bottom: 260,
+  bottom: HEIGHT / 2,
 };
 
 const PATCHOULI_STYLE: React.CSSProperties = {
   position: 'absolute',
   right: 24,
-  bottom: 260,
+  bottom: HEIGHT / 2,
 };
 
 type CharacterStageProps = {
