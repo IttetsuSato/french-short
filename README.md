@@ -35,7 +35,20 @@ npm run generate:voiceover -- data/my-script.json
 - `public/voiceover/manifest.json` — メタデータ
 - `src/data/voiceover-manifest.ts` — Remotion 用（自動生成）
 
+## キャラクター素材の抽出
 
+PSD（ゆっくり立ち絵）からパーツ PNG を書き出します:
+
+```bash
+npm run extract:characters
+```
+
+前提: `public/assets/characters/` に `アリスゆっくり.psd` / `パチュリーゆっくり.psd` を配置。
+
+生成物:
+
+- `public/assets/characters/alice/` — パーツ PNG・`default.png`・`manifest.json`
+- `public/assets/characters/patchouli/` — 同上
 
 ## レンダリング
 
@@ -52,59 +65,54 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 
 ### 全体構造
 
-
-| プロパティ     | 説明                    |
-| --------- | --------------------- |
+| プロパティ | 説明 |
+| --- | --- |
 | `version` | フォーマットのバージョン（現在は `1`） |
-| `events`  | イベント一覧                |
-
-
-
+| `events` | イベント一覧 |
 
 ### Event 共通プロパティ
 
-
-| プロパティ   | 説明                       |
-| ------- | ------------------------ |
-| `id`    | イベント ID（一意）              |
-| `type`  | `speech` / `bgm` / `sfx` |
-| `start` | 開始位置（参照 + 任意の `offset`）  |
-
-
-
+| プロパティ | 説明 |
+| --- | --- |
+| `id` | イベント ID（一意） |
+| `type` | `speech` / `bgm` / `sfx` |
+| `start` | 開始位置（参照 + 任意の `offset`） |
 
 ### `speech`
 
-
-| プロパティ     | 説明                           |
-| --------- | ---------------------------- |
+| プロパティ | 説明 |
+| --- | --- |
 | `speaker` | 話者 ID（`alice` / `patchouli`） |
-| `text`    | 読み上げテキスト                     |
+| `text` | 読み上げテキスト |
+| `expression` | （任意）表情 ID。省略時はキャラのデフォルト |
 
+### `expression`（表情）
 
-
+| `expression` | 説明 |
+| --- | --- |
+| `default` | キャラ固有の既定表情 |
+| `jito` | ジト目 |
+| `smile` | 笑顔 |
+| `angry` | 怒り |
+| `surprised` | 驚き |
+| `sad` | 悲しみ |
+| `smug` | ニヤつき |
 
 ### `bgm` / `sfx`
 
-
-| プロパティ  | 説明                                    |
-| ------ | ------------------------------------- |
+| プロパティ | 説明 |
+| --- | --- |
 | `file` | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
-
-
-
 
 ### `start`（開始位置）
 
 秒数ではなく参照で指定します。
 
-
-| `ref` の値          | 意味          |
-| ----------------- | ----------- |
-| `video.start`     | 動画の先頭       |
+| `ref` の値 | 意味 |
+| --- | --- |
+| `video.start` | 動画の先頭 |
 | `<eventId>.start` | 指定イベントの開始時刻 |
-| `<eventId>.end`   | 指定イベントの終了時刻 |
-
+| `<eventId>.end` | 指定イベントの終了時刻 |
 
 `offset`（秒）で前後にずらせます。効果音をセリフと重ねるときに使います。
 
@@ -112,28 +120,25 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 
 `file` には `public/` からの相対パスを書きます。
 
-
-| ファイル名              | パス                            | 説明      |
-| ------------------ | ----------------------------- | ------- |
+| ファイル名 | パス | 説明 |
+| --- | --- | --- |
 | `announcement.mp3` | `public/sfx/announcement.mp3` | ファンファーレ |
-| `right.mp3`        | `public/sfx/right.mp3`        | 正解音     |
-| `bomb2.mp3`        | `public/sfx/bomb2.mp3`        | 爆音      |
-| `main.mp3`         | `public/bgm/main.mp3`         | BGM     |
-
+| `right.mp3` | `public/sfx/right.mp3` | 正解音 |
+| `bomb2.mp3` | `public/sfx/bomb2.mp3` | 爆音 |
+| `main.mp3` | `public/bgm/main.mp3` | BGM |
 
 台本では `sfx/announcement.mp3` のように `public/` を除いたパスを指定します。  
 定数として `src/lib/constants.ts` の `AUDIO_ASSETS` にも同じパスが定義されています。
 
 ### 話者
 
+| `speaker` | 表示名 | コンポーネント |
+| --- | --- | --- |
+| `alice` | アリス | `Alice` |
+| `patchouli` | パチュリー | `Patchouli` |
 
-| `speaker`   | 表示名   |
-| ----------- | ----- |
-| `alice`     | アリス   |
-| `patchouli` | パチュリー |
-
-
-字幕の言語（フランス語 / 日本語）はテキストから自動判定します。
+字幕の言語（フランス語 / 日本語）はテキストから自動判定します。  
+立ち絵の位置はコンポジション側で `style` 指定します（キャラコンポーネント自身は位置を持ちません）。
 
 ### 例
 
@@ -151,6 +156,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
       "id": "speech_intro",
       "type": "speech",
       "speaker": "alice",
+      "expression": "smile",
       "text": "Quelle taille, s'il vous plaît ?",
       "start": {"ref": "video.start"}
     },
@@ -160,6 +166,14 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
       "speaker": "alice",
       "text": "サイズはどうしますか？",
       "start": {"ref": "speech_intro.end"}
+    },
+    {
+      "id": "speech_reply",
+      "type": "speech",
+      "speaker": "patchouli",
+      "expression": "jito",
+      "text": "Un petit.",
+      "start": {"ref": "speech_ja.end"}
     },
     {
       "id": "ding",
@@ -173,11 +187,10 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 
 この例では:
 
-- BGM と最初のセリフは動画開始と同時
+- BGM と最初のセリフは動画開始と同時（アリスは笑顔）
 - 2 つ目のセリフは 1 つ目の終了後に開始
+- パチュリーの返答はジト目
 - 効果音は 1 つ目のセリフ開始から 0.2 秒後（重なり再生）
-
-
 
 ### LLM 向けルール
 
@@ -186,45 +199,46 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 - すべてを `events` として出力する
 - イベント同士の関係は `start.ref` で表現する
 - 並列な演出は独立したイベントとして出力する
-
-
+- `expression` は任意。使う場合は上表の ID のみ
 
 ## プロジェクト構成
 
 ```
 data/
-  sample.json                   # サンプル台本
-src/
-  compositions/FrenchShort.tsx  # メインコンポジション
-  components/                   # 字幕・立ち絵
-  data/sample-script.ts         # プレビュー用台本読み込み
-  lib/
-    parse-script.ts             # JSON パーサー
-    resolve-timeline.ts         # タイムライン解決
-    constants.ts                  # 定数・音声アセットパス
+  sample.json                      # サンプル台本
 scripts/
-  generate-voiceover.ts         # ElevenLabs 音声生成
+  generate-voiceover.ts            # ElevenLabs 音声生成
+  extract-character-parts.ts       # PSD → パーツ PNG
+src/
+  compositions/FrenchShort.tsx     # メインコンポジション
+  components/
+    character/
+      Alice.tsx / Patchouli.tsx    # キャラ（config を持って CharacterFace を呼ぶ）
+      characterFace/               # 顔合成・表情解決・口パク
+    Subtitle.tsx
+  data/sample-script.ts            # プレビュー用台本読み込み
+  lib/
+    parse-script.ts                # JSON パーサー
+    resolve-timeline.ts            # タイムライン解決
+    constants.ts                   # 定数・音声アセットパス
 public/
-  voiceover/                    # 生成された MP3
-  sfx/                          # 効果音 MP3
-  bgm/                          # BGM MP3
+  assets/characters/               # PSD・抽出済みパーツ PNG
+  voiceover/                       # 生成された MP3
+  sfx/                             # 効果音 MP3
+  bgm/                             # BGM MP3
 ```
-
-
 
 ## 今後の拡張
 
-- [ ] 立ち絵 PNG を `public/assets/characters/` に配置
+- [x] 立ち絵パーツを `public/assets/characters/` に配置し表示
 - [x] 効果音のタイムライン再生
 - [x] BGM トラック
-- [ ] 口パク（`visualizeAudio` ベース）
+- [x] 台本の `expression` と基本口パク
+- [ ] 音声振幅ベースの口パク（`visualizeAudio` など）
 - [ ] Notion / LLM からの JSON 自動取り込み
-
-
 
 ## 参考
 
 - [Remotion 公式ドキュメント](https://www.remotion.dev/docs/)
 - [Notion: Video Script JSON Format](https://app.notion.com/p/393c4e7cf5958071babce8742f3673c6)
 - [Notion: ショート作成の流れ](https://app.notion.com/p/35fc4e7cf595800db79ed950b2b5b545)
-
