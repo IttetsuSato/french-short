@@ -23,6 +23,7 @@ const buildDefaultProps = (): FrenchShortProps => {
   return {
     events,
     durationInFrames: secondsToFramesAtFps(durationInSeconds),
+    showSafeAreaGuide: true,
   };
 };
 
@@ -88,6 +89,7 @@ const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
   return {
     durationInFrames: secondsToFramesAtFps(durationInSeconds),
     props: {
+      ...props,
       events,
       durationInFrames: secondsToFramesAtFps(durationInSeconds),
     },

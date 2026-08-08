@@ -1,10 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, staticFile, useVideoConfig} from 'remotion';
-import {Audio} from '@remotion/media';
-import {Alice} from '../components/character/Alice';
-import {Patchouli} from '../components/character/Patchouli';
-import type {ExpressionId} from '../components/character/characterFace/face-types';
-import {Subtitle} from '../components/Subtitle';
+import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { Audio } from '@remotion/media';
+import { Alice } from '../components/character/Alice';
+import { Patchouli } from '../components/character/Patchouli';
+import type { ExpressionId } from '../components/character/characterFace/face-types';
+import { SafeAreaGuide } from '../components/SafeAreaGuide';
+import { Subtitle } from '../components/Subtitle';
 import {
   BGM_VOLUME,
   FPS,
@@ -84,7 +85,7 @@ const SpeechLayer: React.FC<SpeechLayerProps> = ({
       durationInFrames={durationInFrames}
       name={event.id}
     >
-      <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
+      <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
         <CharacterStage
           activeSpeakers={activeSpeakers}
           activeSpeaker={event.speaker}
@@ -143,11 +144,11 @@ const BgmLayer: React.FC<BgmLayerProps> = ({
   );
 };
 
-const Background: React.FC<{activeSpeakers: SpeakerId[]}> = ({
+const Background: React.FC<{ activeSpeakers: SpeakerId[] }> = ({
   activeSpeakers,
 }) => {
   return (
-    <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
+    <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
       <CharacterStage activeSpeakers={activeSpeakers} />
     </AbsoluteFill>
   );
@@ -156,8 +157,9 @@ const Background: React.FC<{activeSpeakers: SpeakerId[]}> = ({
 export const FrenchShort: React.FC<FrenchShortProps> = ({
   events,
   durationInFrames,
+  showSafeAreaGuide,
 }) => {
-  const {fps} = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const activeSpeakers = React.useMemo(() => {
     const speakers = new Set<SpeakerId>();
@@ -208,9 +210,10 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
   };
 
   return (
-    <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
+    <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
       <Background activeSpeakers={activeSpeakers} />
       {events.map(renderEvent)}
+      {showSafeAreaGuide ? <SafeAreaGuide /> : null}
     </AbsoluteFill>
   );
 };

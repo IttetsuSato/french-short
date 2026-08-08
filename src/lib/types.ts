@@ -72,6 +72,8 @@ export type ResolvedEvent =
 export type FrenchShortProps = {
   events: ResolvedEvent[];
   durationInFrames: number;
+  /** コードで true/false を切り替えてセーフエリアガイドを確認する */
+  showSafeAreaGuide: boolean;
 };
 
 export type VoiceoverManifest = {
