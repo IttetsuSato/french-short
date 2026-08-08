@@ -25,8 +25,8 @@ export const Subtitle: React.FC<SubtitleProps> = ({text, variant}) => {
   const boxStyle: React.CSSProperties = isAnchor
     ? {
         position: 'absolute',
-        left: SUBTITLE_ANCHOR_LAYOUT.left,
-        bottom: SUBTITLE_ANCHOR_LAYOUT.bottom,
+        top: SUBTITLE_ANCHOR_LAYOUT.top,
+        right: SUBTITLE_ANCHOR_LAYOUT.right,
         width: SUBTITLE_ANCHOR_LAYOUT.width,
         boxSizing: 'border-box',
         textAlign: 'center',
@@ -43,7 +43,7 @@ export const Subtitle: React.FC<SubtitleProps> = ({text, variant}) => {
       }
     : {
         position: 'absolute',
-        top: SUBTITLE_HERO_LAYOUT.top,
+        bottom: SUBTITLE_HERO_LAYOUT.bottom,
         left: SUBTITLE_HERO_LAYOUT.horizontalMargin,
         width: HERO_WIDTH,
         boxSizing: 'border-box',

@@ -38,8 +38,8 @@ export const BGM_VOLUME = 0.35;
 export const SFX_VOLUME = 0.85;
 
 export const SAFE_AREA = {
-  top: 100,
-  bottom: 100,
+  top: 300,
+  bottom: 480,
   horizontal: 80,
 };
 
@@ -60,15 +60,15 @@ export const SUBTITLE_VARIANT_STYLE = {
 
 export const SUBTITLE_HERO_LAYOUT = {
   horizontalMargin: 64,
-  top: HEIGHT / 2,
+  bottom: HEIGHT / 2,
   paddingX: 40,
   paddingY: 36,
   borderRadius: 16,
 } as const;
 
 export const SUBTITLE_ANCHOR_LAYOUT = {
-  left: 48,
-  bottom: 400,
+  right: 48,
+  top: SAFE_AREA.top,
   width: 480,
   paddingX: 20,
   paddingY: 16,
