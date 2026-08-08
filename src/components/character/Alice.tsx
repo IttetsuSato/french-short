@@ -96,7 +96,6 @@ const aliceFaceConfig: CharacterFaceConfig = {
     eyes: part('eyes', '普通目'),
     brows: part('brows', '普通眉'),
     mouth: part('mouth', '普通口'),
-    doll: part('base', '人形'),
   },
   defaultExpression: 'default',
   expressions,

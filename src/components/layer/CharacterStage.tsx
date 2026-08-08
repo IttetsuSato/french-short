@@ -33,6 +33,7 @@ export const CharacterStage: React.FC<CharacterStageProps> = ({
       {activeSpeakers.includes('alice') ? (
         <Alice
           style={ALICE_STYLE}
+          flip
           speaking={activeSpeaker === 'alice'}
           expression={activeSpeaker === 'alice' ? expression : undefined}
         />
