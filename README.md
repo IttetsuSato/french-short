@@ -228,15 +228,6 @@ public/
   bgm/                             # BGM MP3
 ```
 
-## 今後の拡張
-
-- [x] 立ち絵パーツを `public/assets/characters/` に配置し表示
-- [x] 効果音のタイムライン再生
-- [x] BGM トラック
-- [x] 台本の `expression` と基本口パク
-- [ ] 音声振幅ベースの口パク（`visualizeAudio` など）
-- [ ] Notion / LLM からの JSON 自動取り込み
-
 ## 参考
 
 - [Remotion 公式ドキュメント](https://www.remotion.dev/docs/)
