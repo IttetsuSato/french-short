@@ -6,6 +6,7 @@
       "type": "speech",
       "speaker": "alice",
       "text": "Quelle taille, s'il vous plaît ?",
+      "expression": "smile",
       "start": {"ref": "video.start"}
     },
     {
@@ -33,6 +34,7 @@
       "type": "speech",
       "speaker": "patchouli",
       "text": "Un petit.",
+      "expression": "jito",
       "start": {"ref": "speech_03.end"}
     },
     {

@@ -1,3 +1,5 @@
+import type {ExpressionId} from '../components/character/characterFace/face-types';
+
 export type SpeakerId = 'alice' | 'patchouli';
 
 export type ScriptStartRef = {
@@ -11,6 +13,7 @@ export type ScriptSpeechEvent = {
   speaker: SpeakerId;
   text: string;
   start: ScriptStartRef;
+  expression?: ExpressionId;
 };
 
 export type ScriptBgmEvent = {
@@ -43,6 +46,7 @@ export type ResolvedSpeechEvent = {
   startSeconds: number;
   durationSeconds: number;
   audioFile?: string;
+  expression?: ExpressionId;
 };
 
 export type ResolvedBgmEvent = {

@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
-import {CharacterPanel} from '../components/CharacterPanel';
+import {Alice} from '../components/character/Alice';
+import {Patchouli} from '../components/character/Patchouli';
+import type {ExpressionId} from '../components/character/characterFace/face-types';
 import {Subtitle} from '../components/Subtitle';
 import {
   BGM_VOLUME,
@@ -19,6 +21,49 @@ import type {
 
 const secondsToFrames = (seconds: number, fps: number): number =>
   Math.max(Math.ceil(seconds * fps), 1);
+
+const ALICE_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  left: 24,
+  bottom: 260,
+};
+
+const PATCHOULI_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  right: 24,
+  bottom: 260,
+};
+
+type CharacterStageProps = {
+  activeSpeakers: SpeakerId[];
+  activeSpeaker?: SpeakerId;
+  expression?: ExpressionId;
+};
+
+const CharacterStage: React.FC<CharacterStageProps> = ({
+  activeSpeakers,
+  activeSpeaker,
+  expression,
+}) => {
+  return (
+    <>
+      {activeSpeakers.includes('alice') ? (
+        <Alice
+          style={ALICE_STYLE}
+          speaking={activeSpeaker === 'alice'}
+          expression={activeSpeaker === 'alice' ? expression : undefined}
+        />
+      ) : null}
+      {activeSpeakers.includes('patchouli') ? (
+        <Patchouli
+          style={PATCHOULI_STYLE}
+          speaking={activeSpeaker === 'patchouli'}
+          expression={activeSpeaker === 'patchouli' ? expression : undefined}
+        />
+      ) : null}
+    </>
+  );
+};
 
 type SpeechLayerProps = {
   event: ResolvedSpeechEvent;
@@ -40,13 +85,11 @@ const SpeechLayer: React.FC<SpeechLayerProps> = ({
       name={event.id}
     >
       <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
-        {activeSpeakers.map((speaker) => (
-          <CharacterPanel
-            key={speaker}
-            speaker={speaker}
-            isActive={speaker === event.speaker}
-          />
-        ))}
+        <CharacterStage
+          activeSpeakers={activeSpeakers}
+          activeSpeaker={event.speaker}
+          expression={event.expression}
+        />
         <Subtitle text={event.text} language={event.language} />
         {event.audioFile ? (
           <Audio src={staticFile(`voiceover/${event.audioFile}`)} />
@@ -105,13 +148,7 @@ const Background: React.FC<{activeSpeakers: SpeakerId[]}> = ({
 }) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
-      {activeSpeakers.map((speaker) => (
-        <CharacterPanel
-          key={speaker}
-          speaker={speaker}
-          isActive={false}
-        />
-      ))}
+      <CharacterStage activeSpeakers={activeSpeakers} />
     </AbsoluteFill>
   );
 };

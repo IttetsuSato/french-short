@@ -130,6 +130,7 @@ export const resolveTimeline = (
         startSeconds,
         durationSeconds,
         audioFile: speechAudioFiles[event.id],
+        expression: event.expression,
       };
     }
 

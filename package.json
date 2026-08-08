@@ -12,13 +12,16 @@
     "@remotion/cli": "4.0.484",
     "@remotion/media": "4.0.484",
     "@remotion/media-utils": "4.0.484",
+    "ag-psd": "^31.0.2",
+    "pngjs": "^7.0.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.484"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.484",
-    "@types/node": "^22.10.0",
+    "@types/node": "^22.20.1",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "19.2.7",
     "@types/web": "0.0.166",
     "eslint": "9.19.0",
@@ -32,6 +35,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src scripts && tsc",
     "generate:voiceover": "tsx scripts/generate-voiceover.ts",
+    "extract:characters": "tsx scripts/extract-character-parts.ts",
     "render": "remotion render FrenchShort out/french-short.mp4"
   },
   "sideEffects": [

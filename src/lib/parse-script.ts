@@ -1,3 +1,7 @@
+import {
+  EXPRESSION_IDS,
+  type ExpressionId,
+} from '../components/character/characterFace/face-types';
 import {SPEAKER_IDS} from './constants';
 import type {
   ScriptBgmEvent,
@@ -9,7 +13,13 @@ import type {
   VideoScript,
 } from './types';
 
-const isSpeakerId = (value: string): value is SpeakerId => SPEAKER_IDS.has(value as SpeakerId);
+const EXPRESSION_ID_SET = new Set<string>(EXPRESSION_IDS);
+
+const isSpeakerId = (value: string): value is SpeakerId =>
+  SPEAKER_IDS.has(value as SpeakerId);
+
+const isExpressionId = (value: string): value is ExpressionId =>
+  EXPRESSION_ID_SET.has(value);
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -52,13 +62,25 @@ const parseSpeechEvent = (
     );
   }
 
-  return {
+  const event: ScriptSpeechEvent = {
     id: raw.id,
     type: 'speech',
     speaker: raw.speaker,
     text: raw.text.trim(),
     start: parseStartRef(raw.start, context),
   };
+
+  if (raw.expression !== undefined) {
+    if (typeof raw.expression !== 'string' || !isExpressionId(raw.expression)) {
+      throw new Error(
+        `Invalid expression "${String(raw.expression)}" at ${context} (${raw.id}). Use: ${EXPRESSION_IDS.join(', ')}`,
+      );
+    }
+
+    event.expression = raw.expression;
+  }
+
+  return event;
 };
 
 const parseAudioEvent = (
