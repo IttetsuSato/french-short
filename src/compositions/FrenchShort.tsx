@@ -1,165 +1,27 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from 'remotion';
-import { Audio } from '@remotion/media';
-import { Alice } from '../components/character/Alice';
-import { Patchouli } from '../components/character/Patchouli';
-import type { ExpressionId } from '../components/character/characterFace/face-types';
-import { SafeAreaGuide } from '../components/SafeAreaGuide';
-import { Subtitle } from '../components/Subtitle';
-import {
-  BGM_VOLUME,
-  FPS,
-  SFX_VOLUME,
-} from '../lib/constants';
+import {AbsoluteFill, useVideoConfig} from 'remotion';
+import {BackgroundLayer} from '../components/layer/BackgroundLayer';
+import {BgmLayer} from '../components/layer/BgmLayer';
+import {SfxLayer} from '../components/layer/SfxLayer';
+import {SpeechLayer} from '../components/layer/SpeechLayer';
+import {SubtitleLayer} from '../components/layer/SubtitleLayer';
+import {SafeAreaGuide} from '../components/SafeAreaGuide';
+import {FPS} from '../lib/constants';
 import type {
   FrenchShortProps,
-  ResolvedBgmEvent,
   ResolvedEvent,
-  ResolvedSfxEvent,
-  ResolvedSpeechEvent,
   SpeakerId,
 } from '../lib/types';
 
 const secondsToFrames = (seconds: number, fps: number): number =>
   Math.max(Math.ceil(seconds * fps), 1);
 
-const ALICE_STYLE: React.CSSProperties = {
-  position: 'absolute',
-  left: 24,
-  bottom: 260,
-};
-
-const PATCHOULI_STYLE: React.CSSProperties = {
-  position: 'absolute',
-  right: 24,
-  bottom: 260,
-};
-
-type CharacterStageProps = {
-  activeSpeakers: SpeakerId[];
-  activeSpeaker?: SpeakerId;
-  expression?: ExpressionId;
-};
-
-const CharacterStage: React.FC<CharacterStageProps> = ({
-  activeSpeakers,
-  activeSpeaker,
-  expression,
-}) => {
-  return (
-    <>
-      {activeSpeakers.includes('alice') ? (
-        <Alice
-          style={ALICE_STYLE}
-          speaking={activeSpeaker === 'alice'}
-          expression={activeSpeaker === 'alice' ? expression : undefined}
-        />
-      ) : null}
-      {activeSpeakers.includes('patchouli') ? (
-        <Patchouli
-          style={PATCHOULI_STYLE}
-          speaking={activeSpeaker === 'patchouli'}
-          expression={activeSpeaker === 'patchouli' ? expression : undefined}
-        />
-      ) : null}
-    </>
-  );
-};
-
-type SpeechLayerProps = {
-  event: ResolvedSpeechEvent;
-  activeSpeakers: SpeakerId[];
-  from: number;
-  durationInFrames: number;
-};
-
-const SpeechLayer: React.FC<SpeechLayerProps> = ({
-  event,
-  activeSpeakers,
-  from,
-  durationInFrames,
-}) => {
-  return (
-    <Sequence
-      from={from}
-      durationInFrames={durationInFrames}
-      name={event.id}
-    >
-      <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
-        <CharacterStage
-          activeSpeakers={activeSpeakers}
-          activeSpeaker={event.speaker}
-          expression={event.expression}
-        />
-        <Subtitle text={event.text} language={event.language} />
-        {event.audioFile ? (
-          <Audio src={staticFile(`voiceover/${event.audioFile}`)} />
-        ) : null}
-      </AbsoluteFill>
-    </Sequence>
-  );
-};
-
-type SfxLayerProps = {
-  event: ResolvedSfxEvent;
-  from: number;
-  durationInFrames: number;
-};
-
-const SfxLayer: React.FC<SfxLayerProps> = ({
-  event,
-  from,
-  durationInFrames,
-}) => {
-  return (
-    <Sequence
-      from={from}
-      durationInFrames={durationInFrames}
-      name={event.id}
-    >
-      <Audio src={staticFile(event.file)} volume={SFX_VOLUME} />
-    </Sequence>
-  );
-};
-
-type BgmLayerProps = {
-  event: ResolvedBgmEvent;
-  from: number;
-  durationInFrames: number;
-};
-
-const BgmLayer: React.FC<BgmLayerProps> = ({
-  event,
-  from,
-  durationInFrames,
-}) => {
-  return (
-    <Sequence
-      from={from}
-      durationInFrames={durationInFrames}
-      name={event.id}
-    >
-      <Audio src={staticFile(event.file)} volume={BGM_VOLUME} />
-    </Sequence>
-  );
-};
-
-const Background: React.FC<{ activeSpeakers: SpeakerId[] }> = ({
-  activeSpeakers,
-}) => {
-  return (
-    <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
-      <CharacterStage activeSpeakers={activeSpeakers} />
-    </AbsoluteFill>
-  );
-};
-
 export const FrenchShort: React.FC<FrenchShortProps> = ({
   events,
   durationInFrames,
   showSafeAreaGuide,
 }) => {
-  const { fps } = useVideoConfig();
+  const {fps} = useVideoConfig();
 
   const activeSpeakers = React.useMemo(() => {
     const speakers = new Set<SpeakerId>();
@@ -188,6 +50,17 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
       );
     }
 
+    if (event.type === 'subtitle') {
+      return (
+        <SubtitleLayer
+          key={event.id}
+          event={event}
+          from={from}
+          durationInFrames={secondsToFrames(event.durationSeconds, fps)}
+        />
+      );
+    }
+
     if (event.type === 'sfx') {
       return (
         <SfxLayer
@@ -199,19 +72,23 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
       );
     }
 
-    return (
-      <BgmLayer
-        key={event.id}
-        event={event}
-        from={from}
-        durationInFrames={Math.max(durationInFrames - from, 1)}
-      />
-    );
+    if (event.type === 'bgm') {
+      return (
+        <BgmLayer
+          key={event.id}
+          event={event}
+          from={from}
+          durationInFrames={Math.max(durationInFrames - from, 1)}
+        />
+      );
+    }
+
+    return null;
   };
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
-      <Background activeSpeakers={activeSpeakers} />
+    <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
+      <BackgroundLayer activeSpeakers={activeSpeakers} />
       {events.map(renderEvent)}
       {showSafeAreaGuide ? <SafeAreaGuide /> : null}
     </AbsoluteFill>

@@ -1,15 +1,28 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {SAFE_AREA, SUBTITLE_STYLE} from '../lib/constants';
+import {
+  SAFE_AREA,
+  SUBTITLE_FONT_SIZE,
+  SUBTITLE_VARIANT_STYLE,
+} from '../lib/constants';
+import type {SubtitleVariant} from '../lib/types';
 
 type SubtitleProps = {
   text: string;
   language: 'fr' | 'ja';
+  variant: SubtitleVariant;
 };
 
-export const Subtitle: React.FC<SubtitleProps> = ({text, language}) => {
-  const style =
-    language === 'fr' ? SUBTITLE_STYLE.french : SUBTITLE_STYLE.japanese;
+export const Subtitle: React.FC<SubtitleProps> = ({
+  text,
+  language,
+  variant,
+}) => {
+  const variantStyle = SUBTITLE_VARIANT_STYLE[variant];
+  const fontSize =
+    language === 'fr'
+      ? SUBTITLE_FONT_SIZE.french
+      : SUBTITLE_FONT_SIZE.japanese;
 
   return (
     <AbsoluteFill
@@ -19,19 +32,23 @@ export const Subtitle: React.FC<SubtitleProps> = ({text, language}) => {
         paddingLeft: SAFE_AREA.horizontal,
         paddingRight: SAFE_AREA.horizontal,
         paddingBottom: SAFE_AREA.bottom + 120,
+        pointerEvents: 'none',
+        zIndex: 10,
       }}
     >
       <div
         style={{
-          width: '100%',
+          maxWidth: '100%',
           textAlign: 'center',
           fontFamily: 'sans-serif',
           fontWeight: 700,
-          fontSize: style.fontSize,
-          color: style.color,
+          fontSize,
+          color: variantStyle.color,
+          backgroundColor: variantStyle.backgroundColor,
           lineHeight: 1.35,
-          textShadow: '0 4px 16px rgba(0, 0, 0, 0.75)',
           whiteSpace: 'pre-wrap',
+          padding: '20px 32px',
+          borderRadius: 12,
         }}
       >
         {text}

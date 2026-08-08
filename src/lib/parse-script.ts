@@ -9,17 +9,23 @@ import type {
   ScriptSfxEvent,
   ScriptSpeechEvent,
   ScriptStartRef,
+  ScriptSubtitleEvent,
   SpeakerId,
+  SubtitleVariant,
   VideoScript,
 } from './types';
 
 const EXPRESSION_ID_SET = new Set<string>(EXPRESSION_IDS);
+const SUBTITLE_VARIANTS = new Set<SubtitleVariant>(['question', 'answer']);
 
 const isSpeakerId = (value: string): value is SpeakerId =>
   SPEAKER_IDS.has(value as SpeakerId);
 
 const isExpressionId = (value: string): value is ExpressionId =>
   EXPRESSION_ID_SET.has(value);
+
+const isSubtitleVariant = (value: string): value is SubtitleVariant =>
+  SUBTITLE_VARIANTS.has(value as SubtitleVariant);
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -67,7 +73,7 @@ const parseSpeechEvent = (
     type: 'speech',
     speaker: raw.speaker,
     text: raw.text.trim(),
-    start: parseStartRef(raw.start, context),
+    start: parseStartRef(raw.start, `${context}.start`),
   };
 
   if (raw.expression !== undefined) {
@@ -81,6 +87,36 @@ const parseSpeechEvent = (
   }
 
   return event;
+};
+
+const parseSubtitleEvent = (
+  raw: Record<string, unknown>,
+  index: number,
+): ScriptSubtitleEvent => {
+  const context = `events[${index}]`;
+
+  if (typeof raw.id !== 'string' || !raw.id) {
+    throw new Error(`Missing id at ${context}`);
+  }
+
+  if (typeof raw.text !== 'string' || !raw.text.trim()) {
+    throw new Error(`Missing text at ${context} (${raw.id})`);
+  }
+
+  if (typeof raw.variant !== 'string' || !isSubtitleVariant(raw.variant)) {
+    throw new Error(
+      `Invalid variant "${String(raw.variant)}" at ${context} (${raw.id}). Use: ${[...SUBTITLE_VARIANTS].join(', ')}`,
+    );
+  }
+
+  return {
+    id: raw.id,
+    type: 'subtitle',
+    variant: raw.variant,
+    text: raw.text.trim(),
+    start: parseStartRef(raw.start, `${context}.start`),
+    end: parseStartRef(raw.end, `${context}.end`),
+  };
 };
 
 const parseAudioEvent = (
@@ -102,7 +138,7 @@ const parseAudioEvent = (
     id: raw.id,
     type,
     file: raw.file.trim(),
-    start: parseStartRef(raw.start, context),
+    start: parseStartRef(raw.start, `${context}.start`),
   };
 };
 
@@ -118,6 +154,8 @@ const parseEvent = (value: unknown, index: number): ScriptEvent => {
   switch (value.type) {
     case 'speech':
       return parseSpeechEvent(value, index);
+    case 'subtitle':
+      return parseSubtitleEvent(value, index);
     case 'bgm':
       return parseAudioEvent(value, index, 'bgm');
     case 'sfx':

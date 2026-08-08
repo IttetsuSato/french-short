@@ -1,7 +1,7 @@
 # french-short
 
 フランス語ショート動画を **Remotion + ElevenLabs** で量産するプロジェクトです。  
-台本は JSON 形式で、セリフ・BGM・効果音の重なりをイベント参照で表現します。
+台本は JSON 形式で、セリフ・字幕・BGM・効果音の重なりをイベント参照で表現します。
 
 ## セットアップ
 
@@ -61,7 +61,7 @@ npm run render
 ## 台本形式（JSON）
 
 台本制作時は、この README を参照してください。  
-LLM には秒数を書かせず、イベント同士の関係（`start.ref`）だけを出力させます。セリフの実際の長さは `generate:voiceover` 後に Remotion が音声から解決します。
+LLM には秒数を書かせず、イベント同士の関係（`start.ref` / 字幕は `end.ref` も）だけを出力させます。セリフの実際の長さは `generate:voiceover` 後に Remotion が音声から解決します。
 
 ### 全体構造
 
@@ -75,16 +75,37 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 | プロパティ | 説明 |
 | --- | --- |
 | `id` | イベント ID（一意） |
-| `type` | `speech` / `bgm` / `sfx` |
+| `type` | `speech` / `subtitle` / `bgm` / `sfx` |
 | `start` | 開始位置（参照 + 任意の `offset`） |
 
 ### `speech`
+
+読み上げ用。画面字幕は出しません（字幕は `subtitle` で別指定）。
 
 | プロパティ | 説明 |
 | --- | --- |
 | `speaker` | 話者 ID（`alice` / `patchouli`） |
 | `text` | 読み上げテキスト |
 | `expression` | （任意）表情 ID。省略時はキャラのデフォルト |
+
+### `subtitle`
+
+画面に出す字幕。表示区間は `start` と `end` の両方で指定します。
+
+| プロパティ | 説明 |
+| --- | --- |
+| `variant` | 見た目の種類（`question` / `answer`） |
+| `text` | 表示テキスト |
+| `end` | 終了位置（参照 + 任意の `offset`）。形式は `start` と同じ |
+
+#### `variant`
+
+| `variant` | 見た目 |
+| --- | --- |
+| `question` | 白いボックスに黒文字 |
+| `answer` | 黒いボックスに白文字 |
+
+字幕テキストの言語（フランス語 / 日本語）はテキストから自動判定し、フォントサイズに反映します。
 
 ### `expression`（表情）
 
@@ -104,9 +125,9 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 | --- | --- |
 | `file` | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
 
-### `start`（開始位置）
+### `start` / `end`（時刻参照）
 
-秒数ではなく参照で指定します。
+秒数ではなく参照で指定します。`end` は `subtitle` でのみ必須です。
 
 | `ref` の値 | 意味 |
 | --- | --- |
@@ -114,7 +135,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 | `<eventId>.start` | 指定イベントの開始時刻 |
 | `<eventId>.end` | 指定イベントの終了時刻 |
 
-`offset`（秒）で前後にずらせます。効果音をセリフと重ねるときに使います。
+`offset`（秒）で前後にずらせます。効果音をセリフと重ねるときや、字幕の表示区間を微調整するときに使います。
 
 ### 使用できる音声ファイル
 
@@ -137,7 +158,6 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 | `alice` | アリス | `Alice` |
 | `patchouli` | パチュリー | `Patchouli` |
 
-字幕の言語（フランス語 / 日本語）はテキストから自動判定します。  
 立ち絵の位置はコンポジション側で `style` 指定します（キャラコンポーネント自身は位置を持ちません）。
 
 ### 例
@@ -176,6 +196,30 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
       "start": {"ref": "speech_ja.end"}
     },
     {
+      "id": "subtitle_q_fr",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Quelle taille, s'il vous plaît ?",
+      "start": {"ref": "speech_intro.start"},
+      "end": {"ref": "speech_intro.end"}
+    },
+    {
+      "id": "subtitle_q_ja",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "サイズはどうしますか？",
+      "start": {"ref": "speech_ja.start"},
+      "end": {"ref": "speech_ja.end"}
+    },
+    {
+      "id": "subtitle_a",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Un petit.",
+      "start": {"ref": "speech_reply.start"},
+      "end": {"ref": "speech_reply.end"}
+    },
+    {
       "id": "ding",
       "type": "sfx",
       "file": "sfx/right.mp3",
@@ -190,6 +234,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 - BGM と最初のセリフは動画開始と同時（アリスは笑顔）
 - 2 つ目のセリフは 1 つ目の終了後に開始
 - パチュリーの返答はジト目
+- 字幕は各セリフと同じ区間に、`question` / `answer` の見た目で表示
 - 効果音は 1 つ目のセリフ開始から 0.2 秒後（重なり再生）
 
 ### LLM 向けルール
@@ -197,9 +242,11 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref`）�
 - 秒数は出力しない
 - セリフの長さは推測しない
 - すべてを `events` として出力する
-- イベント同士の関係は `start.ref` で表現する
+- イベント同士の関係は `start.ref`（字幕は `end.ref` も）で表現する
+- 画面に出す文言は `subtitle` イベントとして別途出力する（`speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
 - `expression` は任意。使う場合は上表の ID のみ
+- `subtitle.variant` は `question` / `answer` のみ
 
 ## プロジェクト構成
 
@@ -215,7 +262,8 @@ src/
     character/
       Alice.tsx / Patchouli.tsx    # キャラ（config を持って CharacterFace を呼ぶ）
       characterFace/               # 顔合成・表情解決・口パク
-    Subtitle.tsx
+    layer/                         # speech / subtitle / sfx / bgm などのレイヤー
+    Subtitle.tsx                   # 字幕 UI
   data/sample-script.ts            # プレビュー用台本読み込み
   lib/
     parse-script.ts                # JSON パーサー

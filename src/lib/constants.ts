@@ -43,16 +43,21 @@ export const SAFE_AREA = {
   horizontal: 80,
 };
 
-export const SUBTITLE_STYLE = {
-  french: {
-    fontSize: 56,
+export const SUBTITLE_VARIANT_STYLE = {
+  question: {
+    backgroundColor: '#ffffff',
+    color: '#000000',
+  },
+  answer: {
+    backgroundColor: '#000000',
     color: '#ffffff',
   },
-  japanese: {
-    fontSize: 44,
-    color: '#e2e8f0',
-  },
-};
+} as const;
+
+export const SUBTITLE_FONT_SIZE = {
+  french: 56,
+  japanese: 44,
+} as const;
 
 /** 台本で参照できる音声アセット（public/ 以下の相対パス） */
 export const AUDIO_ASSETS = {

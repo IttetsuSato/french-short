@@ -7,6 +7,8 @@ export type ScriptStartRef = {
   offset?: number;
 };
 
+export type SubtitleVariant = 'question' | 'answer';
+
 export type ScriptSpeechEvent = {
   id: string;
   type: 'speech';
@@ -14,6 +16,15 @@ export type ScriptSpeechEvent = {
   text: string;
   start: ScriptStartRef;
   expression?: ExpressionId;
+};
+
+export type ScriptSubtitleEvent = {
+  id: string;
+  type: 'subtitle';
+  variant: SubtitleVariant;
+  text: string;
+  start: ScriptStartRef;
+  end: ScriptStartRef;
 };
 
 export type ScriptBgmEvent = {
@@ -30,7 +41,11 @@ export type ScriptSfxEvent = {
   start: ScriptStartRef;
 };
 
-export type ScriptEvent = ScriptSpeechEvent | ScriptBgmEvent | ScriptSfxEvent;
+export type ScriptEvent =
+  | ScriptSpeechEvent
+  | ScriptSubtitleEvent
+  | ScriptBgmEvent
+  | ScriptSfxEvent;
 
 export type VideoScript = {
   version: 1;
@@ -47,6 +62,16 @@ export type ResolvedSpeechEvent = {
   durationSeconds: number;
   audioFile?: string;
   expression?: ExpressionId;
+};
+
+export type ResolvedSubtitleEvent = {
+  id: string;
+  type: 'subtitle';
+  variant: SubtitleVariant;
+  text: string;
+  language: 'fr' | 'ja';
+  startSeconds: number;
+  durationSeconds: number;
 };
 
 export type ResolvedBgmEvent = {
@@ -66,6 +91,7 @@ export type ResolvedSfxEvent = {
 
 export type ResolvedEvent =
   | ResolvedSpeechEvent
+  | ResolvedSubtitleEvent
   | ResolvedBgmEvent
   | ResolvedSfxEvent;
 

@@ -7,12 +7,16 @@ import type {
   ResolvedEvent,
   ScriptEvent,
   ScriptStartRef,
+  ScriptSubtitleEvent,
   VideoScript,
 } from './types';
 
 export type DurationMap = Record<string, number>;
 
 const START_REF_PATTERN = /^(.+)\.(start|end)$/;
+
+const isSubtitleEvent = (event: ScriptEvent): event is ScriptSubtitleEvent =>
+  event.type === 'subtitle';
 
 const resolveStartSeconds = (
   startRef: ScriptStartRef,
@@ -95,8 +99,10 @@ export const resolveTimeline = (
   speechAudioFiles: Record<string, string> = {},
 ): ResolvedEvent[] => {
   const durations = new Map<string, number>();
+  const timelineEvents = script.events.filter((event) => !isSubtitleEvent(event));
+  const subtitleEvents = script.events.filter(isSubtitleEvent);
 
-  for (const event of script.events) {
+  for (const event of timelineEvents) {
     if (event.type === 'speech') {
       durations.set(
         event.id,
@@ -113,7 +119,21 @@ export const resolveTimeline = (
     }
   }
 
-  const starts = resolveStarts(script.events, durations);
+  const starts = resolveStarts(timelineEvents, durations);
+
+  for (const event of subtitleEvents) {
+    const startSeconds = resolveStartSeconds(event.start, starts, durations);
+    const endSeconds = resolveStartSeconds(event.end, starts, durations);
+
+    if (endSeconds <= startSeconds) {
+      throw new Error(
+        `Subtitle "${event.id}" end (${endSeconds}) must be after start (${startSeconds})`,
+      );
+    }
+
+    starts.set(event.id, startSeconds);
+    durations.set(event.id, endSeconds - startSeconds);
+  }
 
   return script.events.map((event) => {
     const startSeconds = starts.get(event.id)!;
@@ -131,6 +151,18 @@ export const resolveTimeline = (
         durationSeconds,
         audioFile: speechAudioFiles[event.id],
         expression: event.expression,
+      };
+    }
+
+    if (isSubtitleEvent(event)) {
+      return {
+        id: event.id,
+        type: 'subtitle',
+        variant: event.variant,
+        text: event.text,
+        language: detectLanguage(event.text),
+        startSeconds,
+        durationSeconds: durations.get(event.id)!,
       };
     }
 

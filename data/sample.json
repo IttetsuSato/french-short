@@ -103,6 +103,94 @@
       "type": "sfx",
       "file": "sfx/bomb2.mp3",
       "start": {"ref": "speech_11.end"}
+    },
+    {
+      "id": "subtitle_01",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Quelle taille, s'il vous plaît ?",
+      "start": {"ref": "speech_01.start"},
+      "end": {"ref": "speech_01.end"}
+    },
+    {
+      "id": "subtitle_02",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "サイズはどうしますか？",
+      "start": {"ref": "speech_02.start"},
+      "end": {"ref": "speech_02.end"}
+    },
+    {
+      "id": "subtitle_03",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Quelle taille, s'il vous plaît ?",
+      "start": {"ref": "speech_03.start"},
+      "end": {"ref": "speech_03.end"}
+    },
+    {
+      "id": "subtitle_04",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Un petit.",
+      "start": {"ref": "speech_04.start"},
+      "end": {"ref": "speech_04.end"}
+    },
+    {
+      "id": "subtitle_05",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "スモールで",
+      "start": {"ref": "speech_05.start"},
+      "end": {"ref": "speech_05.end"}
+    },
+    {
+      "id": "subtitle_06",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Quelle taille, s'il vous plaît ?",
+      "start": {"ref": "speech_06.start"},
+      "end": {"ref": "speech_06.end"}
+    },
+    {
+      "id": "subtitle_07",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Un moyen.",
+      "start": {"ref": "speech_07.start"},
+      "end": {"ref": "speech_07.end"}
+    },
+    {
+      "id": "subtitle_08",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "ミドルで",
+      "start": {"ref": "speech_08.start"},
+      "end": {"ref": "speech_08.end"}
+    },
+    {
+      "id": "subtitle_09",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Quelle taille, s'il vous plaît ?",
+      "start": {"ref": "speech_09.start"},
+      "end": {"ref": "speech_09.end"}
+    },
+    {
+      "id": "subtitle_10",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Un grand.",
+      "start": {"ref": "speech_10.start"},
+      "end": {"ref": "speech_10.end"}
+    },
+    {
+      "id": "subtitle_11",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "ラージで",
+      "start": {"ref": "speech_11.start"},
+      "end": {"ref": "speech_11.end"}
     }
   ]
 }
