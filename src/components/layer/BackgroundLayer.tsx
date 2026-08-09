@@ -1,18 +1,21 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import type {SpeakerId} from '../../lib/types';
-import {CharacterStage} from './CharacterStage';
+import {
+  BackgroundImage,
+  DEFAULT_BACKGROUND_SRC,
+} from '../BackgroundImage';
 
 type BackgroundLayerProps = {
-  activeSpeakers: SpeakerId[];
+  /** public/ 以下の相対パス */
+  backgroundSrc?: string;
 };
 
 export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
-  activeSpeakers,
+  backgroundSrc = DEFAULT_BACKGROUND_SRC,
 }) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
-      <CharacterStage activeSpeakers={activeSpeakers} />
+      <BackgroundImage src={backgroundSrc} />
     </AbsoluteFill>
   );
 };
