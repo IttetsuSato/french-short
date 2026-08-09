@@ -30,13 +30,13 @@
     "typescript": "5.9.3"
   },
   "scripts": {
-    "dev": "remotion studio",
+    "dev": "tsx scripts/remotion-cli.ts studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src scripts && tsc",
     "generate:voiceover": "tsx scripts/generate-voiceover.ts",
     "extract:characters": "tsx scripts/extract-character-parts.ts",
-    "render": "remotion render FrenchShort out/french-short.mp4"
+    "render": "tsx scripts/remotion-cli.ts render"
   },
   "sideEffects": [
     "*.css"

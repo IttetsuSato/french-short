@@ -11,14 +11,6 @@ cp .env.example .env
 # .env に ElevenLabs の API キーと話者ごとの Voice ID を設定
 ```
 
-## 開発
-
-Remotion Studio でプレビュー（1080×1920 縦型）:
-
-```bash
-npm run dev
-```
-
 ## 音声生成
 
 JSON 台本の `speech` イベントから ElevenLabs で MP3 を生成:
@@ -29,11 +21,37 @@ npm run generate:voiceover
 npm run generate:voiceover -- data/my-script.json
 ```
 
-生成物:
+生成先:
 
-- `public/voiceover/*.mp3` — セリフごとの音声（ファイル名はイベント ID）
-- `public/voiceover/manifest.json` — メタデータ
-- `src/data/voiceover-manifest.ts` — Remotion 用（自動生成）
+- `data/sample.json` → `public/voiceover/sample/`（固定）
+- それ以外 → `public/voiceover/<YYYYMMDD-HHmmss>/`（タイムスタンプ付き）
+
+各ランフォルダの中身:
+
+- `*.mp3` — セリフごとの音声（ファイル名はイベント ID）
+- `manifest.json` — メタデータ
+- `script.json` — 生成時の台本スナップショット
+
+同一 generate 内で `speaker` + `text` が同じものは API を 1 回だけ呼び、各イベント ID の MP3 に書き出します。
+
+## 開発
+
+Remotion Studio でプレビュー（1080×1920 縦型）。使う voiceover ランは `--voiceover` で指定（省略時は `sample`）:
+
+```bash
+npm run dev
+npm run dev -- --voiceover=sample
+npm run dev -- --voiceover=20260809-040046
+```
+
+## レンダリング
+
+```bash
+npm run render
+npm run render -- --voiceover=20260809-040046
+```
+
+出力: `out/french-short.mp4`
 
 ## キャラクター素材の抽出
 
@@ -49,14 +67,6 @@ npm run extract:characters
 
 - `public/assets/characters/alice/` — パーツ PNG・`default.png`・`manifest.json`
 - `public/assets/characters/patchouli/` — 同上
-
-## レンダリング
-
-```bash
-npm run render
-```
-
-出力: `out/french-short.mp4`
 
 ## 台本形式（JSON）
 
@@ -266,6 +276,7 @@ data/
   sample.json                      # サンプル台本
 scripts/
   generate-voiceover.ts            # ElevenLabs 音声生成
+  remotion-cli.ts                  # Studio / render（--voiceover 対応）
   extract-character-parts.ts       # PSD → パーツ PNG
 src/
   compositions/FrenchShort.tsx     # メインコンポジション
@@ -275,14 +286,16 @@ src/
       characterFace/               # 顔合成・表情解決・口パク
     layer/                         # speech / subtitle / sfx / bgm などのレイヤー
     Subtitle.tsx                   # 字幕 UI
-  data/sample-script.ts            # プレビュー用台本読み込み
   lib/
     parse-script.ts                # JSON パーサー
     resolve-timeline.ts            # タイムライン解決
+    load-voiceover-run.ts          # voiceover ラン読み込み
     constants.ts                   # 定数・音声アセットパス
 public/
   assets/characters/               # PSD・抽出済みパーツ PNG
-  voiceover/                       # 生成された MP3
+  voiceover/
+    sample/                        # デフォルト音声ラン
+    <timestamp>/                   # 生成ラン（mp3 + manifest + script）
   sfx/                             # 効果音 MP3
   bgm/                             # BGM MP3
 ```

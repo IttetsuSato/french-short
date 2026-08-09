@@ -2,30 +2,22 @@ import './index.css';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {FrenchShort, secondsToFramesAtFps} from './compositions/FrenchShort';
-import {sampleScript} from './data/sample-script';
-import {speechAudioFiles} from './data/voiceover-manifest';
 import {
   DEFAULT_SPEECH_DURATION_SECONDS,
   FPS,
   HEIGHT,
   WIDTH,
 } from './lib/constants';
+import {getVoiceoverRunId, loadVoiceoverRun} from './lib/load-voiceover-run';
 import {
   getTimelineDurationSeconds,
   resolveTimeline,
 } from './lib/resolve-timeline';
-import type {FrenchShortProps, ResolvedEvent} from './lib/types';
-
-const buildDefaultProps = (): FrenchShortProps => {
-  const events = resolveTimeline(sampleScript, {}, {}, speechAudioFiles);
-  const durationInSeconds = getTimelineDurationSeconds(events);
-
-  return {
-    events,
-    durationInFrames: secondsToFramesAtFps(durationInSeconds),
-    showSafeAreaGuide: true,
-  };
-};
+import type {
+  FrenchShortProps,
+  ResolvedEvent,
+  VideoScript,
+} from './lib/types';
 
 const getAudioDuration = async (
   publicPath: string,
@@ -43,7 +35,9 @@ const getAudioDuration = async (
 };
 
 const resolveEventsWithAudio = async (
+  script: VideoScript,
   events: ResolvedEvent[],
+  speechAudioFiles: Record<string, string>,
 ): Promise<ResolvedEvent[]> => {
   const speechDurations: Record<string, number> = {};
   const sfxDurations: Record<string, number> = {};
@@ -71,27 +65,39 @@ const resolveEventsWithAudio = async (
   }
 
   return resolveTimeline(
-    sampleScript,
+    script,
     speechDurations,
     sfxDurations,
     speechAudioFiles,
   );
 };
 
-export const defaultFrenchShortProps = buildDefaultProps();
+export const defaultFrenchShortProps: FrenchShortProps = {
+  events: [],
+  durationInFrames: secondsToFramesAtFps(DEFAULT_SPEECH_DURATION_SECONDS),
+  showSafeAreaGuide: false,
+};
 
 const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
   props,
 }) => {
-  const events = await resolveEventsWithAudio(props.events);
+  const runId = getVoiceoverRunId();
+  const {script, speechAudioFiles} = await loadVoiceoverRun(runId);
+  const initialEvents = resolveTimeline(script, {}, {}, speechAudioFiles);
+  const events = await resolveEventsWithAudio(
+    script,
+    initialEvents,
+    speechAudioFiles,
+  );
   const durationInSeconds = getTimelineDurationSeconds(events);
+  const durationInFrames = secondsToFramesAtFps(durationInSeconds);
 
   return {
-    durationInFrames: secondsToFramesAtFps(durationInSeconds),
+    durationInFrames,
     props: {
       ...props,
       events,
-      durationInFrames: secondsToFramesAtFps(durationInSeconds),
+      durationInFrames,
     },
   };
 };

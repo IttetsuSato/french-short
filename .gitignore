@@ -6,6 +6,7 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# Generated voiceover files
-public/voiceover/*.mp3
-public/voiceover/manifest.json
+# Generated voiceover files (sample/ and timestamped runs)
+public/voiceover/**/*.mp3
+public/voiceover/**/manifest.json
+public/voiceover/**/script.json
