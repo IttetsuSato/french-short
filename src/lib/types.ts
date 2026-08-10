@@ -107,6 +107,10 @@ export type VoiceoverManifest = {
 export type FrenchShortProps = {
   events: ResolvedEvent[];
   durationInFrames: number;
+  /** BGM 再生。未指定時は true（render 安全側）。CLI が .env / mode で注入 */
+  enableBgm?: boolean;
+  /** セーフエリアガイド。未指定時は false。CLI が .env で注入 */
+  showSafeAreaGuide?: boolean;
   /** remotion-cli が --manifest から注入 */
   manifestId?: string;
   /** remotion-cli が manifest/<id>.json の内容を注入 */

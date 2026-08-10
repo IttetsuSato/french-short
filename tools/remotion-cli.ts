@@ -2,6 +2,7 @@
 import {spawn} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {loadEnvFile, parseEnvBool} from '../src/lib/load-env';
 import {
   DEFAULT_MANIFEST_ID,
   normalizeManifestId,
@@ -66,12 +67,25 @@ if (mode !== 'studio' && mode !== 'render') {
   process.exit(1);
 }
 
+loadEnvFile(projectRoot);
+
 const {manifestId, rest} = parseArgs(process.argv.slice(3));
 const manifest = loadManifestFile(manifestId);
+
+const enableBgm = parseEnvBool(
+  process.env.ENABLE_BGM,
+  mode === 'render',
+);
+const showSafeAreaGuide = parseEnvBool(
+  process.env.SHOW_SAFE_AREA_GUIDE,
+  false,
+);
 
 const propsPayload = {
   events: [],
   durationInFrames: 1,
+  enableBgm,
+  showSafeAreaGuide,
   manifestId,
   manifest,
 };
@@ -88,6 +102,10 @@ if (mode === 'render' && rest.length === 0) {
 }
 
 console.log(`[remotion] manifest: ${manifestId} (manifest/${manifestId}.json)`);
+console.log(
+  `[remotion] enableBgm=${enableBgm} showSafeAreaGuide=${showSafeAreaGuide}` +
+    ` (defaults: studio BGM off / render BGM on; override via .env)`,
+);
 
 const child = spawn(
   process.platform === 'win32' ? 'npx.cmd' : 'npx',

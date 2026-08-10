@@ -11,54 +11,11 @@ import {
   SPEAKER_VOICE_ENV,
 } from '../src/lib/constants';
 import {detectLanguage} from '../src/lib/detect-language';
+import {loadEnvFile} from '../src/lib/load-env';
 import {parseScriptJson} from '../src/lib/parse-script';
 import type {SpeakerId, VideoScript, VoiceoverManifest} from '../src/lib/types';
 
 const projectRoot = process.cwd();
-
-const parseEnvValue = (raw: string): string => {
-  let value = raw.trim();
-
-  if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
-  ) {
-    value = value.slice(1, -1);
-  }
-
-  return value.trim();
-};
-
-const loadEnvFile = () => {
-  const envPath = path.join(projectRoot, '.env');
-
-  if (!existsSync(envPath)) {
-    return;
-  }
-
-  const content = readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '');
-
-  for (const line of content.split(/\r?\n/)) {
-    const trimmed = line.trim();
-
-    if (!trimmed || trimmed.startsWith('#')) {
-      continue;
-    }
-
-    const separatorIndex = trimmed.indexOf('=');
-
-    if (separatorIndex === -1) {
-      continue;
-    }
-
-    const key = trimmed.slice(0, separatorIndex).trim();
-    const value = parseEnvValue(trimmed.slice(separatorIndex + 1));
-
-    if (!process.env[key]) {
-      process.env[key] = value;
-    }
-  }
-};
 
 const getVoiceId = (speaker: SpeakerId): string => {
   const envKey = SPEAKER_VOICE_ENV[speaker];
