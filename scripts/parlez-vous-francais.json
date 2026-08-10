@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "bgm_main",
+      "type": "bgm",
+      "file": "bgm/andriih-paris-france-music-571620.mp3",
+      "start": {
+        "ref": "video.start"
+      }
+    },
+    {
+      "id": "sfx_01",
+      "type": "sfx",
+      "file": "sfx/ジャン！.mp3",
+      "start": {
+        "ref": "video.start"
+      }
+    },
+    {
+      "id": "speech_01",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "expression": "smile",
+      "start": {
+        "ref": "sfx_01.start",
+        "offset": 0.8
+      }
+    },
+    {
+      "id": "speech_02",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "フランス語話せますか？",
+      "start": {
+        "ref": "speech_01.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_03",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "speech_02.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_04",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "Oui, je parle.",
+      "expression": "smile",
+      "start": {
+        "ref": "speech_03.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_05",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "いいね〜",
+      "expression": "smile",
+      "start": {
+        "ref": "speech_04.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_02",
+      "type": "sfx",
+      "file": "sfx/ピコッ.mp3",
+      "start": {
+        "ref": "speech_05.end"
+      }
+    },
+    {
+      "id": "speech_06",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "sfx_02.end"
+      }
+    },
+    {
+      "id": "speech_07",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "Non, je ne parle pas.",
+      "expression": "sad",
+      "start": {
+        "ref": "speech_06.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_08",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "あらー、残念",
+      "expression": "sad",
+      "start": {
+        "ref": "speech_07.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_03",
+      "type": "sfx",
+      "file": "sfx/ピコッ.mp3",
+      "start": {
+        "ref": "speech_08.end"
+      }
+    },
+    {
+      "id": "speech_09",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "sfx_03.end"
+      }
+    },
+    {
+      "id": "speech_10",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "En japonais, oui.",
+      "expression": "smug",
+      "start": {
+        "ref": "speech_09.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_11",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "寿司でも食べててください",
+      "expression": "jito",
+      "start": {
+        "ref": "speech_10.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_04",
+      "type": "sfx",
+      "file": "sfx/ピコッ.mp3",
+      "start": {
+        "ref": "speech_11.end"
+      }
+    },
+    {
+      "id": "speech_12",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "sfx_04.end"
+      }
+    },
+    {
+      "id": "speech_13",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "En anglais, oui.",
+      "expression": "smug",
+      "start": {
+        "ref": "speech_12.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_14",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "ピザでも食べててください",
+      "expression": "jito",
+      "start": {
+        "ref": "speech_13.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_05",
+      "type": "sfx",
+      "file": "sfx/ピコッ.mp3",
+      "start": {
+        "ref": "speech_14.end"
+      }
+    },
+    {
+      "id": "speech_15",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "sfx_05.end"
+      }
+    },
+    {
+      "id": "speech_16",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "Pika ! Pikachu !",
+      "expression": "smile",
+      "start": {
+        "ref": "speech_15.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_17",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "ごめんなピカチュウ、戻ってこい！",
+      "expression": "surprised",
+      "start": {
+        "ref": "speech_16.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_06",
+      "type": "sfx",
+      "file": "sfx/bomb2.mp3",
+      "start": {
+        "ref": "speech_17.end"
+      }
+    },
+    {
+      "id": "subtitle_01",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Parlez-vous français ?\n ",
+      "start": {
+        "ref": "video.start"
+      },
+      "end": {
+        "ref": "speech_02.start"
+      }
+    },
+    {
+      "id": "subtitle_02",
+      "type": "subtitle",
+      "variant": "question",
+      "text": "Parlez-vous français ?\nフランス語話せますか？",
+      "start": {
+        "ref": "speech_02.start"
+      },
+      "end": {
+        "ref": "speech_02.end"
+      }
+    },
+    {
+      "id": "subtitle_anchor",
+      "type": "subtitle",
+      "variant": "question_anchor",
+      "text": "Parlez-vous français ? /\nフランス語話せますか？",
+      "start": {
+        "ref": "speech_03.start"
+      },
+      "end": {
+        "ref": "sfx_06.end"
+      }
+    },
+    {
+      "id": "subtitle_04",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Oui, je parle.\nはい、話せます",
+      "start": {
+        "ref": "speech_04.start"
+      },
+      "end": {
+        "ref": "speech_05.end"
+      }
+    },
+    {
+      "id": "subtitle_07",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Non, je ne parle pas.\nいいえ、話せません",
+      "start": {
+        "ref": "speech_07.start"
+      },
+      "end": {
+        "ref": "speech_08.end"
+      }
+    },
+    {
+      "id": "subtitle_10",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "En japonais, oui.\n日本語なら話せます",
+      "start": {
+        "ref": "speech_10.start"
+      },
+      "end": {
+        "ref": "speech_11.end"
+      }
+    },
+    {
+      "id": "subtitle_13",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "En anglais, oui.\n英語なら話せます",
+      "start": {
+        "ref": "speech_13.start"
+      },
+      "end": {
+        "ref": "speech_14.end"
+      }
+    },
+    {
+      "id": "subtitle_16",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Pika ! Pikachu !\nピカ！ピカチュウ！",
+      "start": {
+        "ref": "speech_16.start"
+      },
+      "end": {
+        "ref": "speech_17.end"
+      }
+    }
+  ]
+}

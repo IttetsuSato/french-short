@@ -99,7 +99,7 @@ export const AUDIO_ASSETS = {
     yellowScream: 'sfx/黄色い悲鳴.mp3',
   },
   bgm: {
-    main: 'bgm/main.mp3',
+    parisFrance: 'bgm/andriih-paris-france-music-571620.mp3',
   },
 } as const;
 
