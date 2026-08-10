@@ -76,6 +76,7 @@ const getVoiceId = (speaker: SpeakerId): string => {
 const synthesize = async (
   text: string,
   speaker: SpeakerId,
+  language: 'fr' | 'ja',
 ): Promise<Buffer> => {
   const apiKey = process.env.ELEVENLABS_API_KEY;
 
@@ -84,6 +85,21 @@ const synthesize = async (
   }
 
   const voiceId = getVoiceId(speaker);
+
+  // apply_language_text_normalization は現状日本語のみサポート
+  const body: Record<string, unknown> = {
+    text,
+    model_id: ELEVENLABS_MODEL_ID,
+    voice_settings: {
+      stability: 0.5,
+      similarity_boost: 0.75,
+    },
+  };
+
+  if (language === 'ja') {
+    body.language_code = 'ja';
+    body.apply_language_text_normalization = true;
+  }
 
   const response = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
@@ -94,14 +110,7 @@ const synthesize = async (
         'Content-Type': 'application/json',
         Accept: 'audio/mpeg',
       },
-      body: JSON.stringify({
-        text,
-        model_id: ELEVENLABS_MODEL_ID,
-        voice_settings: {
-          stability: 0.5,
-          similarity_boost: 0.75,
-        },
-      }),
+      body: JSON.stringify(body),
     },
   );
 
@@ -197,7 +206,7 @@ const main = async () => {
       console.log(
         `Generating ${event.id} (${event.speaker}, ${language}): ${event.text}`,
       );
-      audioBuffer = await synthesize(event.text, event.speaker);
+      audioBuffer = await synthesize(event.text, event.speaker, language);
       bufferByKey.set(key, audioBuffer);
       generated += 1;
     }
