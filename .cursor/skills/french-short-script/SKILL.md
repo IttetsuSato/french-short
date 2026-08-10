@@ -55,11 +55,10 @@ disable-model-invocation: true
 - `speaker`: `alice` | `patchouli`
 - `variant`: `question` | `question_anchor` | `answer`
 - `expression`: `default` | `jito` | `smile` | `angry` | `surprised` | `sad` | `smug`
-- `file`: `public/` を除いた相対パス。台本で使う正規アセット:
-  - `sfx/announcement.mp3`（ファンファーレ）
-  - `sfx/right.mp3`（正解音）
-  - `sfx/bomb2.mp3`（爆音）
-  - `bgm/main.mp3`
+- `file`: `public/` を除いた相対パス。日本語ファイル名もそのまま指定可。台本で使う正規アセット:
+  - SFX: `sfx/announcement.mp3`, `sfx/right.mp3`, `sfx/bomb2.mp3`, `sfx/「わぁーーっ♪」.mp3`, `sfx/ジャジャーン.mp3`, `sfx/ジャン！.mp3`, `sfx/ドンドンパフパフ.mp3`, `sfx/ピコッ.mp3`, `sfx/レベルアップ.mp3`, `sfx/中歓声.mp3`, `sfx/大歓声.mp3`, `sfx/決定ボタンを押す3.mp3`, `sfx/特大歓声.mp3`, `sfx/男声「オーッ！」.mp3`, `sfx/男衆「イエーイ！」.mp3`, `sfx/黄色い悲鳴.mp3`
+  - BGM: `bgm/main.mp3`
+  - 一覧の正典は README「使用できる音声ファイル」と `src/lib/constants.ts` の `SFX_FILE_PATHS` / `BGM_FILE_PATHS`
 
 JSON には `startSeconds` / `durationSeconds` / `language` / `audioFile` を書かない（解決後フィールド）。
 
@@ -109,7 +108,7 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
 - [ ] speech ごとに必要な subtitle がある（画面に出す文言）
 - [ ] 字幕テキスト規約（FRのみ / 両言語 / anchor）が正しい
 - [ ] 初出 question → 以降 question_anchor（必要な場合）
-- [ ] file パスが public/ 抜きで正規アセット
+- [ ] file パスが public/ 抜きで、README / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` にある正規アセット
 ```
 
 任意の機械検証: パーサ相当で読み、失敗メッセージを直す。プロジェクト内では `parseScript` / Studio 読み込みで確認できる。

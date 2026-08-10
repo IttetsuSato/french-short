@@ -78,14 +78,33 @@ export const SUBTITLE_ANCHOR_LAYOUT = {
 export const SUBTITLE_FONT_SIZE = 68;
 export const SUBTITLE_ANCHOR_FONT_SIZE = 36;
 
-/** 台本で参照できる音声アセット（public/ 以下の相対パス） */
+/** 台本で参照できる音声アセット（public/ 以下の相対パス。日本語ファイル名可） */
 export const AUDIO_ASSETS = {
   sfx: {
     announcement: 'sfx/announcement.mp3',
     right: 'sfx/right.mp3',
     bomb: 'sfx/bomb2.mp3',
+    waa: 'sfx/「わぁーーっ♪」.mp3',
+    jajaan: 'sfx/ジャジャーン.mp3',
+    jan: 'sfx/ジャン！.mp3',
+    dondonPafuPafu: 'sfx/ドンドンパフパフ.mp3',
+    piko: 'sfx/ピコッ.mp3',
+    levelUp: 'sfx/レベルアップ.mp3',
+    cheerMedium: 'sfx/中歓声.mp3',
+    cheerBig: 'sfx/大歓声.mp3',
+    decideButton: 'sfx/決定ボタンを押す3.mp3',
+    cheerHuge: 'sfx/特大歓声.mp3',
+    maleOhh: 'sfx/男声「オーッ！」.mp3',
+    crowdYay: 'sfx/男衆「イエーイ！」.mp3',
+    yellowScream: 'sfx/黄色い悲鳴.mp3',
   },
   bgm: {
     main: 'bgm/main.mp3',
   },
 } as const;
+
+/** 台本の sfx.file に使えるパス一覧 */
+export const SFX_FILE_PATHS = Object.values(AUDIO_ASSETS.sfx);
+
+/** 台本の bgm.file に使えるパス一覧 */
+export const BGM_FILE_PATHS = Object.values(AUDIO_ASSETS.bgm);

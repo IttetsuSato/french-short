@@ -19,7 +19,7 @@
     {
       "id": "sfx_01",
       "type": "sfx",
-      "file": "sfx/announcement.mp3",
+      "file": "sfx/ジャジャーン.mp3",
       "start": {"ref": "video.start"}
     },
     {
@@ -47,7 +47,7 @@
     {
       "id": "sfx_02",
       "type": "sfx",
-      "file": "sfx/right.mp3",
+      "file": "sfx/決定ボタンを押す3.mp3",
       "start": {"ref": "speech_05.end"}
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "sfx_03",
       "type": "sfx",
-      "file": "sfx/right.mp3",
+      "file": "sfx/中歓声.mp3",
       "start": {"ref": "speech_08.end"}
     },
     {
@@ -103,7 +103,7 @@
     {
       "id": "sfx_04",
       "type": "sfx",
-      "file": "sfx/right.mp3",
+      "file": "sfx/男声「オーッ！」.mp3",
       "start": {"ref": "speech_11.end"}
     },
     {
@@ -132,7 +132,7 @@
     {
       "id": "sfx_05",
       "type": "sfx",
-      "file": "sfx/right.mp3",
+      "file": "sfx/レベルアップ.mp3",
       "start": {"ref": "speech_14.end"}
     },
     {
@@ -161,8 +161,14 @@
     {
       "id": "sfx_06",
       "type": "sfx",
-      "file": "sfx/bomb2.mp3",
+      "file": "sfx/黄色い悲鳴.mp3",
       "start": {"ref": "speech_17.end"}
+    },
+    {
+      "id": "sfx_06b",
+      "type": "sfx",
+      "file": "sfx/大歓声.mp3",
+      "start": {"ref": "speech_17.end", "offset": 0.15}
     },
     {
       "id": "speech_18",
@@ -191,8 +197,26 @@
     {
       "id": "sfx_07",
       "type": "sfx",
-      "file": "sfx/bomb2.mp3",
+      "file": "sfx/特大歓声.mp3",
       "start": {"ref": "speech_20.end"}
+    },
+    {
+      "id": "sfx_07b",
+      "type": "sfx",
+      "file": "sfx/ドンドンパフパフ.mp3",
+      "start": {"ref": "speech_20.end"}
+    },
+    {
+      "id": "sfx_07c",
+      "type": "sfx",
+      "file": "sfx/男衆「イエーイ！」.mp3",
+      "start": {"ref": "speech_20.end", "offset": 0.2}
+    },
+    {
+      "id": "sfx_07d",
+      "type": "sfx",
+      "file": "sfx/「わぁーーっ♪」.mp3",
+      "start": {"ref": "speech_20.end", "offset": 0.35}
     },
     {
       "id": "subtitle_01",

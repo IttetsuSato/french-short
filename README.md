@@ -148,17 +148,36 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 ### 使用できる音声ファイル
 
-`file` には `public/` からの相対パスを書きます。
+`file` には `public/` からの相対パスを書きます（日本語ファイル名もそのまま指定可。`encodeURI` は不要）。
 
-| ファイル名 | パス | 説明 |
+#### SFX（`public/sfx/`）
+
+| ファイル名 | 台本での `file` | 説明 |
 | --- | --- | --- |
-| `announcement.mp3` | `public/sfx/announcement.mp3` | ファンファーレ |
-| `right.mp3` | `public/sfx/right.mp3` | 正解音 |
-| `bomb2.mp3` | `public/sfx/bomb2.mp3` | 爆音 |
-| `main.mp3` | `public/bgm/main.mp3` | BGM |
+| `announcement.mp3` | `sfx/announcement.mp3` | ファンファーレ |
+| `right.mp3` | `sfx/right.mp3` | 正解音 |
+| `bomb2.mp3` | `sfx/bomb2.mp3` | 爆音 |
+| `「わぁーーっ♪」.mp3` | `sfx/「わぁーーっ♪」.mp3` | わぁーという声 |
+| `ジャジャーン.mp3` | `sfx/ジャジャーン.mp3` | ジャジャーン |
+| `ジャン！.mp3` | `sfx/ジャン！.mp3` | ジャン |
+| `ドンドンパフパフ.mp3` | `sfx/ドンドンパフパフ.mp3` | ドンドンパフパフ |
+| `ピコッ.mp3` | `sfx/ピコッ.mp3` | ピコッ |
+| `レベルアップ.mp3` | `sfx/レベルアップ.mp3` | レベルアップ |
+| `中歓声.mp3` | `sfx/中歓声.mp3` | 中くらいの歓声 |
+| `大歓声.mp3` | `sfx/大歓声.mp3` | 大きな歓声 |
+| `決定ボタンを押す3.mp3` | `sfx/決定ボタンを押す3.mp3` | 決定ボタン |
+| `特大歓声.mp3` | `sfx/特大歓声.mp3` | 特大の歓声 |
+| `男声「オーッ！」.mp3` | `sfx/男声「オーッ！」.mp3` | 男声「オーッ！」 |
+| `男衆「イエーイ！」.mp3` | `sfx/男衆「イエーイ！」.mp3` | 男衆「イエーイ！」 |
+| `黄色い悲鳴.mp3` | `sfx/黄色い悲鳴.mp3` | 黄色い悲鳴 |
 
-台本では `sfx/announcement.mp3` のように `public/` を除いたパスを指定します。  
-定数として `src/lib/constants.ts` の `AUDIO_ASSETS` にも同じパスが定義されています。
+#### BGM（`public/bgm/`）
+
+| ファイル名 | 台本での `file` | 説明 |
+| --- | --- | --- |
+| `main.mp3` | `bgm/main.mp3` | BGM |
+
+定数として `src/lib/constants.ts` の `AUDIO_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` にも同じパスが定義されています。
 
 ### 話者
 
