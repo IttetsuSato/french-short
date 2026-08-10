@@ -72,7 +72,6 @@ const manifest = loadManifestFile(manifestId);
 const propsPayload = {
   events: [],
   durationInFrames: 1,
-  showSafeAreaGuide: false,
   manifestId,
   manifest,
 };
@@ -85,7 +84,7 @@ const remotionArgs =
     : ['render', `--props=${propsPath}`, ...rest];
 
 if (mode === 'render' && rest.length === 0) {
-  remotionArgs.push('FrenchShort', 'out/french-short.mp4');
+  remotionArgs.push('FrenchShort', `out/${manifestId}.mp4`);
 }
 
 console.log(`[remotion] manifest: ${manifestId} (manifest/${manifestId}.json)`);

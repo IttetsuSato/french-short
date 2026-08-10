@@ -41,6 +41,8 @@ npm run dev -- --manifest=sample
 npm run dev -- --manifest=20260809-040046
 ```
 
+Studio で scrub が重いときは `src/lib/editor-config.ts` の `enableBgm` を `false` にする（render 前に `true` に戻す）。セーフエリアガイドも同ファイルの `showSafeAreaGuide`。
+
 ## レンダリング
 
 ```bash
@@ -48,7 +50,7 @@ npm run render
 npm run render -- --manifest=20260809-040046
 ```
 
-出力: `out/french-short.mp4`
+出力: `out/<manifest-id>.mp4`（例: `out/20260810-213457.mp4`）
 
 ## キャラクター素材の抽出
 
@@ -172,7 +174,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 | ファイル名 | 台本での `file` | 説明 |
 | --- | --- | --- |
-| `main.mp3` | `bgm/main.mp3` | BGM |
+| `andriih-paris-france-music-571620.mp3` | `bgm/andriih-paris-france-music-571620.mp3` | BGM |
 
 定数として `src/lib/constants.ts` の `AUDIO_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` にも同じパスが定義されています。
 
@@ -194,7 +196,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
     {
       "id": "bgm_main",
       "type": "bgm",
-      "file": "bgm/main.mp3",
+      "file": "bgm/andriih-paris-france-music-571620.mp3",
       "start": {"ref": "video.start"}
     },
     {

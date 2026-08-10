@@ -107,8 +107,6 @@ export type VoiceoverManifest = {
 export type FrenchShortProps = {
   events: ResolvedEvent[];
   durationInFrames: number;
-  /** コードで true/false を切り替えてセーフエリアガイドを確認する */
-  showSafeAreaGuide: boolean;
   /** remotion-cli が --manifest から注入 */
   manifestId?: string;
   /** remotion-cli が manifest/<id>.json の内容を注入 */

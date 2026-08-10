@@ -9,6 +9,7 @@ import {SubtitleLayer} from '../components/layer/SubtitleLayer';
 import {SafeAreaGuide} from '../components/SafeAreaGuide';
 import type {ExpressionId} from '../components/character/characterFace/face-types';
 import {FPS} from '../lib/constants';
+import {enableBgm, showSafeAreaGuide} from '../lib/editor-config';
 import type {
   FrenchShortProps,
   ResolvedEvent,
@@ -43,7 +44,6 @@ const findActiveSpeech = (
 export const FrenchShort: React.FC<FrenchShortProps> = ({
   events,
   durationInFrames,
-  showSafeAreaGuide,
 }) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
@@ -101,6 +101,10 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
     }
 
     if (event.type === 'bgm') {
+      if (!enableBgm) {
+        return null;
+      }
+
       return (
         <BgmLayer
           key={event.id}

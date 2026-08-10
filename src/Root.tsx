@@ -75,7 +75,6 @@ const resolveEventsWithAudio = async (
 export const defaultFrenchShortProps: FrenchShortProps = {
   events: [],
   durationInFrames: secondsToFramesAtFps(DEFAULT_SPEECH_DURATION_SECONDS),
-  showSafeAreaGuide: false,
 };
 
 const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
