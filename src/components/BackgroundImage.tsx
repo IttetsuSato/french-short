@@ -3,7 +3,7 @@ import {Img, staticFile} from 'remotion';
 import {HEIGHT, SAFE_AREA, WIDTH} from '../lib/constants';
 
 /** public/ 以下のデフォルト背景（相対パス） */
-export const DEFAULT_BACKGROUND_SRC = 'assets/bg/35061635_m.jpg';
+export const DEFAULT_BACKGROUND_SRC = 'assets/bg/35061631_m.jpg';
 
 const SAFE_AREA_HEIGHT = HEIGHT - SAFE_AREA.top - SAFE_AREA.bottom;
 
