@@ -8,7 +8,7 @@ import {
   HEIGHT,
   WIDTH,
 } from './lib/constants';
-import {getVoiceoverRunId, loadVoiceoverRun} from './lib/load-voiceover-run';
+import {loadManifestRun, normalizeManifestId} from './lib/load-manifest';
 import {
   getTimelineDurationSeconds,
   resolveTimeline,
@@ -81,8 +81,17 @@ export const defaultFrenchShortProps: FrenchShortProps = {
 const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
   props,
 }) => {
-  const runId = getVoiceoverRunId();
-  const {script, speechAudioFiles} = await loadVoiceoverRun(runId);
+  if (!props.manifest || !props.manifestId) {
+    throw new Error(
+      'Manifest props missing. Use npm run dev / npm run render with --manifest=<id>.',
+    );
+  }
+
+  const manifestId = normalizeManifestId(props.manifestId);
+  const {script, speechAudioFiles} = loadManifestRun({
+    manifestId,
+    manifest: props.manifest,
+  });
   const initialEvents = resolveTimeline(script, {}, {}, speechAudioFiles);
   const events = await resolveEventsWithAudio(
     script,
@@ -96,6 +105,7 @@ const calculateMetadata: CalculateMetadataFunction<FrenchShortProps> = async ({
     durationInFrames,
     props: {
       ...props,
+      manifestId,
       events,
       durationInFrames,
     },

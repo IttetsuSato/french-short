@@ -13,6 +13,6 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "data"],
+  "include": ["src", "tools"],
   "exclude": ["remotion.config.ts"]
 }

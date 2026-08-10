@@ -1,0 +1,3 @@
+# Generated voiceover manifests (sample.json and timestamped runs)
+*.json
+!.gitkeep

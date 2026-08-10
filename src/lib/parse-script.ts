@@ -90,6 +90,16 @@ const parseSpeechEvent = (
     event.expression = raw.expression;
   }
 
+  if (raw.audioFile !== undefined) {
+    if (typeof raw.audioFile !== 'string' || !raw.audioFile.trim()) {
+      throw new Error(
+        `Invalid audioFile at ${context} (${raw.id}). Use a non-empty string.`,
+      );
+    }
+
+    event.audioFile = raw.audioFile.trim();
+  }
+
   return event;
 };
 

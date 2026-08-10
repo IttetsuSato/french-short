@@ -6,7 +6,8 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# Generated voiceover files (sample/ and timestamped runs)
+# Generated voiceover audio (sample/ and timestamped runs)
 public/voiceover/**/*.mp3
-public/voiceover/**/manifest.json
-public/voiceover/**/script.json
+
+# Injected by remotion-cli for Studio / render
+.remotion-input-props.json

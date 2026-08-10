@@ -16,6 +16,8 @@ export type ScriptSpeechEvent = {
   text: string;
   start: ScriptStartRef;
   expression?: ExpressionId;
+  /** generate:voiceover 後のスナップショットのみ。作者台本には書かない */
+  audioFile?: string;
 };
 
 export type ScriptSubtitleEvent = {
@@ -94,22 +96,21 @@ export type ResolvedEvent =
   | ResolvedBgmEvent
   | ResolvedSfxEvent;
 
+export type VoiceoverManifest = {
+  compositionId: string;
+  generatedAt: string;
+  sourceScript: string;
+  /** 生成時の台本スナップショット（speech に audioFile を付与） */
+  script: VideoScript;
+};
+
 export type FrenchShortProps = {
   events: ResolvedEvent[];
   durationInFrames: number;
   /** コードで true/false を切り替えてセーフエリアガイドを確認する */
   showSafeAreaGuide: boolean;
-};
-
-export type VoiceoverManifest = {
-  compositionId: string;
-  generatedAt: string;
-  sourceScript: string;
-  speeches: Array<{
-    id: string;
-    speaker: SpeakerId;
-    text: string;
-    language: 'fr' | 'ja';
-    audioFile: string;
-  }>;
+  /** remotion-cli が --manifest から注入 */
+  manifestId?: string;
+  /** remotion-cli が manifest/<id>.json の内容を注入 */
+  manifest?: VoiceoverManifest;
 };

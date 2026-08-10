@@ -139,14 +139,14 @@ const formatRunId = (date: Date): string => {
 const parseArgs = (argv: string[]) => {
   const positional = argv.filter((arg) => !arg.startsWith('--'));
   const inputPath =
-    positional[0] ?? path.join(projectRoot, 'data', 'sample.json');
+    positional[0] ?? path.join(projectRoot, 'scripts', 'sample.json');
 
   return {inputPath};
 };
 
 const isSampleScript = (inputPath: string): boolean => {
   const resolved = path.resolve(inputPath);
-  const samplePath = path.resolve(projectRoot, 'data', 'sample.json');
+  const samplePath = path.resolve(projectRoot, 'scripts', 'sample.json');
 
   return resolved === samplePath;
 };
@@ -166,24 +166,22 @@ const main = async () => {
   const speeches = listSpeechEvents(script);
   const generatedAt = new Date();
   const runId = isSampleScript(absoluteInput) ? 'sample' : formatRunId(generatedAt);
-  const outputDir = path.join(projectRoot, 'public', 'voiceover', runId);
+  const audioDir = path.join(projectRoot, 'public', 'voiceover', runId);
+  const manifestDir = path.join(projectRoot, 'manifest');
+  const manifestPath = path.join(manifestDir, `${runId}.json`);
 
-  if (existsSync(outputDir)) {
-    rmSync(outputDir, {recursive: true, force: true});
+  if (existsSync(audioDir)) {
+    rmSync(audioDir, {recursive: true, force: true});
   }
 
-  mkdirSync(outputDir, {recursive: true});
+  mkdirSync(audioDir, {recursive: true});
+  mkdirSync(manifestDir, {recursive: true});
 
   const sourceScript = path
     .relative(projectRoot, absoluteInput)
     .replaceAll('\\', '/');
 
-  const manifest: VoiceoverManifest = {
-    compositionId: 'FrenchShort',
-    generatedAt: generatedAt.toISOString(),
-    sourceScript,
-    speeches: [],
-  };
+  const audioFileBySpeechId = new Map<string, string>();
 
   /** 同一 generate 内: speaker+text → 音声バッファ */
   const bufferByKey = new Map<string, Buffer>();
@@ -192,7 +190,7 @@ const main = async () => {
 
   for (const event of speeches) {
     const audioFile = `${event.id}.mp3`;
-    const outputPath = path.join(outputDir, audioFile);
+    const outputPath = path.join(audioDir, audioFile);
     const language = detectLanguage(event.text);
     const key = cacheKey(event.speaker, event.text);
     let audioBuffer = bufferByKey.get(key);
@@ -212,30 +210,38 @@ const main = async () => {
     }
 
     writeFileSync(outputPath, audioBuffer);
-
-    manifest.speeches.push({
-      id: event.id,
-      speaker: event.speaker,
-      text: event.text,
-      language,
-      audioFile,
-    });
+    audioFileBySpeechId.set(event.id, audioFile);
   }
 
-  writeFileSync(
-    path.join(outputDir, 'manifest.json'),
-    JSON.stringify(manifest, null, 2),
-  );
-  writeFileSync(path.join(outputDir, 'script.json'), raw);
+  const snapshotScript: VideoScript = {
+    ...script,
+    events: script.events.map((event) => {
+      if (event.type !== 'speech') {
+        return event;
+      }
+
+      return {
+        ...event,
+        audioFile: audioFileBySpeechId.get(event.id),
+      };
+    }),
+  };
+
+  const manifest: VoiceoverManifest = {
+    compositionId: 'FrenchShort',
+    generatedAt: generatedAt.toISOString(),
+    sourceScript,
+    script: snapshotScript,
+  };
+
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
   console.log(`\nSaved voiceover run: public/voiceover/${runId}/`);
   console.log(
     `Summary: api_calls=${generated}, reused_in_run=${reusedInRun}, speeches=${speeches.length}`,
   );
-  console.log(`Manifest: public/voiceover/${runId}/manifest.json`);
-  console.log(
-    `\nPreview:\n  npm run dev -- --voiceover=${runId}`,
-  );
+  console.log(`Manifest: manifest/${runId}.json`);
+  console.log(`\nPreview:\n  npm run dev -- --manifest=${runId}`);
 };
 
 main().catch((error) => {

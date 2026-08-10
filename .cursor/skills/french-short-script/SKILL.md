@@ -1,6 +1,6 @@
 ---
 name: french-short-script
-description: Create, edit, and validate french-short video script JSON (event-timeline with speech/subtitle/bgm/sfx). Use when the user asks to write or update a 台本 JSON under data/, or when explicitly invoking this skill.
+description: Create, edit, and validate french-short video script JSON (event-timeline with speech/subtitle/bgm/sfx). Use when the user asks to write or update a 台本 JSON under scripts/, or when explicitly invoking this skill.
 disable-model-invocation: true
 ---
 
@@ -8,12 +8,12 @@ disable-model-invocation: true
 
 ## When to use
 
-- 新規台本を `data/<name>.json` に書く
+- 新規台本を `scripts/<name>.json` に書く
 - 既存台本を編集する
 - スキーマ・字幕規約・参照チェーンを検証する
 
 正規ドキュメント: [README.md](../../../README.md) の「台本形式」「LLM向けルール」  
-完成例: [data/sample.json](../../../data/sample.json)  
+完成例: [scripts/sample.json](../../../scripts/sample.json)  
 型・パーサ: `src/lib/types.ts`, `src/lib/parse-script.ts`
 
 このプロジェクトに scene / storyboard 型はない。すべてフラットな `events[]` の参照タイムライン。
@@ -64,7 +64,7 @@ JSON には `startSeconds` / `durationSeconds` / `language` / `audioFile` を書
 
 ## 典型タイムライン（パターン）
 
-`data/sample.json` の流れをデフォルトとする:
+`scripts/sample.json` の流れをデフォルトとする:
 
 1. **導入**: FR speech → JA speech。それぞれ対応 `question` 字幕
 2. **お題固定**: 3 通し目以降は `question_anchor` を長い区間で張り、`answer` は各返答 speech に合わせる
@@ -82,9 +82,9 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
 2. speech の並びを先に決め、`start.ref` で鎖をつなぐ
 3. 各 speech に対応する `subtitle` を別イベントで追加（テキスト規約どおり）
 4. 必要なら sfx / bgm を独立イベントで追加
-5. `data/<name>.json` に UTF-8 JSON を書き出す（末尾カンマなし）
+5. `scripts/<name>.json` に UTF-8 JSON を書き出す（末尾カンマなし）
 6. 下の検証チェックリストを通す
-7. 完了報告ではパスとイベント概要のみ。勝手に `generate:voiceover` や Studio 配線はしない（依頼があれば）。音声は `npm run generate:voiceover -- data/<name>.json`（sample 以外は timestamp フォルダ）。プレビューは `npm run dev -- --voiceover=<runId>`（省略時 sample）
+7. 完了報告ではパスとイベント概要のみ。勝手に `generate:voiceover` や Studio 配線はしない（依頼があれば）。音声は `npm run generate:voiceover -- scripts/<name>.json`（sample 以外は timestamp id）。プレビューは `npm run dev -- --manifest=<id>`（省略時 sample）
 
 ### 編集
 
@@ -154,4 +154,4 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
 }
 ```
 
-より長い構成は必ず [data/sample.json](../../../data/sample.json) に合わせる。
+より長い構成は必ず [scripts/sample.json](../../../scripts/sample.json) に合わせる。

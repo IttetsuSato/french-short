@@ -18,37 +18,34 @@ JSON 台本の `speech` イベントから ElevenLabs で MP3 を生成:
 ```bash
 npm run generate:voiceover
 # または任意の JSON を指定
-npm run generate:voiceover -- data/my-script.json
+npm run generate:voiceover -- scripts/my-script.json
 ```
 
-生成先:
+生成先（同じ id で揃う）:
 
-- `data/sample.json` → `public/voiceover/sample/`（固定）
-- それ以外 → `public/voiceover/<YYYYMMDD-HHmmss>/`（タイムスタンプ付き）
+- `scripts/sample.json` → `manifest/sample.json` + `public/voiceover/sample/*.mp3`（固定）
+- それ以外 → `manifest/<YYYYMMDD-HHmmss>.json` + `public/voiceover/<YYYYMMDD-HHmmss>/*.mp3`
 
-各ランフォルダの中身:
-
-- `*.mp3` — セリフごとの音声（ファイル名はイベント ID）
-- `manifest.json` — メタデータ
-- `script.json` — 生成時の台本スナップショット
+- `manifest/<id>.json` — メタデータ + 生成時の台本スナップショット（`script`。speech に `audioFile` 付き）
+- `public/voiceover/<id>/*.mp3` — セリフごとの音声（ファイル名はイベント ID）
 
 同一 generate 内で `speaker` + `text` が同じものは API を 1 回だけ呼び、各イベント ID の MP3 に書き出します。
 
 ## 開発
 
-Remotion Studio でプレビュー（1080×1920 縦型）。使う voiceover ランは `--voiceover` で指定（省略時は `sample`）:
+Remotion Studio でプレビュー（1080×1920 縦型）。使う manifest は `--manifest=<id>` で指定（省略時は `sample`）:
 
 ```bash
 npm run dev
-npm run dev -- --voiceover=sample
-npm run dev -- --voiceover=20260809-040046
+npm run dev -- --manifest=sample
+npm run dev -- --manifest=20260809-040046
 ```
 
 ## レンダリング
 
 ```bash
 npm run render
-npm run render -- --voiceover=20260809-040046
+npm run render -- --manifest=20260809-040046
 ```
 
 出力: `out/french-short.mp4`
@@ -291,11 +288,15 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 ## プロジェクト構成
 
 ```
-data/
-  sample.json                      # サンプル台本
 scripts/
+  sample.json                      # サンプル台本
+  <name>.json                      # 各動画の台本
+manifest/
+  sample.json                      # デフォルト（generate 済み）
+  <timestamp>.json                 # 生成ランのメタ + 台本スナップショット
+tools/
   generate-voiceover.ts            # ElevenLabs 音声生成
-  remotion-cli.ts                  # Studio / render（--voiceover 対応）
+  remotion-cli.ts                  # Studio / render（--manifest 対応）
   extract-character-parts.ts       # PSD → パーツ PNG
 src/
   compositions/FrenchShort.tsx     # メインコンポジション
@@ -308,13 +309,13 @@ src/
   lib/
     parse-script.ts                # JSON パーサー
     resolve-timeline.ts            # タイムライン解決
-    load-voiceover-run.ts          # voiceover ラン読み込み
+    load-manifest.ts               # manifest props の検証・音声パス解決
     constants.ts                   # 定数・音声アセットパス
 public/
   assets/characters/               # PSD・抽出済みパーツ PNG
   voiceover/
-    sample/                        # デフォルト音声ラン
-    <timestamp>/                   # 生成ラン（mp3 + manifest + script）
+    sample/                        # デフォルト音声
+    <timestamp>/                   # 生成ランの mp3
   sfx/                             # 効果音 MP3
   bgm/                             # BGM MP3
 ```
