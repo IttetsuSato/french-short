@@ -63,7 +63,7 @@
       "id": "speech_05",
       "type": "speech",
       "speaker": "alice",
-      "text": "いいね〜",
+      "text": "話せるの！いいね〜！",
       "expression": "smile",
       "start": {
         "ref": "speech_04.end",
@@ -102,7 +102,7 @@
       "id": "speech_08",
       "type": "speech",
       "speaker": "alice",
-      "text": "あらー、残念",
+      "text": "え、話せないの？...残念です",
       "expression": "sad",
       "start": {
         "ref": "speech_07.end",
@@ -130,7 +130,7 @@
       "id": "speech_10",
       "type": "speech",
       "speaker": "patchouli",
-      "text": "En japonais, oui.",
+      "text": "Non, mais je parle japonais.",
       "expression": "smug",
       "start": {
         "ref": "speech_09.end",
@@ -141,7 +141,7 @@
       "id": "speech_11",
       "type": "speech",
       "speaker": "alice",
-      "text": "寿司でも食べててください",
+      "text": "日本語？...寿司でも食べててください",
       "expression": "jito",
       "start": {
         "ref": "speech_10.end",
@@ -169,7 +169,7 @@
       "id": "speech_13",
       "type": "speech",
       "speaker": "patchouli",
-      "text": "En anglais, oui.",
+      "text": "Non, mais je parle anglais.",
       "expression": "smug",
       "start": {
         "ref": "speech_12.end",
@@ -180,7 +180,7 @@
       "id": "speech_14",
       "type": "speech",
       "speaker": "alice",
-      "text": "ピザでも食べててください",
+      "text": "英語？...ピザでも食べててください",
       "expression": "jito",
       "start": {
         "ref": "speech_13.end",
@@ -208,8 +208,8 @@
       "id": "speech_16",
       "type": "speech",
       "speaker": "patchouli",
-      "text": "Pika ! Pikachu !",
-      "expression": "smile",
+      "text": "Non, mais je parle italien.",
+      "expression": "smug",
       "start": {
         "ref": "speech_15.end",
         "offset": 0.4
@@ -219,8 +219,8 @@
       "id": "speech_17",
       "type": "speech",
       "speaker": "alice",
-      "text": "ごめんなピカチュウ、戻ってこい！",
-      "expression": "surprised",
+      "text": "イタリア語？...ピッツァでも食べててください",
+      "expression": "jito",
       "start": {
         "ref": "speech_16.end",
         "offset": 0.4
@@ -229,9 +229,48 @@
     {
       "id": "sfx_06",
       "type": "sfx",
-      "file": "sfx/bomb2.mp3",
+      "file": "sfx/ピコッ.mp3",
       "start": {
         "ref": "speech_17.end"
+      }
+    },
+    {
+      "id": "speech_18",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "Parlez-vous français ?",
+      "start": {
+        "ref": "sfx_06.end"
+      }
+    },
+    {
+      "id": "speech_19",
+      "type": "speech",
+      "speaker": "patchouli",
+      "text": "Non, mais je parle aïnou.",
+      "expression": "smug",
+      "start": {
+        "ref": "speech_18.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "speech_20",
+      "type": "speech",
+      "speaker": "alice",
+      "text": "いや、北海道の先住民族か！...サケでも食べててください",
+      "expression": "surprised",
+      "start": {
+        "ref": "speech_19.end",
+        "offset": 0.4
+      }
+    },
+    {
+      "id": "sfx_07",
+      "type": "sfx",
+      "file": "sfx/男声「オーッ！」.mp3",
+      "start": {
+        "ref": "speech_20.end"
       }
     },
     {
@@ -262,12 +301,12 @@
       "id": "subtitle_anchor",
       "type": "subtitle",
       "variant": "question_anchor",
-      "text": "Parlez-vous français ? /\nフランス語話せますか？",
+      "text": "Parlez-vous français ?\nフランス語話せますか？",
       "start": {
         "ref": "speech_03.start"
       },
       "end": {
-        "ref": "sfx_06.end"
+        "ref": "sfx_07.end"
       }
     },
     {
@@ -298,7 +337,7 @@
       "id": "subtitle_10",
       "type": "subtitle",
       "variant": "answer",
-      "text": "En japonais, oui.\n日本語なら話せます",
+      "text": "Non, mais je parle japonais.\n日本語なら話せます",
       "start": {
         "ref": "speech_10.start"
       },
@@ -310,7 +349,7 @@
       "id": "subtitle_13",
       "type": "subtitle",
       "variant": "answer",
-      "text": "En anglais, oui.\n英語なら話せます",
+      "text": "Non, mais je parle anglais.\n英語なら話せます",
       "start": {
         "ref": "speech_13.start"
       },
@@ -322,12 +361,24 @@
       "id": "subtitle_16",
       "type": "subtitle",
       "variant": "answer",
-      "text": "Pika ! Pikachu !\nピカ！ピカチュウ！",
+      "text": "Non, mais je parle italien.\nイタリア語なら話せます",
       "start": {
         "ref": "speech_16.start"
       },
       "end": {
         "ref": "speech_17.end"
+      }
+    },
+    {
+      "id": "subtitle_19",
+      "type": "subtitle",
+      "variant": "answer",
+      "text": "Non, mais je parle aïnou.\nアイヌ語なら話せます",
+      "start": {
+        "ref": "speech_19.start"
+      },
+      "end": {
+        "ref": "speech_20.end"
       }
     }
   ]

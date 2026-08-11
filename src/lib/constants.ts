@@ -16,7 +16,7 @@ export const SPEAKER_VOICE_ENV: Record<SpeakerId, string> = {
   patchouli: 'ELEVENLABS_VOICE_ID_PATCHOULI',
 };
 
-export const ELEVENLABS_MODEL_ID = 'eleven_multilingual_v2';
+export const ELEVENLABS_MODEL_ID = 'eleven_v3';
 
 export const SPEAKER_DISPLAY: Record<
   SpeakerId,

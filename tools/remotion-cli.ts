@@ -72,10 +72,10 @@ loadEnvFile(projectRoot);
 const {manifestId, rest} = parseArgs(process.argv.slice(3));
 const manifest = loadManifestFile(manifestId);
 
-const enableBgm = parseEnvBool(
-  process.env.ENABLE_BGM,
-  mode === 'render',
-);
+const enableBgm =
+  mode === 'render'
+    ? true
+    : parseEnvBool(process.env.ENABLE_BGM, false);
 const showSafeAreaGuide = parseEnvBool(
   process.env.SHOW_SAFE_AREA_GUIDE,
   false,
@@ -104,7 +104,7 @@ if (mode === 'render' && rest.length === 0) {
 console.log(`[remotion] manifest: ${manifestId} (manifest/${manifestId}.json)`);
 console.log(
   `[remotion] enableBgm=${enableBgm} showSafeAreaGuide=${showSafeAreaGuide}` +
-    ` (defaults: studio BGM off / render BGM on; override via .env)`,
+    ` (studio: ENABLE_BGM, default off; render: always on)`,
 );
 
 const child = spawn(

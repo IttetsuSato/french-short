@@ -43,20 +43,15 @@ const synthesize = async (
 
   const voiceId = getVoiceId(speaker);
 
-  // apply_language_text_normalization は現状日本語のみサポート
-  const body: Record<string, unknown> = {
+  const body = {
     text,
     model_id: ELEVENLABS_MODEL_ID,
+    language_code: language,
     voice_settings: {
       stability: 0.5,
       similarity_boost: 0.75,
     },
   };
-
-  if (language === 'ja') {
-    body.language_code = 'ja';
-    body.apply_language_text_normalization = true;
-  }
 
   const response = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,

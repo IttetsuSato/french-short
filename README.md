@@ -41,7 +41,7 @@ npm run dev -- --manifest=sample
 npm run dev -- --manifest=20260809-040046
 ```
 
-Studio で scrub が重いときは `.env` の `ENABLE_BGM` を省略（Studio デフォルトオフ）か `false` にする。`npm run render` は未設定なら BGM オン。セーフエリアガイドは `SHOW_SAFE_AREA_GUIDE=true`。
+Studio で scrub が重いときは `.env` の `ENABLE_BGM` を省略（Studio デフォルトオフ）か `false` にする。`npm run render` は env に関係なく常に BGM オン。セーフエリアガイドは `SHOW_SAFE_AREA_GUIDE=true`。
 
 ## レンダリング
 
