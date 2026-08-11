@@ -25,7 +25,7 @@ export const SPEAKER_DISPLAY: Record<
   alice: {
     name: 'アリス',
     side: 'left',
-    color: '#2563eb',
+    color: '#eab308',
   },
   patchouli: {
     name: 'パチュリー',
@@ -67,16 +67,14 @@ export const SUBTITLE_HERO_LAYOUT = {
 } as const;
 
 export const SUBTITLE_ANCHOR_LAYOUT = {
-  right: 48,
+  horizontalMargin: SUBTITLE_HERO_LAYOUT.horizontalMargin,
   top: SAFE_AREA.top,
-  width: 480,
-  paddingX: 20,
-  paddingY: 16,
-  borderRadius: 12,
+  paddingX: SUBTITLE_HERO_LAYOUT.paddingX,
+  paddingY: SUBTITLE_HERO_LAYOUT.paddingY,
+  borderRadius: SUBTITLE_HERO_LAYOUT.borderRadius,
 } as const;
 
 export const SUBTITLE_FONT_SIZE = 68;
-export const SUBTITLE_ANCHOR_FONT_SIZE = 36;
 
 /** 台本で参照できる音声アセット（public/ 以下の相対パス。日本語ファイル名可） */
 export const AUDIO_ASSETS = {
