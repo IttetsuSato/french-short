@@ -63,7 +63,7 @@ const loadManifestFile = (manifestId: string) => {
 const mode = process.argv[2];
 
 if (mode !== 'studio' && mode !== 'render') {
-  console.error('Usage: tsx tools/remotion-cli.ts <studio|render> [...args]');
+  console.error('Usage: tsx cli/remotion-cli.ts <studio|render> [...args]');
   process.exit(1);
 }
 
