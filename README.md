@@ -43,9 +43,9 @@ src/
   compositions/FrenchShort.tsx     # メインコンポジション
   components/
     character/
-      Alice.tsx / Patchouli.tsx    # 顔のみ（config → CharacterFace）
-      characterFace/               # 顔合成・表情解決・口パク
-      characterFull/               # 全身立ち絵（AliceFull / PatchouliFull）
+      Alice.tsx / Patchouli.tsx         # 顔のみ（config → CharacterFace）
+      AliceFull.tsx / PatchouliFull.tsx # 全身立ち絵
+      characterFace/                    # レイヤー合成・表情解決・口パク
     layer/                         # speech / subtitle / sfx / bgm などのレイヤー
     Subtitle.tsx                   # 字幕 UI
   lib/
@@ -130,8 +130,8 @@ npm run extract:characters
 
 コンポーネント:
 
-- 顔のみ: `Alice` / `Patchouli`（`characterFace/`）
-- 全身: `AliceFull` / `PatchouliFull`（`characterFull/`）— `CharacterStage` はこちらを使用
+- 顔のみ: `Alice` / `Patchouli`
+- 全身: `AliceFull` / `PatchouliFull` — `CharacterStage` はこちらを使用
 
 ### 台本形式（JSON）
 

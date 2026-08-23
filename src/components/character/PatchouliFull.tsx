@@ -1,22 +1,25 @@
 import React from 'react';
 import {
-  CharacterFull,
+  CharacterFace,
+  type CharacterFaceProps,
+} from './characterFace/CharacterFace';
+import {
   createEmptyFaceSlots,
   facePart,
-  type CharacterFullConfig,
-  type CharacterFullProps,
+  type CharacterFaceConfig,
   type ExpressionId,
-} from './CharacterFull';
+} from './characterFace/face-types';
 
 const part = facePart;
 
-const parts: CharacterFullConfig['parts'] = {
-  [part('base', '人形')]: 'parts/base/人形.png',
+const parts: CharacterFaceConfig['parts'] = {
+  [part('base', '帽子（後）')]: 'parts/base/帽子（後）.png',
   [part('base', '基礎')]: 'parts/base/基礎.png',
   [part('face', 'ほっぺ')]: 'parts/face/ほっぺ.png',
   [part('face', '赤らめ')]: 'parts/face/赤らめ.png',
   [part('face', '青ざめ')]: 'parts/face/青ざめ.png',
   [part('face', '真っ赤')]: 'parts/face/真っ赤.png',
+  [part('face', '帽子影')]: 'parts/face/帽子影.png',
   [part('face', '線画')]: 'parts/face/線画.png',
   [part('mouth', '普通口')]: 'parts/mouth/普通口.png',
   [part('mouth', 'にこ')]: 'parts/mouth/にこ.png',
@@ -31,11 +34,13 @@ const parts: CharacterFullConfig['parts'] = {
   [part('eyes', 'にこっ')]: 'parts/eyes/にこっ.png',
   [part('eyes', '閉じ')]: 'parts/eyes/閉じ.png',
   [part('eyes', 'ビックリ')]: 'parts/eyes/ビックリ.png',
+  [part('eyes', 'たれ目')]: 'parts/eyes/たれ目.png',
   [part('eyes', '怒り')]: 'parts/eyes/怒り.png',
   [part('eyes', 'ニヤ目')]: 'parts/eyes/ニヤ目.png',
   [part('brows', '普通眉')]: 'parts/brows/普通眉.png',
   [part('brows', 'つり眉')]: 'parts/brows/つり眉.png',
   [part('brows', 'さがり眉')]: 'parts/brows/さがり眉.png',
+  [part('extras', '帽子(前)')]: 'parts/extras/帽子(前).png',
   [part('extras', '怒り')]: 'parts/extras/怒り.png',
   [part('extras', '汗1')]: 'parts/extras/汗1.png',
   [part('extras', '涙')]: 'parts/extras/涙.png',
@@ -44,7 +49,7 @@ const parts: CharacterFullConfig['parts'] = {
 
 const expressions: Record<
   ExpressionId,
-  CharacterFullConfig['expressions'][ExpressionId]
+  CharacterFaceConfig['expressions'][ExpressionId]
 > = {
   default: {},
   jito: {
@@ -67,9 +72,8 @@ const expressions: Record<
     mouth: part('mouth', '口大'),
     extras: [part('extras', '汗1')],
   },
-  // 全身 PSD に「たれ目」が無いためジト目＋さがり眉で代用
   sad: {
-    eyes: part('eyes', 'ジト目'),
+    eyes: part('eyes', 'たれ目'),
     brows: part('brows', 'さがり眉'),
     mouth: part('mouth', 'むい'),
     extras: [part('extras', '涙')],
@@ -81,35 +85,40 @@ const expressions: Record<
   },
 };
 
-const aliceFullConfig: CharacterFullConfig = {
-  assetRoot: 'assets/characters/alice-full',
+const patchouliFullConfig: CharacterFaceConfig = {
+  assetRoot: 'assets/characters/patchouli-full',
   width: 1000,
   height: 1000,
   parts,
   baseSlots: {
     ...createEmptyFaceSlots(),
-    base: [part('base', '基礎')],
+    base: [part('base', '帽子（後）'), part('base', '基礎')],
     cheek: part('face', 'ほっぺ'),
     line: part('face', '線画'),
-    eyes: part('eyes', '普通目'),
+    hatShadow: part('face', '帽子影'),
+    eyes: part('eyes', 'ジト目'),
     brows: part('brows', '普通眉'),
-    mouth: part('mouth', '普通口'),
-    doll: part('base', '人形'),
+    mouth: part('mouth', '△'),
+    front: part('extras', '帽子(前)'),
   },
   defaultExpression: 'default',
   expressions,
   lipSync: {
-    closed: part('mouth', '真一文字'),
+    closed: part('mouth', '△'),
     open: part('mouth', '口小'),
     intervalFrames: 3,
   },
 };
 
-export type AliceFullProps = Omit<CharacterFullProps, 'config'>;
+export type PatchouliFullProps = Omit<CharacterFaceProps, 'config'>;
 
-/** アリスの全身立ち絵（表情・口パク対応） */
-export const AliceFull: React.FC<AliceFullProps> = (props) => {
+/** パチュリーの全身立ち絵（表情・口パク対応） */
+export const PatchouliFull: React.FC<PatchouliFullProps> = (props) => {
   return (
-    <CharacterFull displayWidth={400} {...props} config={aliceFullConfig} />
+    <CharacterFace
+      displayWidth={400}
+      {...props}
+      config={patchouliFullConfig}
+    />
   );
 };

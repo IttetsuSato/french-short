@@ -2,8 +2,8 @@ import React from 'react';
 import {SAFE_AREA} from '../../lib/constants';
 import type {SpeakerId} from '../../lib/types';
 import type {ExpressionId} from '../character/characterFace/face-types';
-import {AliceFull} from '../character/characterFull/AliceFull';
-import {PatchouliFull} from '../character/characterFull/PatchouliFull';
+import {AliceFull} from '../character/AliceFull';
+import {PatchouliFull} from '../character/PatchouliFull';
 
 const ALICE_STYLE: React.CSSProperties = {
   position: 'absolute',
