@@ -43,10 +43,10 @@ const resolveEventsWithAudio = async (
   const sfxDurations: Record<string, number> = {};
 
   for (const event of events) {
-    if (event.type === 'speech') {
-      if (event.audioFile) {
+    if (event.component === 'Speech') {
+      if (event.props.audioFile) {
         speechDurations[event.id] = await getAudioDuration(
-          `voiceover/${event.audioFile}`,
+          `voiceover/${event.props.audioFile}`,
           event.durationSeconds,
         );
       } else {
@@ -56,9 +56,9 @@ const resolveEventsWithAudio = async (
       continue;
     }
 
-    if (event.type === 'sfx') {
+    if (event.component === 'Sfx') {
       sfxDurations[event.id] = await getAudioDuration(
-        event.file,
+        event.props.file,
         event.durationSeconds,
       );
     }

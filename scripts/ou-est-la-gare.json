@@ -1,228 +1,377 @@
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
       "id": "bgm_main",
-      "type": "bgm",
-      "file": "bgm/andriih-paris-france-music-571620.mp3",
-      "start": {"ref": "video.start"}
+      "component": "Bgm",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "file": "bgm/andriih-paris-france-music-571620.mp3"
+      }
     },
     {
       "id": "sfx_01",
-      "type": "sfx",
-      "file": "sfx/ジャジャーン.mp3",
-      "start": {"ref": "video.start"}
+      "component": "Sfx",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "file": "sfx/ジャジャーン.mp3"
+      }
     },
     {
       "id": "speech_01",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[cheerful] Où est la gare ?",
-      "expression": "smile",
-      "start": {"ref": "sfx_01.start", "offset": 0.8}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_01.start",
+        "offset": 0.8
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[cheerful] Où est la gare ?",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_02",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[cheerful] 駅はどこですか？",
-      "start": {"ref": "speech_01.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_01.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[cheerful] 駅はどこですか？"
+      }
     },
     {
       "id": "speech_03",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[curious] Où est la gare ?",
-      "start": {"ref": "speech_02.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_02.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[curious] Où est la gare ?"
+      }
     },
     {
       "id": "speech_04",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "[happy] C'est par là.",
-      "expression": "smile",
-      "start": {"ref": "speech_03.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_03.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "[happy] C'est par là.",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_05",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[happy] あっちね！ありがとう！",
-      "expression": "smile",
-      "start": {"ref": "speech_04.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_04.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[happy] あっちね！ありがとう！",
+        "expression": "smile"
+      }
     },
     {
       "id": "sfx_02",
-      "type": "sfx",
-      "file": "sfx/ピコッ.mp3",
-      "start": {"ref": "speech_05.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_05.end"
+      },
+      "props": {
+        "file": "sfx/ピコッ.mp3"
+      }
     },
     {
       "id": "speech_06",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[curious] Où est la gare ?",
-      "start": {"ref": "sfx_02.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_02.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[curious] Où est la gare ?"
+      }
     },
     {
       "id": "speech_07",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "[happy] Tournez à droite là-bas.",
-      "expression": "smile",
-      "start": {"ref": "speech_06.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_06.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "[happy] Tournez à droite là-bas.",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_08",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[happy] 右か！ありがとう！",
-      "expression": "smile",
-      "start": {"ref": "speech_07.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_07.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[happy] 右か！ありがとう！",
+        "expression": "smile"
+      }
     },
     {
       "id": "sfx_03",
-      "type": "sfx",
-      "file": "sfx/ピコッ.mp3",
-      "start": {"ref": "speech_08.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_08.end"
+      },
+      "props": {
+        "file": "sfx/ピコッ.mp3"
+      }
     },
     {
       "id": "speech_09",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[curious] Où est la gare ?",
-      "start": {"ref": "sfx_03.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_03.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[curious] Où est la gare ?"
+      }
     },
     {
       "id": "speech_10",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "[mischievously] Tournez à gauche au prochain feu.",
-      "expression": "smug",
-      "start": {"ref": "speech_09.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_09.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "[mischievously] Tournez à gauche au prochain feu.",
+        "expression": "smug"
+      }
     },
     {
       "id": "speech_11",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[happy] あの信号を左ね！了解！",
-      "expression": "smile",
-      "start": {"ref": "speech_10.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_10.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[happy] あの信号を左ね！了解！",
+        "expression": "smile"
+      }
     },
     {
       "id": "sfx_04",
-      "type": "sfx",
-      "file": "sfx/ピコッ.mp3",
-      "start": {"ref": "speech_11.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_11.end"
+      },
+      "props": {
+        "file": "sfx/ピコッ.mp3"
+      }
     },
     {
       "id": "speech_12",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[curious] Où est la gare ?",
-      "start": {"ref": "sfx_04.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_04.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[curious] Où est la gare ?"
+      }
     },
     {
       "id": "speech_13",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "[sarcastic] C'est ici.",
-      "expression": "jito",
-      "start": {"ref": "speech_12.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_12.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "[sarcastic] C'est ici.",
+        "expression": "jito"
+      }
     },
     {
       "id": "speech_14",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[surprised] ん、、？ここ？[confused] ここって、、壁だよ？",
-      "expression": "surprised",
-      "start": {"ref": "speech_13.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_13.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[surprised] ん、、？ここ？[confused] ここって、、壁だよ？",
+        "expression": "surprised"
+      }
     },
     {
       "id": "speech_15",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "[excited] Foncez dans ce mur! Allez!",
-      "expression": "smug",
-      "start": {"ref": "speech_14.end", "offset": 0.4}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_14.end",
+        "offset": 0.4
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "[excited] Foncez dans ce mur! Allez!",
+        "expression": "smug"
+      }
     },
     {
       "id": "speech_16",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "[annoyed] いや、ホグワーツ行こうとしてないし！",
-      "expression": "angry",
-      "start": {"ref": "speech_15.end", "offset": 0.2}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_15.end",
+        "offset": 0.2
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "[annoyed] いや、ホグワーツ行こうとしてないし！",
+        "expression": "angry"
+      }
     },
     {
       "id": "sfx_05",
-      "type": "sfx",
-      "file": "sfx/bomb2.mp3",
-      "start": {"ref": "speech_16.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_16.end"
+      },
+      "props": {
+        "file": "sfx/bomb2.mp3"
+      }
     },
     {
       "id": "subtitle_01",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Où est la gare ?\n ",
-      "start": {"ref": "video.start"},
-      "end": {"ref": "speech_02.start"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Où est la gare ?\n "
+      },
+      "end": {
+        "ref": "speech_02.start"
+      }
     },
     {
       "id": "subtitle_02",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Où est la gare ?\n駅はどこですか？",
-      "start": {"ref": "speech_02.start"},
-      "end": {"ref": "speech_02.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_02.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Où est la gare ?\n駅はどこですか？"
+      },
+      "end": {
+        "ref": "speech_02.end"
+      }
     },
     {
       "id": "subtitle_anchor",
-      "type": "subtitle",
-      "variant": "question_anchor",
-      "text": "Où est la gare ?\n駅はどこですか？",
-      "start": {"ref": "speech_03.start"},
-      "end": {"ref": "sfx_05.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_03.start"
+      },
+      "props": {
+        "variant": "question_anchor",
+        "text": "Où est la gare ?\n駅はどこですか？"
+      },
+      "end": {
+        "ref": "sfx_05.end"
+      }
     },
     {
       "id": "subtitle_04",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "C'est par là.\nあっちです",
-      "start": {"ref": "speech_04.start"},
-      "end": {"ref": "speech_05.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_04.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "C'est par là.\nあっちです"
+      },
+      "end": {
+        "ref": "speech_05.end"
+      }
     },
     {
       "id": "subtitle_07",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Tournez à droite là-bas.\nあそこを右です",
-      "start": {"ref": "speech_07.start"},
-      "end": {"ref": "speech_08.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_07.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Tournez à droite là-bas.\nあそこを右です"
+      },
+      "end": {
+        "ref": "speech_08.end"
+      }
     },
     {
       "id": "subtitle_10",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Tournez à gauche au prochain feu.\n次の信号を左です",
-      "start": {"ref": "speech_10.start"},
-      "end": {"ref": "speech_11.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_10.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Tournez à gauche au prochain feu.\n次の信号を左です"
+      },
+      "end": {
+        "ref": "speech_11.end"
+      }
     },
     {
       "id": "subtitle_13",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "C'est ici.\nここです",
-      "start": {"ref": "speech_13.start"},
-      "end": {"ref": "speech_15.start"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_13.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "C'est ici.\nここです"
+      },
+      "end": {
+        "ref": "speech_15.start"
+      }
     },
     {
       "id": "subtitle_15",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Foncez dans ce mur! Allez!\nこの壁に突っ込んで！\nせーの！",
-      "start": {"ref": "speech_15.start"},
-      "end": {"ref": "speech_16.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_15.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Foncez dans ce mur! Allez!\nこの壁に突っ込んで！\nせーの！"
+      },
+      "end": {
+        "ref": "speech_16.end"
+      }
     }
   ]
 }

@@ -1,342 +1,559 @@
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
       "id": "speech_01",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "expression": "smile",
-      "start": {"ref": "video.start"}
+      "component": "Speech",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_02",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "将来何になりたいの？",
-      "start": {"ref": "speech_01.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_01.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "将来何になりたいの？"
+      }
     },
     {
       "id": "sfx_01",
-      "type": "sfx",
-      "file": "sfx/ジャジャーン.mp3",
-      "start": {"ref": "video.start"}
+      "component": "Sfx",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "file": "sfx/ジャジャーン.mp3"
+      }
     },
     {
       "id": "speech_03",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "start": {"ref": "speech_02.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_02.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?"
+      }
     },
     {
       "id": "speech_04",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Fonctionnaire à Kagoshima.",
-      "expression": "smug",
-      "start": {"ref": "speech_03.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_03.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Fonctionnaire à Kagoshima.",
+        "expression": "smug"
+      }
     },
     {
       "id": "speech_05",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "鹿児島の公務員です。",
-      "start": {"ref": "speech_04.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_04.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "鹿児島の公務員です。"
+      }
     },
     {
       "id": "sfx_02",
-      "type": "sfx",
-      "file": "sfx/決定ボタンを押す3.mp3",
-      "start": {"ref": "speech_05.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_05.end"
+      },
+      "props": {
+        "file": "sfx/決定ボタンを押す3.mp3"
+      }
     },
     {
       "id": "speech_06",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "start": {"ref": "sfx_02.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_02.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?"
+      }
     },
     {
       "id": "speech_07",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Médecin en chirurgie esthétique.",
-      "expression": "smile",
-      "start": {"ref": "speech_06.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_06.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Médecin en chirurgie esthétique.",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_08",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "美容整形のお医者さんです。",
-      "start": {"ref": "speech_07.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_07.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "美容整形のお医者さんです。"
+      }
     },
     {
       "id": "sfx_03",
-      "type": "sfx",
-      "file": "sfx/中歓声.mp3",
-      "start": {"ref": "speech_08.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_08.end"
+      },
+      "props": {
+        "file": "sfx/中歓声.mp3"
+      }
     },
     {
       "id": "speech_09",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "start": {"ref": "sfx_03.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_03.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?"
+      }
     },
     {
       "id": "speech_10",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Artisan de yakiniku-sushi.",
-      "expression": "smug",
-      "start": {"ref": "speech_09.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_09.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Artisan de yakiniku-sushi.",
+        "expression": "smug"
+      }
     },
     {
       "id": "speech_11",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "焼肉寿司の職人です。",
-      "start": {"ref": "speech_10.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_10.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "焼肉寿司の職人です。"
+      }
     },
     {
       "id": "sfx_04",
-      "type": "sfx",
-      "file": "sfx/男声「オーッ！」.mp3",
-      "start": {"ref": "speech_11.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_11.end"
+      },
+      "props": {
+        "file": "sfx/男声「オーッ！」.mp3"
+      }
     },
     {
       "id": "speech_12",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "expression": "jito",
-      "start": {"ref": "sfx_04.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_04.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?",
+        "expression": "jito"
+      }
     },
     {
       "id": "speech_13",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Athlète pro de la gym à la radio.",
-      "expression": "surprised",
-      "start": {"ref": "speech_12.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_12.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Athlète pro de la gym à la radio.",
+        "expression": "surprised"
+      }
     },
     {
       "id": "speech_14",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "ラジオ体操のプロ選手です。",
-      "start": {"ref": "speech_13.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_13.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "ラジオ体操のプロ選手です。"
+      }
     },
     {
       "id": "sfx_05",
-      "type": "sfx",
-      "file": "sfx/レベルアップ.mp3",
-      "start": {"ref": "speech_14.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_14.end"
+      },
+      "props": {
+        "file": "sfx/レベルアップ.mp3"
+      }
     },
     {
       "id": "speech_15",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "expression": "angry",
-      "start": {"ref": "sfx_05.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_05.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?",
+        "expression": "angry"
+      }
     },
     {
       "id": "speech_16",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Pain de mie aux oreilles trop exagérées.",
-      "expression": "surprised",
-      "start": {"ref": "speech_15.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_15.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Pain de mie aux oreilles trop exagérées.",
+        "expression": "surprised"
+      }
     },
     {
       "id": "speech_17",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "耳を誇張しすぎた食パンマンです。",
-      "start": {"ref": "speech_16.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_16.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "耳を誇張しすぎた食パンマンです。"
+      }
     },
     {
       "id": "sfx_06",
-      "type": "sfx",
-      "file": "sfx/黄色い悲鳴.mp3",
-      "start": {"ref": "speech_17.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_17.end"
+      },
+      "props": {
+        "file": "sfx/黄色い悲鳴.mp3"
+      }
     },
     {
       "id": "sfx_06b",
-      "type": "sfx",
-      "file": "sfx/大歓声.mp3",
-      "start": {"ref": "speech_17.end", "offset": 0.15}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_17.end",
+        "offset": 0.15
+      },
+      "props": {
+        "file": "sfx/大歓声.mp3"
+      }
     },
     {
       "id": "speech_18",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Tu veux être quoi plus tard ?",
-      "expression": "sad",
-      "start": {"ref": "sfx_06.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_06.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Tu veux être quoi plus tard ?",
+        "expression": "sad"
+      }
     },
     {
       "id": "speech_19",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "YouTubeur～～ !",
-      "expression": "smile",
-      "start": {"ref": "speech_18.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_18.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "YouTubeur～～ !",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_20",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "YouTuber～～",
-      "expression": "smug",
-      "start": {"ref": "speech_19.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_19.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "YouTuber～～",
+        "expression": "smug"
+      }
     },
     {
       "id": "sfx_07",
-      "type": "sfx",
-      "file": "sfx/特大歓声.mp3",
-      "start": {"ref": "speech_20.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_20.end"
+      },
+      "props": {
+        "file": "sfx/特大歓声.mp3"
+      }
     },
     {
       "id": "sfx_07b",
-      "type": "sfx",
-      "file": "sfx/ドンドンパフパフ.mp3",
-      "start": {"ref": "speech_20.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_20.end"
+      },
+      "props": {
+        "file": "sfx/ドンドンパフパフ.mp3"
+      }
     },
     {
       "id": "sfx_07c",
-      "type": "sfx",
-      "file": "sfx/男衆「イエーイ！」.mp3",
-      "start": {"ref": "speech_20.end", "offset": 0.2}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_20.end",
+        "offset": 0.2
+      },
+      "props": {
+        "file": "sfx/男衆「イエーイ！」.mp3"
+      }
     },
     {
       "id": "sfx_07d",
-      "type": "sfx",
-      "file": "sfx/「わぁーーっ♪」.mp3",
-      "start": {"ref": "speech_20.end", "offset": 0.35}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_20.end",
+        "offset": 0.35
+      },
+      "props": {
+        "file": "sfx/「わぁーーっ♪」.mp3"
+      }
     },
     {
       "id": "subtitle_01",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Tu veux être quoi plus tard ?\n ",
-      "start": {"ref": "speech_01.start"},
-      "end": {"ref": "speech_01.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_01.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Tu veux être quoi plus tard ?\n "
+      },
+      "end": {
+        "ref": "speech_01.end"
+      }
     },
     {
       "id": "subtitle_02",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Tu veux être quoi plus tard ?\n将来何になりたいの？",
-      "start": {"ref": "speech_02.start"},
-      "end": {"ref": "speech_02.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_02.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Tu veux être quoi plus tard ?\n将来何になりたいの？"
+      },
+      "end": {
+        "ref": "speech_02.end"
+      }
     },
     {
       "id": "subtitle_anchor",
-      "type": "subtitle",
-      "variant": "question_anchor",
-      "text": "Tu veux être quoi plus tard ? /\n将来何になりたいの？",
-      "start": {"ref": "speech_03.start"},
-      "end": {"ref": "sfx_07.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_03.start"
+      },
+      "props": {
+        "variant": "question_anchor",
+        "text": "Tu veux être quoi plus tard ? /\n将来何になりたいの？"
+      },
+      "end": {
+        "ref": "sfx_07.end"
+      }
     },
     {
       "id": "subtitle_04",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Fonctionnaire à Kagoshima.\n ",
-      "start": {"ref": "speech_04.start"},
-      "end": {"ref": "speech_04.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_04.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Fonctionnaire à Kagoshima.\n "
+      },
+      "end": {
+        "ref": "speech_04.end"
+      }
     },
     {
       "id": "subtitle_05",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Fonctionnaire à Kagoshima.\n鹿児島の公務員です。",
-      "start": {"ref": "speech_05.start"},
-      "end": {"ref": "speech_05.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_05.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Fonctionnaire à Kagoshima.\n鹿児島の公務員です。"
+      },
+      "end": {
+        "ref": "speech_05.end"
+      }
     },
     {
       "id": "subtitle_07",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Médecin en chirurgie esthétique.\n ",
-      "start": {"ref": "speech_07.start"},
-      "end": {"ref": "speech_07.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_07.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Médecin en chirurgie esthétique.\n "
+      },
+      "end": {
+        "ref": "speech_07.end"
+      }
     },
     {
       "id": "subtitle_08",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Médecin en chirurgie esthétique.\n美容整形のお医者さんです。",
-      "start": {"ref": "speech_08.start"},
-      "end": {"ref": "speech_08.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_08.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Médecin en chirurgie esthétique.\n美容整形のお医者さんです。"
+      },
+      "end": {
+        "ref": "speech_08.end"
+      }
     },
     {
       "id": "subtitle_10",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Artisan de yakiniku-sushi.\n ",
-      "start": {"ref": "speech_10.start"},
-      "end": {"ref": "speech_10.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_10.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Artisan de yakiniku-sushi.\n "
+      },
+      "end": {
+        "ref": "speech_10.end"
+      }
     },
     {
       "id": "subtitle_11",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Artisan de yakiniku-sushi.\n焼肉寿司の職人です。",
-      "start": {"ref": "speech_11.start"},
-      "end": {"ref": "speech_11.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_11.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Artisan de yakiniku-sushi.\n焼肉寿司の職人です。"
+      },
+      "end": {
+        "ref": "speech_11.end"
+      }
     },
     {
       "id": "subtitle_13",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Athlète pro de la gym à la radio.\n ",
-      "start": {"ref": "speech_13.start"},
-      "end": {"ref": "speech_13.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_13.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Athlète pro de la gym à la radio.\n "
+      },
+      "end": {
+        "ref": "speech_13.end"
+      }
     },
     {
       "id": "subtitle_14",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Athlète pro de la gym à la radio.\nラジオ体操のプロ選手です。",
-      "start": {"ref": "speech_14.start"},
-      "end": {"ref": "speech_14.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_14.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Athlète pro de la gym à la radio.\nラジオ体操のプロ選手です。"
+      },
+      "end": {
+        "ref": "speech_14.end"
+      }
     },
     {
       "id": "subtitle_16",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Pain de mie aux oreilles trop exagérées.\n ",
-      "start": {"ref": "speech_16.start"},
-      "end": {"ref": "speech_16.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_16.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Pain de mie aux oreilles trop exagérées.\n "
+      },
+      "end": {
+        "ref": "speech_16.end"
+      }
     },
     {
       "id": "subtitle_17",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Pain de mie aux oreilles trop exagérées.\n耳を誇張しすぎた食パンマンです。",
-      "start": {"ref": "speech_17.start"},
-      "end": {"ref": "speech_17.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_17.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Pain de mie aux oreilles trop exagérées.\n耳を誇張しすぎた食パンマンです。"
+      },
+      "end": {
+        "ref": "speech_17.end"
+      }
     },
     {
       "id": "subtitle_19",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "YouTubeur～～ !\n ",
-      "start": {"ref": "speech_19.start"},
-      "end": {"ref": "speech_19.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_19.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "YouTubeur～～ !\n "
+      },
+      "end": {
+        "ref": "speech_19.end"
+      }
     },
     {
       "id": "subtitle_20",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "YouTubeur～～ !\nYouTuber～～",
-      "start": {"ref": "speech_20.start"},
-      "end": {"ref": "speech_20.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_20.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "YouTubeur～～ !\nYouTuber～～"
+      },
+      "end": {
+        "ref": "speech_20.end"
+      }
     }
   ]
 }

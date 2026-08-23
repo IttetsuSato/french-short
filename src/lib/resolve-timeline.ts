@@ -16,7 +16,7 @@ export type DurationMap = Record<string, number>;
 const START_REF_PATTERN = /^(.+)\.(start|end)$/;
 
 const isSubtitleEvent = (event: ScriptEvent): event is ScriptSubtitleEvent =>
-  event.type === 'subtitle';
+  event.component === 'Subtitle';
 
 const resolveStartSeconds = (
   startRef: ScriptStartRef,
@@ -103,7 +103,7 @@ export const resolveTimeline = (
   const subtitleEvents = script.events.filter(isSubtitleEvent);
 
   for (const event of timelineEvents) {
-    if (event.type === 'speech') {
+    if (event.component === 'Speech') {
       durations.set(
         event.id,
         speechDurations[event.id] ?? DEFAULT_SPEECH_DURATION_SECONDS,
@@ -111,7 +111,7 @@ export const resolveTimeline = (
       continue;
     }
 
-    if (event.type === 'sfx') {
+    if (event.component === 'Sfx') {
       durations.set(
         event.id,
         sfxDurations[event.id] ?? DEFAULT_SFX_DURATION_SECONDS,
@@ -138,48 +138,56 @@ export const resolveTimeline = (
   return script.events.map((event) => {
     const startSeconds = starts.get(event.id)!;
 
-    if (event.type === 'speech') {
+    if (event.component === 'Speech') {
       const durationSeconds = durations.get(event.id)!;
 
       return {
         id: event.id,
-        type: 'speech',
-        speaker: event.speaker,
-        text: event.text,
-        language: detectLanguage(event.text),
+        component: 'Speech',
         startSeconds,
         durationSeconds,
-        audioFile: speechAudioFiles[event.id],
-        expression: event.expression,
+        props: {
+          speaker: event.props.speaker,
+          text: event.props.text,
+          language: detectLanguage(event.props.text),
+          audioFile: speechAudioFiles[event.id],
+          expression: event.props.expression,
+        },
       };
     }
 
     if (isSubtitleEvent(event)) {
       return {
         id: event.id,
-        type: 'subtitle',
-        variant: event.variant,
-        text: event.text,
+        component: 'Subtitle',
         startSeconds,
         durationSeconds: durations.get(event.id)!,
+        props: {
+          variant: event.props.variant,
+          text: event.props.text,
+        },
       };
     }
 
-    if (event.type === 'sfx') {
+    if (event.component === 'Sfx') {
       return {
         id: event.id,
-        type: 'sfx',
-        file: event.file,
+        component: 'Sfx',
         startSeconds,
         durationSeconds: durations.get(event.id)!,
+        props: {
+          file: event.props.file,
+        },
       };
     }
 
     return {
       id: event.id,
-      type: 'bgm',
-      file: event.file,
+      component: 'Bgm',
       startSeconds,
+      props: {
+        file: event.props.file,
+      },
     };
   });
 };
@@ -188,7 +196,7 @@ export const getTimelineDurationSeconds = (events: ResolvedEvent[]): number => {
   let maxEnd = 0;
 
   for (const event of events) {
-    if (event.type === 'bgm') {
+    if (event.component === 'Bgm') {
       continue;
     }
 

@@ -23,8 +23,8 @@ export const buildSpeechAudioFiles = (
   const files: Record<string, string> = {};
 
   for (const event of script.events) {
-    if (event.type === 'speech' && event.audioFile) {
-      files[event.id] = `${manifestId}/${event.audioFile}`;
+    if (event.component === 'Speech' && event.props.audioFile) {
+      files[event.id] = `${manifestId}/${event.props.audioFile}`;
     }
   }
 

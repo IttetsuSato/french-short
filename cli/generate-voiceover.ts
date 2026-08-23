@@ -75,7 +75,7 @@ const synthesize = async (
 };
 
 const listSpeechEvents = (script: VideoScript) =>
-  script.events.filter((event) => event.type === 'speech');
+  script.events.filter((event) => event.component === 'Speech');
 
 const cacheKey = (speaker: SpeakerId, text: string) => `${speaker}\0${text}`;
 
@@ -143,20 +143,24 @@ const main = async () => {
   for (const event of speeches) {
     const audioFile = `${event.id}.mp3`;
     const outputPath = path.join(audioDir, audioFile);
-    const language = detectLanguage(event.text);
-    const key = cacheKey(event.speaker, event.text);
+    const language = detectLanguage(event.props.text);
+    const key = cacheKey(event.props.speaker, event.props.text);
     let audioBuffer = bufferByKey.get(key);
 
     if (audioBuffer) {
       console.log(
-        `Reuse-in-run ${event.id} (${event.speaker}, ${language}): ${event.text}`,
+        `Reuse-in-run ${event.id} (${event.props.speaker}, ${language}): ${event.props.text}`,
       );
       reusedInRun += 1;
     } else {
       console.log(
-        `Generating ${event.id} (${event.speaker}, ${language}): ${event.text}`,
+        `Generating ${event.id} (${event.props.speaker}, ${language}): ${event.props.text}`,
       );
-      audioBuffer = await synthesize(event.text, event.speaker, language);
+      audioBuffer = await synthesize(
+        event.props.text,
+        event.props.speaker,
+        language,
+      );
       bufferByKey.set(key, audioBuffer);
       generated += 1;
     }
@@ -168,13 +172,16 @@ const main = async () => {
   const snapshotScript: VideoScript = {
     ...script,
     events: script.events.map((event) => {
-      if (event.type !== 'speech') {
+      if (event.component !== 'Speech') {
         return event;
       }
 
       return {
         ...event,
-        audioFile: audioFileBySpeechId.get(event.id),
+        props: {
+          ...event.props,
+          audioFile: audioFileBySpeechId.get(event.id),
+        },
       };
     }),
   };

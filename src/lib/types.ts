@@ -9,38 +9,56 @@ export type ScriptStartRef = {
 
 export type SubtitleVariant = 'question' | 'question_anchor' | 'answer';
 
-export type ScriptSpeechEvent = {
-  id: string;
-  type: 'speech';
+export type ScriptComponentName = 'Speech' | 'Subtitle' | 'Bgm' | 'Sfx';
+
+export type ScriptSpeechProps = {
   speaker: SpeakerId;
   text: string;
-  start: ScriptStartRef;
   expression?: ExpressionId;
   /** generate:voiceover 後のスナップショットのみ。作者台本には書かない */
   audioFile?: string;
 };
 
-export type ScriptSubtitleEvent = {
-  id: string;
-  type: 'subtitle';
+export type ScriptSubtitleProps = {
   variant: SubtitleVariant;
   text: string;
+};
+
+export type ScriptBgmProps = {
+  file: string;
+};
+
+export type ScriptSfxProps = {
+  file: string;
+};
+
+export type ScriptSpeechEvent = {
+  id: string;
+  component: 'Speech';
+  start: ScriptStartRef;
+  props: ScriptSpeechProps;
+};
+
+export type ScriptSubtitleEvent = {
+  id: string;
+  component: 'Subtitle';
   start: ScriptStartRef;
   end: ScriptStartRef;
+  props: ScriptSubtitleProps;
 };
 
 export type ScriptBgmEvent = {
   id: string;
-  type: 'bgm';
-  file: string;
+  component: 'Bgm';
   start: ScriptStartRef;
+  props: ScriptBgmProps;
 };
 
 export type ScriptSfxEvent = {
   id: string;
-  type: 'sfx';
-  file: string;
+  component: 'Sfx';
   start: ScriptStartRef;
+  props: ScriptSfxProps;
 };
 
 export type ScriptEvent =
@@ -50,44 +68,39 @@ export type ScriptEvent =
   | ScriptSfxEvent;
 
 export type VideoScript = {
-  version: 1;
+  version: 2;
   events: ScriptEvent[];
 };
 
 export type ResolvedSpeechEvent = {
   id: string;
-  type: 'speech';
-  speaker: SpeakerId;
-  text: string;
-  language: 'fr' | 'ja';
+  component: 'Speech';
   startSeconds: number;
   durationSeconds: number;
-  audioFile?: string;
-  expression?: ExpressionId;
+  props: ScriptSpeechProps & {language: 'fr' | 'ja'};
 };
 
 export type ResolvedSubtitleEvent = {
   id: string;
-  type: 'subtitle';
-  variant: SubtitleVariant;
-  text: string;
+  component: 'Subtitle';
   startSeconds: number;
   durationSeconds: number;
+  props: ScriptSubtitleProps;
 };
 
 export type ResolvedBgmEvent = {
   id: string;
-  type: 'bgm';
-  file: string;
+  component: 'Bgm';
   startSeconds: number;
+  props: ScriptBgmProps;
 };
 
 export type ResolvedSfxEvent = {
   id: string;
-  type: 'sfx';
-  file: string;
+  component: 'Sfx';
   startSeconds: number;
   durationSeconds: number;
+  props: ScriptSfxProps;
 };
 
 export type ResolvedEvent =
@@ -100,7 +113,7 @@ export type VoiceoverManifest = {
   compositionId: string;
   generatedAt: string;
   sourceScript: string;
-  /** 生成時の台本スナップショット（speech に audioFile を付与） */
+  /** 生成時の台本スナップショット（Speech に audioFile を付与） */
   script: VideoScript;
 };
 

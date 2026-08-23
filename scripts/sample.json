@@ -1,180 +1,294 @@
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
       "id": "speech_01",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Quelle taille, s'il vous plaît ?",
-      "expression": "smile",
-      "start": {"ref": "video.start"}
+      "component": "Speech",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Quelle taille, s'il vous plaît ?",
+        "expression": "smile"
+      }
     },
     {
       "id": "speech_02",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "サイズはどうしますか？",
-      "start": {"ref": "speech_01.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_01.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "サイズはどうしますか？"
+      }
     },
     {
       "id": "sfx_01",
-      "type": "sfx",
-      "file": "sfx/announcement.mp3",
-      "start": {"ref": "video.start"}
+      "component": "Sfx",
+      "start": {
+        "ref": "video.start"
+      },
+      "props": {
+        "file": "sfx/announcement.mp3"
+      }
     },
     {
       "id": "speech_03",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Quelle taille, s'il vous plaît ?",
-      "start": {"ref": "speech_02.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_02.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Quelle taille, s'il vous plaît ?"
+      }
     },
     {
       "id": "speech_04",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Un petit.",
-      "expression": "jito",
-      "start": {"ref": "speech_03.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_03.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Un petit.",
+        "expression": "jito"
+      }
     },
     {
       "id": "speech_05",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "スモールで",
-      "start": {"ref": "speech_04.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_04.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "スモールで"
+      }
     },
     {
       "id": "sfx_02",
-      "type": "sfx",
-      "file": "sfx/right.mp3",
-      "start": {"ref": "speech_05.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_05.end"
+      },
+      "props": {
+        "file": "sfx/right.mp3"
+      }
     },
     {
       "id": "speech_06",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Quelle taille, s'il vous plaît ?",
-      "start": {"ref": "sfx_02.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_02.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Quelle taille, s'il vous plaît ?"
+      }
     },
     {
       "id": "speech_07",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Un moyen.",
-      "start": {"ref": "speech_06.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_06.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Un moyen."
+      }
     },
     {
       "id": "speech_08",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "ミドルで",
-      "start": {"ref": "speech_07.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_07.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "ミドルで"
+      }
     },
     {
       "id": "sfx_03",
-      "type": "sfx",
-      "file": "sfx/right.mp3",
-      "start": {"ref": "speech_08.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_08.end"
+      },
+      "props": {
+        "file": "sfx/right.mp3"
+      }
     },
     {
       "id": "speech_09",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "Quelle taille, s'il vous plaît ?",
-      "start": {"ref": "sfx_03.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "sfx_03.end"
+      },
+      "props": {
+        "speaker": "alice",
+        "text": "Quelle taille, s'il vous plaît ?"
+      }
     },
     {
       "id": "speech_10",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "Un grand.",
-      "start": {"ref": "speech_09.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_09.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "Un grand."
+      }
     },
     {
       "id": "speech_11",
-      "type": "speech",
-      "speaker": "patchouli",
-      "text": "ラージで",
-      "start": {"ref": "speech_10.end"}
+      "component": "Speech",
+      "start": {
+        "ref": "speech_10.end"
+      },
+      "props": {
+        "speaker": "patchouli",
+        "text": "ラージで"
+      }
     },
     {
       "id": "sfx_04",
-      "type": "sfx",
-      "file": "sfx/bomb2.mp3",
-      "start": {"ref": "speech_11.end"}
+      "component": "Sfx",
+      "start": {
+        "ref": "speech_11.end"
+      },
+      "props": {
+        "file": "sfx/bomb2.mp3"
+      }
     },
     {
       "id": "subtitle_01",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Quelle taille, s'il vous plaît ?\n ",
-      "start": {"ref": "speech_01.start"},
-      "end": {"ref": "speech_01.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_01.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Quelle taille, s'il vous plaît ?\n "
+      },
+      "end": {
+        "ref": "speech_01.end"
+      }
     },
     {
       "id": "subtitle_02",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？",
-      "start": {"ref": "speech_02.start"},
-      "end": {"ref": "speech_02.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_02.start"
+      },
+      "props": {
+        "variant": "question",
+        "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？"
+      },
+      "end": {
+        "ref": "speech_02.end"
+      }
     },
     {
       "id": "subtitle_anchor",
-      "type": "subtitle",
-      "variant": "question_anchor",
-      "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？",
-      "start": {"ref": "speech_03.start"},
-      "end": {"ref": "sfx_04.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_03.start"
+      },
+      "props": {
+        "variant": "question_anchor",
+        "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？"
+      },
+      "end": {
+        "ref": "sfx_04.end"
+      }
     },
     {
       "id": "subtitle_04",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un petit.\n ",
-      "start": {"ref": "speech_04.start"},
-      "end": {"ref": "speech_04.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_04.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un petit.\n "
+      },
+      "end": {
+        "ref": "speech_04.end"
+      }
     },
     {
       "id": "subtitle_05",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un petit.\nスモールで",
-      "start": {"ref": "speech_05.start"},
-      "end": {"ref": "speech_05.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_05.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un petit.\nスモールで"
+      },
+      "end": {
+        "ref": "speech_05.end"
+      }
     },
     {
       "id": "subtitle_07",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un moyen.\n ",
-      "start": {"ref": "speech_07.start"},
-      "end": {"ref": "speech_07.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_07.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un moyen.\n "
+      },
+      "end": {
+        "ref": "speech_07.end"
+      }
     },
     {
       "id": "subtitle_08",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un moyen.\nミドルで",
-      "start": {"ref": "speech_08.start"},
-      "end": {"ref": "speech_08.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_08.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un moyen.\nミドルで"
+      },
+      "end": {
+        "ref": "speech_08.end"
+      }
     },
     {
       "id": "subtitle_10",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un grand.\n ",
-      "start": {"ref": "speech_10.start"},
-      "end": {"ref": "speech_10.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_10.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un grand.\n "
+      },
+      "end": {
+        "ref": "speech_10.end"
+      }
     },
     {
       "id": "subtitle_11",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un grand.\nラージで",
-      "start": {"ref": "speech_11.start"},
-      "end": {"ref": "speech_11.end"}
+      "component": "Subtitle",
+      "start": {
+        "ref": "speech_11.start"
+      },
+      "props": {
+        "variant": "answer",
+        "text": "Un grand.\nラージで"
+      },
+      "end": {
+        "ref": "speech_11.end"
+      }
     }
   ]
 }

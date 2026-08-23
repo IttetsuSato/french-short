@@ -21,7 +21,7 @@ export const SfxLayer: React.FC<SfxLayerProps> = ({
       durationInFrames={durationInFrames}
       name={event.id}
     >
-      <Audio src={staticFile(event.file)} volume={SFX_VOLUME} />
+      <Audio src={staticFile(event.props.file)} volume={SFX_VOLUME} />
     </Sequence>
   );
 };

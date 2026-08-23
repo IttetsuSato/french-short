@@ -72,7 +72,7 @@ cp .env.example .env
 
 ### 音声生成
 
-JSON 台本の `speech` イベントから ElevenLabs で MP3 を生成:
+JSON 台本の `Speech` イベントから ElevenLabs で MP3 を生成:
 
 ```bash
 npm run generate:voiceover
@@ -83,7 +83,7 @@ npm run generate:voiceover -- scripts/my-script.json
 生成先:
 
 - `manifest/<YYYYMMDD-HHmmss>.json` + `public/voiceover/<YYYYMMDD-HHmmss>/*.mp3`
-- `manifest/<id>.json` — 動画生成用の冪等な宣言（台本と speech の `audioFile` など音声参照を含む）
+- `manifest/<id>.json` — 動画生成用の冪等な宣言（台本と Speech の `props.audioFile` など音声参照を含む）
 - `public/voiceover/<id>/*.mp3` — セリフごとの音声（ファイル名はイベント ID）
 - 同一 generate 内で `speaker` + `text` が同じものは API を 1 回だけ呼び、各イベント ID の MP3 に書き出す（APIリクエスト削減のため）
 
@@ -143,42 +143,43 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 | プロパティ     | 説明                    |
 | --------- | --------------------- |
-| `version` | フォーマットのバージョン（現在は `1`） |
+| `version` | フォーマットのバージョン（現在は `2`） |
 | `events`  | イベント一覧                |
 
 
 #### Event 共通プロパティ
 
 
-| プロパティ   | 説明                                    |
-| ------- | ------------------------------------- |
-| `id`    | イベント ID（一意）                           |
-| `type`  | `speech` / `subtitle` / `bgm` / `sfx` |
-| `start` | 開始位置（参照 + 任意の `offset`）               |
+| プロパティ       | 説明                                          |
+| ----------- | ------------------------------------------- |
+| `id`        | イベント ID（一意）                                 |
+| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx`       |
+| `start`     | 開始位置（参照 + 任意の `offset`）                     |
+| `end`       | 終了位置（`Subtitle` のみ必須。形式は `start` と同じ）       |
+| `props`     | コンポーネント固有のパラメータ                             |
 
 
-#### `speech`
+#### `Speech`
 
-読み上げ用。画面字幕は出しません（字幕は `subtitle` で別指定）。
-
-
-| プロパティ        | 説明                           |
-| ------------ | ---------------------------- |
-| `speaker`    | 話者 ID（`alice` / `patchouli`） |
-| `text`       | 読み上げテキスト                     |
-| `expression` | （任意）表情 ID。省略時はキャラのデフォルト      |
+読み上げ用。画面字幕は出しません（字幕は `Subtitle` で別指定）。
 
 
-#### `subtitle`
+| `props`        | 説明                           |
+| -------------- | ---------------------------- |
+| `speaker`      | 話者 ID（`alice` / `patchouli`） |
+| `text`         | 読み上げテキスト                     |
+| `expression`   | （任意）表情 ID。省略時はキャラのデフォルト      |
+
+
+#### `Subtitle`
 
 画面に出す字幕。表示区間は `start` と `end` の両方で指定します。
 
 
-| プロパティ     | 説明                                                |
+| `props`   | 説明                                                |
 | --------- | ------------------------------------------------- |
 | `variant` | 見た目の種類（`question` / `question_anchor` / `answer`） |
 | `text`    | 表示テキスト                                            |
-| `end`     | 終了位置（参照 + 任意の `offset`）。形式は `start` と同じ           |
 
 
 ##### `variant`
@@ -205,17 +206,17 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `smug`       | ニヤつき       |
 
 
-#### `bgm` / `sfx`
+#### `Bgm` / `Sfx`
 
 
-| プロパティ  | 説明                                    |
-| ------ | ------------------------------------- |
-| `file` | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
+| `props` | 説明                                    |
+| ------- | ------------------------------------- |
+| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
 
 
 #### `start` / `end`（時刻参照）
 
-秒数ではなく参照で指定します。`end` は `subtitle` でのみ必須です。
+秒数ではなく参照で指定します。`end` は `Subtitle` でのみ必須です。
 
 
 | `ref` の値          | 意味          |
@@ -252,74 +253,92 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
       "id": "bgm_main",
-      "type": "bgm",
-      "file": "bgm/andriih-paris-france-music-571620.mp3",
-      "start": {"ref": "video.start"}
+      "component": "Bgm",
+      "start": {"ref": "video.start"},
+      "props": {
+        "file": "bgm/andriih-paris-france-music-571620.mp3"
+      }
     },
     {
       "id": "speech_intro",
-      "type": "speech",
-      "speaker": "alice",
-      "expression": "smile",
-      "text": "Quelle taille, s'il vous plaît ?",
-      "start": {"ref": "video.start"}
+      "component": "Speech",
+      "start": {"ref": "video.start"},
+      "props": {
+        "speaker": "alice",
+        "expression": "smile",
+        "text": "Quelle taille, s'il vous plaît ?"
+      }
     },
     {
       "id": "speech_ja",
-      "type": "speech",
-      "speaker": "alice",
-      "text": "サイズはどうしますか？",
-      "start": {"ref": "speech_intro.end"}
+      "component": "Speech",
+      "start": {"ref": "speech_intro.end"},
+      "props": {
+        "speaker": "alice",
+        "text": "サイズはどうしますか？"
+      }
     },
     {
       "id": "speech_reply",
-      "type": "speech",
-      "speaker": "patchouli",
-      "expression": "jito",
-      "text": "Un petit.",
-      "start": {"ref": "speech_ja.end"}
+      "component": "Speech",
+      "start": {"ref": "speech_ja.end"},
+      "props": {
+        "speaker": "patchouli",
+        "expression": "jito",
+        "text": "Un petit."
+      }
     },
     {
       "id": "subtitle_q_fr",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Quelle taille, s'il vous plaît ?\n ",
+      "component": "Subtitle",
       "start": {"ref": "speech_intro.start"},
-      "end": {"ref": "speech_intro.end"}
+      "end": {"ref": "speech_intro.end"},
+      "props": {
+        "variant": "question",
+        "text": "Quelle taille, s'il vous plaît ?\n "
+      }
     },
     {
       "id": "subtitle_q_both",
-      "type": "subtitle",
-      "variant": "question",
-      "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？",
+      "component": "Subtitle",
       "start": {"ref": "speech_ja.start"},
-      "end": {"ref": "speech_ja.end"}
+      "end": {"ref": "speech_ja.end"},
+      "props": {
+        "variant": "question",
+        "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？"
+      }
     },
     {
       "id": "subtitle_topic",
-      "type": "subtitle",
-      "variant": "question_anchor",
-      "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？",
+      "component": "Subtitle",
       "start": {"ref": "speech_reply.start"},
-      "end": {"ref": "speech_reply.end"}
+      "end": {"ref": "speech_reply.end"},
+      "props": {
+        "variant": "question_anchor",
+        "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？"
+      }
     },
     {
       "id": "subtitle_a",
-      "type": "subtitle",
-      "variant": "answer",
-      "text": "Un petit.\n ",
+      "component": "Subtitle",
       "start": {"ref": "speech_reply.start"},
-      "end": {"ref": "speech_reply.end"}
+      "end": {"ref": "speech_reply.end"},
+      "props": {
+        "variant": "answer",
+        "text": "Un petit.\n "
+      }
     },
     {
       "id": "ding",
-      "type": "sfx",
-      "file": "sfx/right.mp3",
-      "start": {"ref": "speech_intro.start", "offset": 0.2}
+      "component": "Sfx",
+      "start": {"ref": "speech_intro.start", "offset": 0.2},
+      "props": {
+        "file": "sfx/right.mp3"
+      }
     }
   ]
 }
@@ -340,6 +359,6 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - セリフの長さは推測しない
 - すべてを `events` として出力する
 - イベント同士の関係は `start.ref`（字幕は `end.ref` も）で表現する
-- 画面に出す文言は `subtitle` イベントとして別途出力する（`speech` だけでは字幕にならない）
+- 画面に出す文言は `Subtitle` イベントとして別途出力する（`Speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
 

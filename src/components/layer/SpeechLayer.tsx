@@ -14,7 +14,7 @@ export const SpeechLayer: React.FC<SpeechLayerProps> = ({
   from,
   durationInFrames,
 }) => {
-  if (!event.audioFile) {
+  if (!event.props.audioFile) {
     return null;
   }
 
@@ -25,7 +25,7 @@ export const SpeechLayer: React.FC<SpeechLayerProps> = ({
       name={event.id}
       layout="none"
     >
-      <Audio src={staticFile(`voiceover/${event.audioFile}`)} />
+      <Audio src={staticFile(`voiceover/${event.props.audioFile}`)} />
     </Sequence>
   );
 };

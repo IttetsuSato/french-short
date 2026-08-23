@@ -21,7 +21,7 @@ export const BgmLayer: React.FC<BgmLayerProps> = ({
       durationInFrames={durationInFrames}
       name={event.id}
     >
-      <Audio src={staticFile(event.file)} volume={BGM_VOLUME} />
+      <Audio src={staticFile(event.props.file)} volume={BGM_VOLUME} />
     </Sequence>
   );
 };

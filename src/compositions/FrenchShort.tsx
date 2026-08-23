@@ -25,7 +25,7 @@ const findActiveSpeech = (
   fps: number,
 ): ResolvedSpeechEvent | null => {
   for (const event of events) {
-    if (event.type !== 'speech') {
+    if (event.component !== 'Speech') {
       continue;
     }
 
@@ -53,8 +53,8 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
     const speakers = new Set<SpeakerId>();
 
     for (const event of events) {
-      if (event.type === 'speech') {
-        speakers.add(event.speaker);
+      if (event.component === 'Speech') {
+        speakers.add(event.props.speaker);
       }
     }
 
@@ -62,13 +62,13 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
   }, [events]);
 
   const activeSpeech = findActiveSpeech(events, frame, fps);
-  const activeSpeaker: SpeakerId | undefined = activeSpeech?.speaker;
-  const expression: ExpressionId | undefined = activeSpeech?.expression;
+  const activeSpeaker: SpeakerId | undefined = activeSpeech?.props.speaker;
+  const expression: ExpressionId | undefined = activeSpeech?.props.expression;
 
   const renderEvent = (event: ResolvedEvent) => {
     const from = secondsToFrames(event.startSeconds, fps);
 
-    if (event.type === 'speech') {
+    if (event.component === 'Speech') {
       return (
         <SpeechLayer
           key={event.id}
@@ -79,7 +79,7 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
       );
     }
 
-    if (event.type === 'subtitle') {
+    if (event.component === 'Subtitle') {
       return (
         <SubtitleLayer
           key={event.id}
@@ -90,7 +90,7 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
       );
     }
 
-    if (event.type === 'sfx') {
+    if (event.component === 'Sfx') {
       return (
         <SfxLayer
           key={event.id}
@@ -101,7 +101,7 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
       );
     }
 
-    if (event.type === 'bgm') {
+    if (event.component === 'Bgm') {
       if (!enableBgm) {
         return null;
       }

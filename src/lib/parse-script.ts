@@ -52,52 +52,75 @@ const parseStartRef = (value: unknown, context: string): ScriptStartRef => {
   return start;
 };
 
+const requireId = (raw: Record<string, unknown>, context: string): string => {
+  if (typeof raw.id !== 'string' || !raw.id) {
+    throw new Error(`Missing id at ${context}`);
+  }
+
+  return raw.id;
+};
+
+const requireProps = (
+  raw: Record<string, unknown>,
+  context: string,
+  id: string,
+): Record<string, unknown> => {
+  if (!isRecord(raw.props)) {
+    throw new Error(`Missing props at ${context} (${id})`);
+  }
+
+  return raw.props;
+};
+
 const parseSpeechEvent = (
   raw: Record<string, unknown>,
   index: number,
 ): ScriptSpeechEvent => {
   const context = `events[${index}]`;
+  const id = requireId(raw, context);
+  const props = requireProps(raw, context, id);
 
-  if (typeof raw.id !== 'string' || !raw.id) {
-    throw new Error(`Missing id at ${context}`);
+  if (typeof props.text !== 'string' || !props.text.trim()) {
+    throw new Error(`Missing props.text at ${context} (${id})`);
   }
 
-  if (typeof raw.text !== 'string' || !raw.text.trim()) {
-    throw new Error(`Missing text at ${context} (${raw.id})`);
-  }
-
-  if (typeof raw.speaker !== 'string' || !isSpeakerId(raw.speaker)) {
+  if (typeof props.speaker !== 'string' || !isSpeakerId(props.speaker)) {
     throw new Error(
-      `Invalid speaker "${String(raw.speaker)}" at ${context} (${raw.id}). Use: ${[...SPEAKER_IDS].join(', ')}`,
+      `Invalid props.speaker "${String(props.speaker)}" at ${context} (${id}). Use: ${[...SPEAKER_IDS].join(', ')}`,
     );
   }
 
   const event: ScriptSpeechEvent = {
-    id: raw.id,
-    type: 'speech',
-    speaker: raw.speaker,
-    text: raw.text.trim(),
+    id,
+    component: 'Speech',
     start: parseStartRef(raw.start, `${context}.start`),
+    props: {
+      speaker: props.speaker,
+      text: props.text.trim(),
+    },
   };
 
-  if (raw.expression !== undefined) {
-    if (typeof raw.expression !== 'string' || !isExpressionId(raw.expression)) {
+  if (props.expression !== undefined) {
+    if (
+      typeof props.expression !== 'string' ||
+      !isExpressionId(props.expression)
+    ) {
       throw new Error(
-        `Invalid expression "${String(raw.expression)}" at ${context} (${raw.id}). Use: ${EXPRESSION_IDS.join(', ')}`,
+        `Invalid props.expression "${String(props.expression)}" at ${context} (${id}). Use: ${EXPRESSION_IDS.join(', ')}`,
       );
     }
 
-    event.expression = raw.expression;
+    event.props.expression = props.expression;
   }
 
-  if (raw.audioFile !== undefined) {
-    if (typeof raw.audioFile !== 'string' || !raw.audioFile.trim()) {
+  if (props.audioFile !== undefined) {
+    if (typeof props.audioFile !== 'string' || !props.audioFile.trim()) {
       throw new Error(
-        `Invalid audioFile at ${context} (${raw.id}). Use a non-empty string.`,
+        `Invalid props.audioFile at ${context} (${id}). Use a non-empty string.`,
       );
     }
 
-    event.audioFile = raw.audioFile.trim();
+    event.props.audioFile = props.audioFile.trim();
   }
 
   return event;
@@ -108,51 +131,51 @@ const parseSubtitleEvent = (
   index: number,
 ): ScriptSubtitleEvent => {
   const context = `events[${index}]`;
+  const id = requireId(raw, context);
+  const props = requireProps(raw, context, id);
 
-  if (typeof raw.id !== 'string' || !raw.id) {
-    throw new Error(`Missing id at ${context}`);
+  if (typeof props.text !== 'string' || props.text.length === 0) {
+    throw new Error(`Missing props.text at ${context} (${id})`);
   }
 
-  if (typeof raw.text !== 'string' || raw.text.length === 0) {
-    throw new Error(`Missing text at ${context} (${raw.id})`);
-  }
-
-  if (typeof raw.variant !== 'string' || !isSubtitleVariant(raw.variant)) {
+  if (typeof props.variant !== 'string' || !isSubtitleVariant(props.variant)) {
     throw new Error(
-      `Invalid variant "${String(raw.variant)}" at ${context} (${raw.id}). Use: ${[...SUBTITLE_VARIANTS].join(', ')}`,
+      `Invalid props.variant "${String(props.variant)}" at ${context} (${id}). Use: ${[...SUBTITLE_VARIANTS].join(', ')}`,
     );
   }
 
   return {
-    id: raw.id,
-    type: 'subtitle',
-    variant: raw.variant,
-    text: raw.text,
+    id,
+    component: 'Subtitle',
     start: parseStartRef(raw.start, `${context}.start`),
     end: parseStartRef(raw.end, `${context}.end`),
+    props: {
+      variant: props.variant,
+      text: props.text,
+    },
   };
 };
 
 const parseAudioEvent = (
   raw: Record<string, unknown>,
   index: number,
-  type: 'bgm' | 'sfx',
+  component: 'Bgm' | 'Sfx',
 ): ScriptBgmEvent | ScriptSfxEvent => {
   const context = `events[${index}]`;
+  const id = requireId(raw, context);
+  const props = requireProps(raw, context, id);
 
-  if (typeof raw.id !== 'string' || !raw.id) {
-    throw new Error(`Missing id at ${context}`);
-  }
-
-  if (typeof raw.file !== 'string' || !raw.file.trim()) {
-    throw new Error(`Missing file at ${context} (${raw.id})`);
+  if (typeof props.file !== 'string' || !props.file.trim()) {
+    throw new Error(`Missing props.file at ${context} (${id})`);
   }
 
   return {
-    id: raw.id,
-    type,
-    file: raw.file.trim(),
+    id,
+    component,
     start: parseStartRef(raw.start, `${context}.start`),
+    props: {
+      file: props.file.trim(),
+    },
   };
 };
 
@@ -161,22 +184,22 @@ const parseEvent = (value: unknown, index: number): ScriptEvent => {
     throw new Error(`Invalid event at index ${index}`);
   }
 
-  if (typeof value.type !== 'string') {
-    throw new Error(`Missing type at events[${index}]`);
+  if (typeof value.component !== 'string') {
+    throw new Error(`Missing component at events[${index}]`);
   }
 
-  switch (value.type) {
-    case 'speech':
+  switch (value.component) {
+    case 'Speech':
       return parseSpeechEvent(value, index);
-    case 'subtitle':
+    case 'Subtitle':
       return parseSubtitleEvent(value, index);
-    case 'bgm':
-      return parseAudioEvent(value, index, 'bgm');
-    case 'sfx':
-      return parseAudioEvent(value, index, 'sfx');
+    case 'Bgm':
+      return parseAudioEvent(value, index, 'Bgm');
+    case 'Sfx':
+      return parseAudioEvent(value, index, 'Sfx');
     default:
       throw new Error(
-        `Unknown event type "${value.type}" at events[${index}]`,
+        `Unknown component "${value.component}" at events[${index}]`,
       );
   }
 };
@@ -186,7 +209,7 @@ export const parseScript = (raw: unknown): VideoScript => {
     throw new Error('Script must be a JSON object');
   }
 
-  if (raw.version !== 1) {
+  if (raw.version !== 2) {
     throw new Error(`Unsupported script version: ${String(raw.version)}`);
   }
 
@@ -206,7 +229,7 @@ export const parseScript = (raw: unknown): VideoScript => {
   }
 
   return {
-    version: 1,
+    version: 2,
     events,
   };
 };
