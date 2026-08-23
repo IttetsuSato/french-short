@@ -43,8 +43,9 @@ src/
   compositions/FrenchShort.tsx     # メインコンポジション
   components/
     character/
-      Alice.tsx / Patchouli.tsx    # キャラ（config を持って CharacterFace を呼ぶ）
+      Alice.tsx / Patchouli.tsx    # 顔のみ（config → CharacterFace）
       characterFace/               # 顔合成・表情解決・口パク
+      characterFull/               # 全身立ち絵（AliceFull / PatchouliFull）
     layer/                         # speech / subtitle / sfx / bgm などのレイヤー
     Subtitle.tsx                   # 字幕 UI
   lib/
@@ -112,18 +113,25 @@ npm run render -- --manifest=20260809-040046
 
 ### キャラクター素材の抽出
 
-PSD（ゆっくり立ち絵）からパーツ PNG を書き出します:
+PSD からパーツ PNG を書き出します（顔のみ＝ゆっくり / 全身＝ゆっくりなし）:
 
 ```bash
 npm run extract:characters
 ```
 
-前提: `public/assets/characters/` に `アリスゆっくり.psd` / `パチュリーゆっくり.psd` を配置。
+前提: `public/assets/characters/` に次を配置。
 
-生成物:
+| PSD | 出力先 | 用途 |
+| --- | --- | --- |
+| `アリスゆっくり.psd` | `alice/` | 顔のみ |
+| `パチュリーゆっくり.psd` | `patchouli/` | 顔のみ |
+| `アリス.psd` | `alice-full/` | 全身立ち絵 |
+| `パチュリー.psd` | `patchouli-full/` | 全身立ち絵 |
 
-- `public/assets/characters/alice/` — パーツ PNG・`default.png`・`manifest.json`
-- `public/assets/characters/patchouli/` — 同上
+コンポーネント:
+
+- 顔のみ: `Alice` / `Patchouli`（`characterFace/`）
+- 全身: `AliceFull` / `PatchouliFull`（`characterFull/`）— `CharacterStage` はこちらを使用
 
 ### 台本形式（JSON）
 
@@ -232,10 +240,10 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 #### 話者
 
 
-| `speaker`   | 表示名   | コンポーネント     |
-| ----------- | ----- | ----------- |
-| `alice`     | アリス   | `Alice`     |
-| `patchouli` | パチュリー | `Patchouli` |
+| `speaker`   | 表示名   | コンポーネント（全身） | 顔のみ |
+| ----------- | ----- | ------------ | --- |
+| `alice`     | アリス   | `AliceFull`    | `Alice` |
+| `patchouli` | パチュリー | `PatchouliFull` | `Patchouli` |
 
 
 立ち絵の位置はコンポジション側で固定されています。
