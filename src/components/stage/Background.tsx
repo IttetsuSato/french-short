@@ -5,12 +5,12 @@ import {
   DEFAULT_BACKGROUND_SRC,
 } from '../BackgroundImage';
 
-type BackgroundLayerProps = {
+type BackgroundProps = {
   /** public/ 以下の相対パス */
   backgroundSrc?: string;
 };
 
-export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
+export const Background: React.FC<BackgroundProps> = ({
   backgroundSrc = DEFAULT_BACKGROUND_SRC,
 }) => {
   return (

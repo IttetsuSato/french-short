@@ -1,15 +1,11 @@
 import React from 'react';
-import {Sequence, staticFile} from 'remotion';
+import {staticFile} from 'remotion';
 import {Audio} from '@remotion/media';
 import type {ResolvedSpeechEvent} from '../../lib/types';
+import {EventFrame} from './EventFrame';
+import type {EventViewProps} from './types';
 
-type SpeechLayerProps = {
-  event: ResolvedSpeechEvent;
-  from: number;
-  durationInFrames: number;
-};
-
-export const SpeechLayer: React.FC<SpeechLayerProps> = ({
+export const Speech: React.FC<EventViewProps<ResolvedSpeechEvent>> = ({
   event,
   from,
   durationInFrames,
@@ -19,13 +15,13 @@ export const SpeechLayer: React.FC<SpeechLayerProps> = ({
   }
 
   return (
-    <Sequence
+    <EventFrame
+      eventId={event.id}
       from={from}
       durationInFrames={durationInFrames}
-      name={event.id}
       layout="none"
     >
       <Audio src={staticFile(`voiceover/${event.props.audioFile}`)} />
-    </Sequence>
+    </EventFrame>
   );
 };

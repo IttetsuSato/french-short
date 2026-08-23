@@ -1,12 +1,13 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BackgroundLayer} from '../components/layer/BackgroundLayer';
-import {BgmLayer} from '../components/layer/BgmLayer';
-import {CharacterStage} from '../components/layer/CharacterStage';
-import {SfxLayer} from '../components/layer/SfxLayer';
-import {SpeechLayer} from '../components/layer/SpeechLayer';
-import {SubtitleLayer} from '../components/layer/SubtitleLayer';
+import {
+  getEventDurationInFrames,
+  renderEvent,
+  secondsToFrames,
+} from '../components/events/registry';
 import {SafeAreaGuide} from '../components/SafeAreaGuide';
+import {Background} from '../components/stage/Background';
+import {CharacterStage} from '../components/stage/CharacterStage';
 import type {ExpressionId} from '../components/character/characterFace/face-types';
 import {FPS} from '../lib/constants';
 import type {
@@ -15,9 +16,6 @@ import type {
   ResolvedSpeechEvent,
   SpeakerId,
 } from '../lib/types';
-
-const secondsToFrames = (seconds: number, fps: number): number =>
-  Math.max(Math.ceil(seconds * fps), 1);
 
 const findActiveSpeech = (
   events: ResolvedEvent[],
@@ -65,69 +63,26 @@ export const FrenchShort: React.FC<FrenchShortProps> = ({
   const activeSpeaker: SpeakerId | undefined = activeSpeech?.props.speaker;
   const expression: ExpressionId | undefined = activeSpeech?.props.expression;
 
-  const renderEvent = (event: ResolvedEvent) => {
-    const from = secondsToFrames(event.startSeconds, fps);
-
-    if (event.component === 'Speech') {
-      return (
-        <SpeechLayer
-          key={event.id}
-          event={event}
-          from={from}
-          durationInFrames={secondsToFrames(event.durationSeconds, fps)}
-        />
-      );
-    }
-
-    if (event.component === 'Subtitle') {
-      return (
-        <SubtitleLayer
-          key={event.id}
-          event={event}
-          from={from}
-          durationInFrames={secondsToFrames(event.durationSeconds, fps)}
-        />
-      );
-    }
-
-    if (event.component === 'Sfx') {
-      return (
-        <SfxLayer
-          key={event.id}
-          event={event}
-          from={from}
-          durationInFrames={secondsToFrames(event.durationSeconds, fps)}
-        />
-      );
-    }
-
-    if (event.component === 'Bgm') {
-      if (!enableBgm) {
-        return null;
-      }
-
-      return (
-        <BgmLayer
-          key={event.id}
-          event={event}
-          from={from}
-          durationInFrames={Math.max(durationInFrames - from, 1)}
-        />
-      );
-    }
-
-    return null;
-  };
-
   return (
     <AbsoluteFill style={{backgroundColor: '#0f172a'}}>
-      <BackgroundLayer />
+      <Background />
       <CharacterStage
         activeSpeakers={activeSpeakers}
         activeSpeaker={activeSpeaker}
         expression={expression}
       />
-      {events.map(renderEvent)}
+      {events.map((event) => {
+        if (event.component === 'Bgm' && !enableBgm) {
+          return null;
+        }
+
+        const from = secondsToFrames(event.startSeconds, fps);
+        return renderEvent(
+          event,
+          from,
+          getEventDurationInFrames(event, from, fps, durationInFrames),
+        );
+      })}
       {showSafeAreaGuide ? <SafeAreaGuide /> : null}
     </AbsoluteFill>
   );

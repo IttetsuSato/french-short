@@ -46,8 +46,9 @@ src/
       Alice.tsx / Patchouli.tsx         # 顔のみ（config → CharacterFace）
       AliceFull.tsx / PatchouliFull.tsx # 全身立ち絵
       characterFace/                    # レイヤー合成・表情解決・口パク
-    layer/                         # speech / subtitle / sfx / bgm などのレイヤー
-    Subtitle.tsx                   # 字幕 UI
+    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx + registry）
+    stage/                         # 合成固定（Background / CharacterStage）
+    Subtitle.tsx                   # 字幕 UI（Subtitle イベントが利用）
   lib/
     parse-script.ts                # JSON パーサー
     resolve-timeline.ts            # タイムライン解決
