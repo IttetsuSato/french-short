@@ -13,7 +13,6 @@ import {
 const part = facePart;
 
 const parts: CharacterFaceConfig['parts'] = {
-  [part('base', '人形')]: 'parts/base/人形.png',
   [part('base', '基礎')]: 'parts/base/基礎.png',
   [part('face', 'ほっぺ')]: 'parts/face/ほっぺ.png',
   [part('face', '赤らめ')]: 'parts/face/赤らめ.png',
@@ -96,7 +95,6 @@ const aliceFullConfig: CharacterFaceConfig = {
     eyes: part('eyes', '普通目'),
     brows: part('brows', '普通眉'),
     mouth: part('mouth', '普通口'),
-    doll: part('base', '人形'),
   },
   defaultExpression: 'default',
   expressions,
