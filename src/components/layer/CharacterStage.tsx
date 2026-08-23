@@ -1,20 +1,20 @@
 import React from 'react';
 import {SAFE_AREA} from '../../lib/constants';
 import type {SpeakerId} from '../../lib/types';
-import {Alice} from '../character/Alice';
-import {Patchouli} from '../character/Patchouli';
 import type {ExpressionId} from '../character/characterFace/face-types';
+import {AliceFull} from '../character/AliceFull';
+import {PatchouliFull} from '../character/PatchouliFull';
 
 const ALICE_STYLE: React.CSSProperties = {
   position: 'absolute',
-  left: 24,
-  bottom: SAFE_AREA.bottom,
+  left: 0,
+  bottom: SAFE_AREA.bottom - 40,
 };
 
 const PATCHOULI_STYLE: React.CSSProperties = {
   position: 'absolute',
-  right: 24,
-  bottom: SAFE_AREA.bottom,
+  right: 0,
+  bottom: SAFE_AREA.bottom - 40,
 };
 
 type CharacterStageProps = {
@@ -23,6 +23,7 @@ type CharacterStageProps = {
   expression?: ExpressionId;
 };
 
+/** 画面左右に全身立ち絵を配置するステージ */
 export const CharacterStage: React.FC<CharacterStageProps> = ({
   activeSpeakers,
   activeSpeaker,
@@ -31,7 +32,7 @@ export const CharacterStage: React.FC<CharacterStageProps> = ({
   return (
     <>
       {activeSpeakers.includes('alice') ? (
-        <Alice
+        <AliceFull
           style={ALICE_STYLE}
           flip
           speaking={activeSpeaker === 'alice'}
@@ -39,7 +40,7 @@ export const CharacterStage: React.FC<CharacterStageProps> = ({
         />
       ) : null}
       {activeSpeakers.includes('patchouli') ? (
-        <Patchouli
+        <PatchouliFull
           style={PATCHOULI_STYLE}
           speaking={activeSpeaker === 'patchouli'}
           expression={activeSpeaker === 'patchouli' ? expression : undefined}

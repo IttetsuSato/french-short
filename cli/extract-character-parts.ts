@@ -53,8 +53,12 @@ type CharacterManifest = {
 };
 
 const CHARACTER_IDS: Record<string, string> = {
+  // 顔のみ（ゆっくり）
   アリスゆっくり: 'alice',
   パチュリーゆっくり: 'patchouli',
+  // 全身立ち絵
+  アリス: 'alice-full',
+  パチュリー: 'patchouli-full',
 };
 
 const GROUP_ALIASES: Record<string, string> = {
