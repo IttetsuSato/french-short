@@ -6,73 +6,13 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import {
-  ELEVENLABS_MODEL_ID,
-  SPEAKER_VOICE_ENV,
-} from '../src/lib/constants';
 import {detectLanguage} from '../src/lib/detect-language';
 import {loadEnvFile} from '../src/lib/load-env';
 import {parseScriptJson} from '../src/lib/parse-script';
 import type {SpeakerId, VideoScript, VoiceoverManifest} from '../src/lib/types';
+import {synthesizeSpeech} from './lib/synthesize-speech';
 
 const projectRoot = process.cwd();
-
-const getVoiceId = (speaker: SpeakerId): string => {
-  const envKey = SPEAKER_VOICE_ENV[speaker];
-  const voiceId = process.env[envKey] ?? '';
-
-  if (!voiceId) {
-    throw new Error(
-      `Voice ID for ${speaker} is not set. Check ${envKey} in .env`,
-    );
-  }
-
-  return voiceId;
-};
-
-const synthesize = async (
-  text: string,
-  speaker: SpeakerId,
-  language: 'fr' | 'ja',
-): Promise<Buffer> => {
-  const apiKey = process.env.ELEVENLABS_API_KEY;
-
-  if (!apiKey) {
-    throw new Error('ELEVENLABS_API_KEY is not set in .env');
-  }
-
-  const voiceId = getVoiceId(speaker);
-
-  const body = {
-    text,
-    model_id: ELEVENLABS_MODEL_ID,
-    language_code: language,
-    voice_settings: {
-      stability: 0.5,
-      similarity_boost: 0.75,
-    },
-  };
-
-  const response = await fetch(
-    `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
-    {
-      method: 'POST',
-      headers: {
-        'xi-api-key': apiKey,
-        'Content-Type': 'application/json',
-        Accept: 'audio/mpeg',
-      },
-      body: JSON.stringify(body),
-    },
-  );
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`ElevenLabs API error (${response.status}): ${errorText}`);
-  }
-
-  return Buffer.from(await response.arrayBuffer());
-};
 
 const listSpeechEvents = (script: VideoScript) =>
   script.events.filter((event) => event.component === 'Speech');
@@ -156,7 +96,7 @@ const main = async () => {
       console.log(
         `Generating ${event.id} (${event.props.speaker}, ${language}): ${event.props.text}`,
       );
-      audioBuffer = await synthesize(
+      audioBuffer = await synthesizeSpeech(
         event.props.text,
         event.props.speaker,
         language,

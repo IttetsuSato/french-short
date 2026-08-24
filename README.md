@@ -37,8 +37,10 @@ manifest/
   <timestamp>.json                 # 動画生成用の冪等な宣言（台本 + 音声ファイル参照）
 cli/
   generate-voiceover.ts            # ElevenLabs 音声生成
+  regenerate-voiceover.ts          # 特定 Speech id の音声だけ再生成
   remotion-cli.ts                  # Studio / render（--manifest 対応）
   extract-character-parts.ts       # PSD → パーツ PNG
+  lib/synthesize-speech.ts         # ElevenLabs TTS 共通
 src/
   compositions/FrenchShort.tsx     # メインコンポジション
   components/
@@ -87,6 +89,17 @@ npm run generate:voiceover -- scripts/my-script.json
 - `manifest/<id>.json` — 動画生成用の冪等な宣言（台本と Speech の `props.audioFile` など音声参照を含む）
 - `public/voiceover/<id>/*.mp3` — セリフごとの音声（ファイル名はイベント ID）
 - 同一 generate 内で `speaker` + `text` が同じものは API を 1 回だけ呼び、各イベント ID の MP3 に書き出す（APIリクエスト削減のため）
+
+特定の Speech id の音声だけ再生成（既存 manifest が必要。無い場合は失敗して終了）:
+
+```bash
+npm run regenerate:voiceover -- speech_01
+npm run regenerate:voiceover -- --manifest=20260809-040046 speech_03
+```
+
+- 対象: `manifest/<id>.json` と `public/voiceover/<id>/<speech-id>.mp3` のみ更新
+- `manifest/<id>.json` が無い場合はエラーメッセージを出して終了
+- 台本（`sourceScript`）に同 id があれば、そちらの文言で再生成する
 
 ### 開発
 
