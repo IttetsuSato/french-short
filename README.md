@@ -168,9 +168,36 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `props`        | 説明                                      |
 | -------------- | --------------------------------------- |
 | `speaker`      | 話者 ID（`alice` / `patchouli`）            |
-| `text`         | 読み上げテキスト                                |
-| `expression`   | （任意）表情 ID。省略時はキャラのデフォルト                 |
+| `text`         | 読み上げテキスト。ElevenLabs の audio tags をインラインで書いてよい |
+| `expression`   | （任意）表情 ID。省略時はキャラのデフォルト。声の演技は audio tags 側 |
 
+
+##### audio tags（ElevenLabs v3）
+
+`Speech` の `text` は `eleven_v3` にそのまま渡る。角括弧の **audio tags** は、感情・口調・笑いなどの演技指示として読まれ、基本的には読み上げられない。許可リストはなく、**聴覚的な**自然言語なら自由に書いてよい（enum ではない）。
+
+字幕の `text` には書かない（画面に出る）。立ち絵の表情は `expression`、声の演技は audio tags。両方使ってよい。
+
+```text
+[cheerful] Où est la gare ?
+[surprised] ん、、？ここ？[confused] ここって、、壁だよ？
+```
+
+よく使う例（非網羅。類似の言い回しも可）:
+
+| 種類 | 例 |
+| --- | --- |
+| 感情・口調 | `[happy]` `[cheerful]` `[sad]` `[excited]` `[angry]` `[annoyed]` `[surprised]` `[confused]` `[curious]` `[sarcastic]` `[mischievously]` `[thoughtful]` `[whispers]` `[shouts]` `[softly]` |
+| 非言語 | `[laughs]` `[chuckles]` `[sighs]` `[clears throat]` `[exhales]` |
+| 間 | `[short pause]` `[long pause]`（多用すると不安定になりやすい。基本は `...` や句読点） |
+
+避けること:
+
+- 視覚だけの指示（`[grinning]` `[standing]` `[pacing]`）や `[music]`
+- SSML（v3 は非対応。ポーズは `...` や改行）
+- 銃声・拍手などの効果音タグ。効果音は `Sfx` イベントを使う
+
+効き方は Voice の感情レンジと `stability` に依存する。詳細は [Eleven v3 prompting](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices#prompting-eleven-v3)。実例は `scripts/ou-est-la-gare.json`。
 
 #### `Subtitle`
 
@@ -283,7 +310,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "props": {
         "speaker": "alice",
         "expression": "smile",
-        "text": "Quelle taille, s'il vous plaît ?"
+        "text": "[cheerful] Quelle taille, s'il vous plaît ?"
       }
     },
     {
@@ -359,7 +386,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 この例では:
 
-- BGM と最初のセリフは動画開始と同時（アリスは笑顔）
+- BGM と最初のセリフは動画開始と同時（アリスは笑顔。`[cheerful]` は音声の口調）
 - 2 つ目のセリフは 1 つ目の終了後に開始
 - パチュリーの返答はジト目
 - 字幕は `question`（紹介）→ `question_anchor`（お題）＋ `answer`（返答）で表示
@@ -374,4 +401,6 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - イベント同士の関係は `start.ref`（字幕は `end.ref` も）で表現する
 - 画面に出す文言は `Subtitle` イベントとして別途出力する（`Speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
+- `Speech.text` には ElevenLabs の audio tags（`[cheerful]` など）を使ってよい。字幕の `text` には書かない
+- 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag は使わない
 
