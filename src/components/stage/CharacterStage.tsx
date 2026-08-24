@@ -11,14 +11,14 @@ const CENTER_FROM_EDGE = 240;
 const ALICE_STYLE: React.CSSProperties = {
   position: 'absolute',
   left: CENTER_FROM_EDGE,
-  bottom: SAFE_AREA.bottom - 160,
+  bottom: SAFE_AREA.bottom - 240,
   transform: 'translate(-50%, 0) scaleX(-1)',
 };
 
 const PATCHOULI_STYLE: React.CSSProperties = {
   position: 'absolute',
   right: CENTER_FROM_EDGE,
-  bottom: SAFE_AREA.bottom - 160,
+  bottom: SAFE_AREA.bottom - 240,
   transform: 'translate(50%, 0)',
 };
 
