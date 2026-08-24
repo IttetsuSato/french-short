@@ -111,6 +111,8 @@ npm run dev -- --manifest=sample
 npm run dev -- --manifest=20260809-040046
 ```
 
+Studio は起動時にブラウザを自動で開かない。すでに `http://localhost:3000` が開いていればそのタブをリロードすればよい。初回やタブを閉じたときは同じ URL を開く。起動中にターミナルで `s` を押すと Studio を再度開ける。
+
 プレビュー時のオプション（`.env`）:
 
 - `ENABLE_BGM` — Studio ではデフォルトオフ。聴きたいときだけ `true`。レンダリングの処理でBGMが荒くなるため、開発環境ではオフにできるようにした。最終書き出し（`npm run render`）では常にオンで、`.env` は見ない
