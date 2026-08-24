@@ -35,6 +35,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src cli && tsc",
     "generate:voiceover": "tsx cli/generate-voiceover.ts",
+    "regenerate:voiceover": "tsx cli/regenerate-voiceover.ts",
     "extract:characters": "tsx cli/extract-character-parts.ts",
     "render": "tsx cli/remotion-cli.ts render"
   },
