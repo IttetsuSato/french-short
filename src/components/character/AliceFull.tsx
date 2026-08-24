@@ -7,8 +7,8 @@ import {
   createEmptyFaceSlots,
   facePart,
   type CharacterFaceConfig,
-  type ExpressionId,
 } from './characterFace/face-types';
+import {buildExpressions} from './characterFace/expression-presets';
 
 const part = facePart;
 
@@ -39,48 +39,22 @@ const parts: CharacterFaceConfig['parts'] = {
   [part('brows', 'さがり眉')]: 'parts/brows/さがり眉.png',
   [part('extras', '怒り')]: 'parts/extras/怒り.png',
   [part('extras', '汗1')]: 'parts/extras/汗1.png',
+  [part('extras', '汗2')]: 'parts/extras/汗2.png',
   [part('extras', '涙')]: 'parts/extras/涙.png',
+  [part('extras', 'ニヤ目涙')]: 'parts/extras/ニヤ目涙.png',
   [part('extras', '目キラ')]: 'parts/extras/目キラ.png',
+  [part('extras', '目ハート')]: 'parts/extras/目ハート.png',
+  [part('extras', 'げっそり')]: 'parts/extras/げっそり.png',
+  [part('extras', 'にっこり')]: 'parts/extras/にっこり.png',
+  [part('extras', '暗黒')]: 'parts/extras/暗黒.png',
+  [part('extras', 'たんこぶ')]: 'parts/extras/たんこぶ.png',
+  [part('extras', '恐ろしい子…！(影)')]: 'parts/extras/恐ろしい子…！(影).png',
+  [part('extras', '恐ろしい子…！')]: 'parts/extras/恐ろしい子…！.png',
 };
 
-const expressions: Record<
-  ExpressionId,
-  CharacterFaceConfig['expressions'][ExpressionId]
-> = {
-  default: {},
-  jito: {
-    eyes: part('eyes', 'ジト目'),
-    mouth: part('mouth', '△'),
-  },
-  smile: {
-    eyes: part('eyes', 'にこっ'),
-    mouth: part('mouth', 'にこ'),
-  },
-  angry: {
-    eyes: part('eyes', '怒り'),
-    brows: part('brows', 'つり眉'),
-    mouth: part('mouth', '真一文字'),
-    extras: [part('extras', '怒り')],
-    lipSyncEnabled: false,
-  },
-  surprised: {
-    eyes: part('eyes', 'ビックリ'),
-    mouth: part('mouth', '口大'),
-    extras: [part('extras', '汗1')],
-  },
-  // 全身 PSD に「たれ目」が無いためジト目＋さがり眉で代用
-  sad: {
-    eyes: part('eyes', 'ジト目'),
-    brows: part('brows', 'さがり眉'),
-    mouth: part('mouth', 'むい'),
-    extras: [part('extras', '涙')],
-    lipSyncEnabled: false,
-  },
-  smug: {
-    eyes: part('eyes', 'ニヤ目'),
-    mouth: part('mouth', 'にこ'),
-  },
-};
+const expressions = buildExpressions({
+  sadEyes: part('eyes', 'ジト目'),
+});
 
 const aliceFullConfig: CharacterFaceConfig = {
   assetRoot: 'assets/characters/alice-full',

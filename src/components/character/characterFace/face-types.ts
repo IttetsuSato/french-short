@@ -3,8 +3,8 @@ export type FaceSlotKey =
   | 'back'
   | 'base'
   | 'cheek'
-  | 'line'
   | 'hatShadow'
+  | 'line'
   | 'eyes'
   | 'brows'
   | 'mouth'
@@ -26,6 +26,9 @@ export const FACE_DRAW_ORDER: FaceSlotKey[] = [
   'doll',
 ];
 
+export const facePart = (group: string, name: string): string =>
+  `${group}/${name}`;
+
 export type ExpressionId =
   | 'default'
   | 'jito'
@@ -33,7 +36,19 @@ export type ExpressionId =
   | 'angry'
   | 'surprised'
   | 'sad'
-  | 'smug';
+  | 'smug'
+  | 'blush'
+  | 'pale'
+  | 'red'
+  | 'sparkle'
+  | 'heart'
+  | 'nervous'
+  | 'smug_tear'
+  | 'gaunt'
+  | 'nikkori'
+  | 'dark'
+  | 'bump'
+  | 'osoroshii';
 
 export const EXPRESSION_IDS = [
   'default',
@@ -43,6 +58,18 @@ export const EXPRESSION_IDS = [
   'surprised',
   'sad',
   'smug',
+  'blush',
+  'pale',
+  'red',
+  'sparkle',
+  'heart',
+  'nervous',
+  'smug_tear',
+  'gaunt',
+  'nikkori',
+  'dark',
+  'bump',
+  'osoroshii',
 ] as const satisfies readonly ExpressionId[];
 
 export type FaceSlots = {
@@ -102,6 +129,3 @@ export const createEmptyFaceSlots = (): FaceSlots => ({
   front: null,
   doll: null,
 });
-
-export const facePart = (group: string, name: string): string =>
-  `${group}/${name}`;

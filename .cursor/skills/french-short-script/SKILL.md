@@ -56,7 +56,7 @@ disable-model-invocation: true
 
 - `speaker`: `alice` | `patchouli`
 - `variant`: `question` | `question_anchor` | `answer`
-- `expression`: `default` | `jito` | `smile` | `angry` | `surprised` | `sad` | `smug`
+- `expression`: `default` | `jito` | `smile` | `angry` | `surprised` | `sad` | `smug` | `blush` | `pale` | `red` | `sparkle` | `heart` | `nervous` | `smug_tear` | `gaunt` | `nikkori` | `dark` | `bump` | `osoroshii`
 - `file`: `public/` を除いた相対パス。日本語ファイル名もそのまま指定可。台本で使う正規アセット:
   - SFX: `sfx/announcement.mp3`, `sfx/right.mp3`, `sfx/bomb2.mp3`, `sfx/「わぁーーっ♪」.mp3`, `sfx/ジャジャーン.mp3`, `sfx/ジャン！.mp3`, `sfx/ドンドンパフパフ.mp3`, `sfx/ピコッ.mp3`, `sfx/レベルアップ.mp3`, `sfx/中歓声.mp3`, `sfx/大歓声.mp3`, `sfx/決定ボタンを押す3.mp3`, `sfx/特大歓声.mp3`, `sfx/男声「オーッ！」.mp3`, `sfx/男衆「イエーイ！」.mp3`, `sfx/黄色い悲鳴.mp3`
   - BGM: `bgm/andriih-paris-france-music-571620.mp3`
@@ -128,7 +128,7 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
       "start": {"ref": "video.start"},
       "props": {
         "speaker": "alice",
-        "expression": "smile",
+        "expression": "blush",
         "text": "Bonjour !"
       }
     },

@@ -173,6 +173,82 @@ const writePng = (filePath: string, image: ImageDataLike) => {
   writeFileSync(filePath, PNG.sync.write(png));
 };
 
+const FACE_WASH_NAMES = ['赤らめ', '青ざめ', '真っ赤'] as const;
+
+/**
+ * 肌色判定（両キャラとも基本は 255,244,224 前後の暖色）。
+ * 髪の白い光沢（255,250,236 など）は除外する。
+ */
+const isSkinPixel = (r: number, g: number, b: number, a: number): boolean => {
+  if (a < 200 || r < 240) {
+    return false;
+  }
+
+  // 髪ハイライト（ほぼ白〜ごく薄い暖色）は肌ではない
+  if (g >= 248 && b >= 230) {
+    return false;
+  }
+
+  if (g < 195 || g > 247 || b < 170 || b > 228) {
+    return false;
+  }
+
+  // 肌は黄み（G が B よりはっきり高い）
+  return g - b >= 12;
+};
+
+/**
+ * 顔色レイヤーは PSD ではクリッピング前提のため、抽出 PNG だと髪にも乗ってしまう。
+ * 基礎の肌ピクセル上だけ残してクリップ相当にする。
+ */
+const maskFaceWashesToSkin = (characterDir: string) => {
+  const basePath = path.join(characterDir, 'parts', 'base', '基礎.png');
+  if (!existsSync(basePath)) {
+    return;
+  }
+
+  const base = PNG.sync.read(readFileSync(basePath));
+
+  for (const name of FACE_WASH_NAMES) {
+    const washPath = path.join(characterDir, 'parts', 'face', `${name}.png`);
+    if (!existsSync(washPath)) {
+      continue;
+    }
+
+    const wash = PNG.sync.read(readFileSync(washPath));
+    if (wash.width !== base.width || wash.height !== base.height) {
+      continue;
+    }
+
+    let cleared = 0;
+    for (let i = 0; i < wash.data.length; i += 4) {
+      if (wash.data[i + 3] === 0) {
+        continue;
+      }
+
+      if (
+        isSkinPixel(
+          base.data[i],
+          base.data[i + 1],
+          base.data[i + 2],
+          base.data[i + 3],
+        )
+      ) {
+        continue;
+      }
+
+      wash.data[i] = 0;
+      wash.data[i + 1] = 0;
+      wash.data[i + 2] = 0;
+      wash.data[i + 3] = 0;
+      cleared += 1;
+    }
+
+    writeFileSync(washPath, PNG.sync.write(wash));
+    console.log(`  masked face/${name} (cleared ${cleared} non-skin px)`);
+  }
+};
+
 const resolveCharacterId = (fileName: string): string => {
   const stem = path.basename(fileName, '.psd');
   return CHARACTER_IDS[stem] ?? sanitize(stem).toLowerCase();
@@ -306,6 +382,8 @@ const extractCharacter = (psdPath: string) => {
     `${JSON.stringify(manifest, null, 2)}\n`,
     'utf8',
   );
+
+  maskFaceWashesToSkin(characterDir);
 
   console.log(
     `  layers: ${parts.length}, default visible: ${parts.filter((p) => p.defaultVisible).length}`,
