@@ -34,6 +34,10 @@ export const getEventDurationInFrames = (
   compositionDurationInFrames: number,
 ): number => {
   if (event.component === 'Bgm') {
+    if (event.durationSeconds !== undefined) {
+      return secondsToFrames(event.durationSeconds, fps);
+    }
+
     return Math.max(compositionDurationInFrames - from, 1);
   }
 

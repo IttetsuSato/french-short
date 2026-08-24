@@ -62,6 +62,8 @@ export type ScriptBgmEvent = {
   id: string;
   component: 'Bgm';
   start: ScriptStartRef;
+  /** 省略時は動画末尾まで。指定時はその参照まで再生 */
+  end?: ScriptStartRef;
   props: ScriptBgmProps;
 };
 
@@ -111,6 +113,8 @@ export type ResolvedBgmEvent = {
   id: string;
   component: 'Bgm';
   startSeconds: number;
+  /** 省略時はコンポジション末尾まで */
+  durationSeconds?: number;
   props: ScriptBgmProps;
 };
 

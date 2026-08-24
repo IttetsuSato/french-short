@@ -206,14 +206,37 @@ export const resolveTimeline = (
       };
     }
 
-    return {
-      id: event.id,
-      component: 'Bgm',
-      startSeconds,
-      props: {
-        file: event.props.file,
-      },
-    };
+    if (event.component === 'Bgm') {
+      if (event.end) {
+        const endSeconds = resolveStartSeconds(event.end, starts, durations);
+        if (endSeconds <= startSeconds) {
+          throw new Error(
+            `Bgm "${event.id}" end (${endSeconds}) must be after start (${startSeconds})`,
+          );
+        }
+
+        return {
+          id: event.id,
+          component: 'Bgm',
+          startSeconds,
+          durationSeconds: endSeconds - startSeconds,
+          props: {
+            file: event.props.file,
+          },
+        };
+      }
+
+      return {
+        id: event.id,
+        component: 'Bgm',
+        startSeconds,
+        props: {
+          file: event.props.file,
+        },
+      };
+    }
+
+    throw new Error(`Unhandled event component: ${(event as ScriptEvent).component}`);
   });
 };
 

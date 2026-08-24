@@ -37,6 +37,7 @@ export const SPEAKER_DISPLAY: Record<
 
 export const BGM_VOLUME = 0.35;
 export const SFX_VOLUME = 0.85;
+export const MOVIE_VOLUME = 0.8;
 
 export const SAFE_AREA = {
   top: 300,

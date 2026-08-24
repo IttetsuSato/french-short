@@ -205,8 +205,16 @@ const parseEvent = (value: unknown, index: number): ScriptEvent => {
       return parseSpeechEvent(value, index);
     case 'Subtitle':
       return parseSubtitleEvent(value, index);
-    case 'Bgm':
-      return parseAudioEvent(value, index, 'Bgm');
+    case 'Bgm': {
+      const bgm = parseAudioEvent(value, index, 'Bgm');
+      if (value.end !== undefined) {
+        return {
+          ...bgm,
+          end: parseStartRef(value.end, `events[${index}].end`),
+        };
+      }
+      return bgm;
+    }
     case 'Sfx':
       return parseAudioEvent(value, index, 'Sfx');
     case 'Movie':
