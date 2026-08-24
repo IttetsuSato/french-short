@@ -26,6 +26,8 @@ disable-model-invocation: true
 - イベント同士の関係は `start.ref`（字幕は `end.ref` も）で表現する
 - 画面に出す文言は `Subtitle` イベントとして別途出力する（`Speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
+- `Speech.text` には ElevenLabs の audio tags（`[cheerful]` など）を自然に使ってよい。字幕の `text` には書かない（画面に出る）
+- 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag（`[grinning]` 等）は使わない。詳細は README「audio tags」
 - `props.expression` は任意。使う場合は許可 ID のみ
 - `props.variant`（Subtitle）は `question` / `question_anchor` / `answer` のみ
 - 質問の初出は `question`、それ以降お題として残すなら `question_anchor` を使う
@@ -42,7 +44,7 @@ disable-model-invocation: true
 
 | component | props 必須 | props 任意 |
 | --- | --- | --- |
-| `Speech` | `speaker`, `text` | `expression` |
+| `Speech` | `speaker`, `text`（audio tags 可。字幕には書かない） | `expression` |
 | `Subtitle` | `variant`, `text` | — |
 | `Bgm` / `Sfx` | `file` | — |
 
@@ -109,7 +111,7 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
 - [ ] ref 先の eventId が存在する（video.start 以外）
 - [ ] 秒数フィールドを書いていない
 - [ ] Speech ごとに必要な Subtitle がある（画面に出す文言）
-- [ ] 字幕テキスト規約（FRのみ / 両言語 / anchor）が正しい
+- [ ] 字幕テキスト規約（FRのみ / 両言語 / anchor）が正しい。audio tags は Speech のみ（字幕に `[cheerful]` 等を書かない）
 - [ ] 初出 question → 以降 question_anchor（必要な場合）
 - [ ] file パスが public/ 抜きで、README / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` にある正規アセット
 ```
@@ -129,7 +131,7 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `bgm_main
       "props": {
         "speaker": "alice",
         "expression": "blush",
-        "text": "Bonjour !"
+        "text": "[cheerful] Bonjour !"
       }
     },
     {
