@@ -1,8 +1,12 @@
 import './index.css';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
-import {getAudioDurationInSeconds} from '@remotion/media-utils';
+import {
+  getAudioDurationInSeconds,
+  getVideoMetadata,
+} from '@remotion/media-utils';
 import {FrenchShort, secondsToFramesAtFps} from './compositions/FrenchShort';
 import {
+  DEFAULT_MOVIE_DURATION_SECONDS,
   DEFAULT_SPEECH_DURATION_SECONDS,
   FPS,
   HEIGHT,
@@ -34,6 +38,19 @@ const getAudioDuration = async (
   }
 };
 
+const getMovieDuration = async (
+  publicPath: string,
+  fallbackSeconds: number,
+): Promise<number> => {
+  try {
+    const {durationInSeconds} = await getVideoMetadata(staticFile(publicPath));
+
+    return Math.max(durationInSeconds, 0.1);
+  } catch {
+    return fallbackSeconds;
+  }
+};
+
 const resolveEventsWithAudio = async (
   script: VideoScript,
   events: ResolvedEvent[],
@@ -41,6 +58,7 @@ const resolveEventsWithAudio = async (
 ): Promise<ResolvedEvent[]> => {
   const speechDurations: Record<string, number> = {};
   const sfxDurations: Record<string, number> = {};
+  const movieDurations: Record<string, number> = {};
 
   for (const event of events) {
     if (event.component === 'Speech') {
@@ -61,6 +79,14 @@ const resolveEventsWithAudio = async (
         event.props.file,
         event.durationSeconds,
       );
+      continue;
+    }
+
+    if (event.component === 'Movie') {
+      movieDurations[event.id] = await getMovieDuration(
+        event.props.file,
+        event.durationSeconds || DEFAULT_MOVIE_DURATION_SECONDS,
+      );
     }
   }
 
@@ -69,6 +95,7 @@ const resolveEventsWithAudio = async (
     speechDurations,
     sfxDurations,
     speechAudioFiles,
+    movieDurations,
   );
 };
 

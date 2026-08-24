@@ -171,8 +171,9 @@
         "ref": "speech_01.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Quelle taille, s'il vous plaît ?\n "
+        "variant": "secondary",
+        "text": "Quelle taille, s'il vous plaît ?\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_01.end"
@@ -185,8 +186,9 @@
         "ref": "speech_02.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？"
+        "variant": "secondary",
+        "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.end"
@@ -199,8 +201,9 @@
         "ref": "speech_03.start"
       },
       "props": {
-        "variant": "question_anchor",
-        "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？"
+        "variant": "secondary",
+        "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？",
+        "position": "top"
       },
       "end": {
         "ref": "sfx_04.end"
@@ -213,8 +216,9 @@
         "ref": "speech_04.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un petit.\n "
+        "variant": "primary",
+        "text": "Un petit.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_04.end"
@@ -227,8 +231,9 @@
         "ref": "speech_05.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un petit.\nスモールで"
+        "variant": "primary",
+        "text": "Un petit.\nスモールで",
+        "position": "center"
       },
       "end": {
         "ref": "speech_05.end"
@@ -241,8 +246,9 @@
         "ref": "speech_07.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un moyen.\n "
+        "variant": "primary",
+        "text": "Un moyen.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_07.end"
@@ -255,8 +261,9 @@
         "ref": "speech_08.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un moyen.\nミドルで"
+        "variant": "primary",
+        "text": "Un moyen.\nミドルで",
+        "position": "center"
       },
       "end": {
         "ref": "speech_08.end"
@@ -269,8 +276,9 @@
         "ref": "speech_10.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un grand.\n "
+        "variant": "primary",
+        "text": "Un grand.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_10.end"
@@ -283,8 +291,9 @@
         "ref": "speech_11.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Un grand.\nラージで"
+        "variant": "primary",
+        "text": "Un grand.\nラージで",
+        "position": "center"
       },
       "end": {
         "ref": "speech_11.end"

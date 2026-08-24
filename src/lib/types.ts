@@ -7,9 +7,15 @@ export type ScriptStartRef = {
   offset?: number;
 };
 
-export type SubtitleVariant = 'question' | 'question_anchor' | 'answer';
+export type SubtitlePosition = 'top' | 'center';
+export type SubtitleVariant = 'primary' | 'secondary';
 
-export type ScriptComponentName = 'Speech' | 'Subtitle' | 'Bgm' | 'Sfx';
+export type ScriptComponentName =
+  | 'Speech'
+  | 'Subtitle'
+  | 'Bgm'
+  | 'Sfx'
+  | 'Movie';
 
 export type ScriptSpeechProps = {
   speaker: SpeakerId;
@@ -20,6 +26,7 @@ export type ScriptSpeechProps = {
 };
 
 export type ScriptSubtitleProps = {
+  position: SubtitlePosition;
   variant: SubtitleVariant;
   text: string;
 };
@@ -29,6 +36,10 @@ export type ScriptBgmProps = {
 };
 
 export type ScriptSfxProps = {
+  file: string;
+};
+
+export type ScriptMovieProps = {
   file: string;
 };
 
@@ -61,11 +72,19 @@ export type ScriptSfxEvent = {
   props: ScriptSfxProps;
 };
 
+export type ScriptMovieEvent = {
+  id: string;
+  component: 'Movie';
+  start: ScriptStartRef;
+  props: ScriptMovieProps;
+};
+
 export type ScriptEvent =
   | ScriptSpeechEvent
   | ScriptSubtitleEvent
   | ScriptBgmEvent
-  | ScriptSfxEvent;
+  | ScriptSfxEvent
+  | ScriptMovieEvent;
 
 export type VideoScript = {
   version: 2;
@@ -103,11 +122,20 @@ export type ResolvedSfxEvent = {
   props: ScriptSfxProps;
 };
 
+export type ResolvedMovieEvent = {
+  id: string;
+  component: 'Movie';
+  startSeconds: number;
+  durationSeconds: number;
+  props: ScriptMovieProps;
+};
+
 export type ResolvedEvent =
   | ResolvedSpeechEvent
   | ResolvedSubtitleEvent
   | ResolvedBgmEvent
-  | ResolvedSfxEvent;
+  | ResolvedSfxEvent
+  | ResolvedMovieEvent;
 
 export type VoiceoverManifest = {
   compositionId: string;

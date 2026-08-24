@@ -7,23 +7,28 @@ import {
   SUBTITLE_VARIANT_STYLE,
   WIDTH,
 } from '../lib/constants';
-import type {SubtitleVariant} from '../lib/types';
+import type {SubtitlePosition, SubtitleVariant} from '../lib/types';
 
 type SubtitleProps = {
   text: string;
+  position: SubtitlePosition;
   variant: SubtitleVariant;
 };
 
 const BOX_WIDTH = WIDTH - SUBTITLE_HERO_LAYOUT.horizontalMargin * 2;
 
-export const Subtitle: React.FC<SubtitleProps> = ({text, variant}) => {
+export const Subtitle: React.FC<SubtitleProps> = ({
+  text,
+  position,
+  variant,
+}) => {
   const variantStyle = SUBTITLE_VARIANT_STYLE[variant];
-  const isAnchor = variant === 'question_anchor';
-  const layout = isAnchor ? SUBTITLE_ANCHOR_LAYOUT : SUBTITLE_HERO_LAYOUT;
+  const isTop = position === 'top';
+  const layout = isTop ? SUBTITLE_ANCHOR_LAYOUT : SUBTITLE_HERO_LAYOUT;
 
   const boxStyle: React.CSSProperties = {
     position: 'absolute',
-    ...(isAnchor
+    ...(isTop
       ? {top: SUBTITLE_ANCHOR_LAYOUT.top}
       : {bottom: SUBTITLE_HERO_LAYOUT.bottom}),
     left: layout.horizontalMargin,
@@ -46,7 +51,7 @@ export const Subtitle: React.FC<SubtitleProps> = ({text, variant}) => {
     <AbsoluteFill
       style={{
         pointerEvents: 'none',
-        zIndex: isAnchor ? 5 : 10,
+        zIndex: isTop ? 5 : 10,
       }}
     >
       <div style={boxStyle}>{text}</div>

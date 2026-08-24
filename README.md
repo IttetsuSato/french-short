@@ -48,7 +48,7 @@ src/
       Alice.tsx / Patchouli.tsx         # 顔のみ（config → CharacterFace）
       AliceFull.tsx / PatchouliFull.tsx # 全身立ち絵
       characterFace/                    # レイヤー合成・表情解決・口パク
-    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx + registry）
+    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx / Movie + registry）
     stage/                         # 合成固定（Background / CharacterStage）
     Subtitle.tsx                   # 字幕 UI（Subtitle イベントが利用）
   lib/
@@ -167,7 +167,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | プロパティ       | 説明                                          |
 | ----------- | ------------------------------------------- |
 | `id`        | イベント ID（一意）                                 |
-| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx`       |
+| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx` / `Movie` |
 | `start`     | 開始位置（参照 + 任意の `offset`）                     |
 | `end`       | 終了位置（`Subtitle` のみ必須。形式は `start` と同じ）       |
 | `props`     | コンポーネント固有のパラメータ                             |
@@ -217,20 +217,26 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 画面に出す字幕。表示区間は `start` と `end` の両方で指定します。
 
 
-| `props`   | 説明                                                |
-| --------- | ------------------------------------------------- |
-| `variant` | 見た目の種類（`question` / `question_anchor` / `answer`） |
-| `text`    | 表示テキスト                                            |
+| `props`     | 説明                                    |
+| ----------- | ------------------------------------- |
+| `position`  | 配置（`top` / `center`）                  |
+| `variant`   | 見た目（`primary` / `secondary`）          |
+| `text`      | 表示テキスト                                |
 
 
-##### `variant`
+##### `position` / `variant`
 
 
-| `variant`         | 見た目                                               |
-| ----------------- | ------------------------------------------------- |
-| `question`        | 画面上半分の大きな白いボックスに黒文字（質問の紹介）                        |
-| `question_anchor` | 右上の小さな白いボックスに黒文字（お題として常時表示）。文言は `フランス語 /\n日本語` 形式 |
-| `answer`          | 画面上半分の大きな黒いボックスに白文字                               |
+| `position` | 配置                         |
+| ---------- | -------------------------- |
+| `center`   | 画面中央（セリフ字幕）                |
+| `top`      | 画面上部（お題として常時表示）            |
+
+
+| `variant`   | 見た目                      |
+| ----------- | ------------------------ |
+| `primary`   | 黒背景に白文字                  |
+| `secondary` | 白背景に黒文字                  |
 
 
 #### `expression`（表情）
@@ -259,13 +265,15 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `osoroshii` | 恐ろしい子…！ |
 
 
-#### `Bgm` / `Sfx`
+#### `Bgm` / `Sfx` / `Movie`
 
 
-| `props` | 説明                                    |
-| ------- | ------------------------------------- |
-| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
+| `props` | 説明                                                          |
+| ------- | ----------------------------------------------------------- |
+| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`, `movie/bakuhatsu.mp4`） |
 
+
+`Movie` はフル画面で動画クリップを再生します（尺は動画ファイルから自動解決）。締めのオチ映像などに使います。
 
 #### `start` / `end`（時刻参照）
 
@@ -281,7 +289,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 `offset`（秒）で前後にずらせます。効果音をセリフと重ねるときや、字幕の表示区間を微調整するときに使います。
 
-#### 使用できる音声ファイル
+#### 使用できる音声・動画ファイル
 
 `file` には `public/` からの相対パスを書きます（日本語ファイル名もそのまま指定可。`encodeURI` は不要）。
 
@@ -289,7 +297,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 - SFX: `public/sfx/`
 - BGM: `public/bgm/`
-- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS`）
+- Movie: `public/movie/`
+- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `MOVIE_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS`）
 
 #### 話者
 
@@ -351,7 +360,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_intro.start"},
       "end": {"ref": "speech_intro.end"},
       "props": {
-        "variant": "question",
+        "position": "center",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ?\n "
       }
     },
@@ -361,7 +371,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_ja.start"},
       "end": {"ref": "speech_ja.end"},
       "props": {
-        "variant": "question",
+        "position": "center",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？"
       }
     },
@@ -371,7 +382,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_reply.start"},
       "end": {"ref": "speech_reply.end"},
       "props": {
-        "variant": "question_anchor",
+        "position": "top",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？"
       }
     },
@@ -381,7 +393,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_reply.start"},
       "end": {"ref": "speech_reply.end"},
       "props": {
-        "variant": "answer",
+        "position": "center",
+        "variant": "primary",
         "text": "Un petit.\n "
       }
     },
@@ -402,8 +415,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - BGM と最初のセリフは動画開始と同時（アリスは笑顔。`[cheerful]` は音声の口調）
 - 2 つ目のセリフは 1 つ目の終了後に開始
 - パチュリーの返答はジト目
-- 字幕は `question`（紹介）→ `question_anchor`（お題）＋ `answer`（返答）で表示
-- 仏語 speech 中は `フランス語\n` （改行＋スペース）、日本語 speech 中は `フランス語\n日本語` を表示。anchor は `フランス語 /\n日本語`
+- 字幕は `position: center` + `variant: secondary`（紹介）→ `position: top` + `variant: secondary`（お題）＋ `position: center` + `variant: primary`（返答）で表示
+- 仏語 speech 中は `フランス語\n` （改行＋スペース）、日本語 speech 中は `フランス語\n日本語` を表示。top のお題は `フランス語 /\n日本語`
 - 効果音は 1 つ目のセリフ開始から 0.2 秒後（重なり再生）
 
 #### LLM 向けルール
