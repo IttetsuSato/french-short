@@ -6,27 +6,29 @@ import {SPEAKER_IDS} from './constants';
 import type {
   ScriptBgmEvent,
   ScriptEvent,
+  ScriptMovieEvent,
   ScriptSfxEvent,
   ScriptSpeechEvent,
   ScriptStartRef,
   ScriptSubtitleEvent,
   SpeakerId,
+  SubtitlePosition,
   SubtitleVariant,
   VideoScript,
 } from './types';
 
 const EXPRESSION_ID_SET = new Set<string>(EXPRESSION_IDS);
-const SUBTITLE_VARIANTS = new Set<SubtitleVariant>([
-  'question',
-  'question_anchor',
-  'answer',
-]);
+const SUBTITLE_POSITIONS = new Set<SubtitlePosition>(['top', 'center']);
+const SUBTITLE_VARIANTS = new Set<SubtitleVariant>(['primary', 'secondary']);
 
 const isSpeakerId = (value: string): value is SpeakerId =>
   SPEAKER_IDS.has(value as SpeakerId);
 
 const isExpressionId = (value: string): value is ExpressionId =>
   EXPRESSION_ID_SET.has(value);
+
+const isSubtitlePosition = (value: string): value is SubtitlePosition =>
+  SUBTITLE_POSITIONS.has(value as SubtitlePosition);
 
 const isSubtitleVariant = (value: string): value is SubtitleVariant =>
   SUBTITLE_VARIANTS.has(value as SubtitleVariant);
@@ -138,6 +140,15 @@ const parseSubtitleEvent = (
     throw new Error(`Missing props.text at ${context} (${id})`);
   }
 
+  if (
+    typeof props.position !== 'string' ||
+    !isSubtitlePosition(props.position)
+  ) {
+    throw new Error(
+      `Invalid props.position "${String(props.position)}" at ${context} (${id}). Use: ${[...SUBTITLE_POSITIONS].join(', ')}`,
+    );
+  }
+
   if (typeof props.variant !== 'string' || !isSubtitleVariant(props.variant)) {
     throw new Error(
       `Invalid props.variant "${String(props.variant)}" at ${context} (${id}). Use: ${[...SUBTITLE_VARIANTS].join(', ')}`,
@@ -150,6 +161,7 @@ const parseSubtitleEvent = (
     start: parseStartRef(raw.start, `${context}.start`),
     end: parseStartRef(raw.end, `${context}.end`),
     props: {
+      position: props.position,
       variant: props.variant,
       text: props.text,
     },
@@ -159,8 +171,8 @@ const parseSubtitleEvent = (
 const parseAudioEvent = (
   raw: Record<string, unknown>,
   index: number,
-  component: 'Bgm' | 'Sfx',
-): ScriptBgmEvent | ScriptSfxEvent => {
+  component: 'Bgm' | 'Sfx' | 'Movie',
+): ScriptBgmEvent | ScriptSfxEvent | ScriptMovieEvent => {
   const context = `events[${index}]`;
   const id = requireId(raw, context);
   const props = requireProps(raw, context, id);
@@ -193,10 +205,20 @@ const parseEvent = (value: unknown, index: number): ScriptEvent => {
       return parseSpeechEvent(value, index);
     case 'Subtitle':
       return parseSubtitleEvent(value, index);
-    case 'Bgm':
-      return parseAudioEvent(value, index, 'Bgm');
+    case 'Bgm': {
+      const bgm = parseAudioEvent(value, index, 'Bgm');
+      if (value.end !== undefined) {
+        return {
+          ...bgm,
+          end: parseStartRef(value.end, `events[${index}].end`),
+        };
+      }
+      return bgm;
+    }
     case 'Sfx':
       return parseAudioEvent(value, index, 'Sfx');
+    case 'Movie':
+      return parseAudioEvent(value, index, 'Movie');
     default:
       throw new Error(
         `Unknown component "${value.component}" at events[${index}]`,

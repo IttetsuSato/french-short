@@ -7,6 +7,7 @@ export const HEIGHT = 1920;
 /** 音声未生成時のプレビュー用デフォルト尺 */
 export const DEFAULT_SPEECH_DURATION_SECONDS = 3;
 export const DEFAULT_SFX_DURATION_SECONDS = 1;
+export const DEFAULT_MOVIE_DURATION_SECONDS = 3;
 
 export const SPEAKER_IDS = new Set<SpeakerId>(['alice', 'patchouli']);
 
@@ -36,6 +37,7 @@ export const SPEAKER_DISPLAY: Record<
 
 export const BGM_VOLUME = 0.35;
 export const SFX_VOLUME = 0.85;
+export const MOVIE_VOLUME = 0.8;
 
 export const SAFE_AREA = {
   top: 300,
@@ -44,17 +46,13 @@ export const SAFE_AREA = {
 };
 
 export const SUBTITLE_VARIANT_STYLE = {
-  question: {
-    backgroundColor: '#ffffff',
-    color: '#000000',
-  },
-  question_anchor: {
-    backgroundColor: '#ffffff',
-    color: '#000000',
-  },
-  answer: {
+  primary: {
     backgroundColor: '#000000',
     color: '#ffffff',
+  },
+  secondary: {
+    backgroundColor: '#ffffff',
+    color: '#000000',
   },
 } as const;
 
@@ -101,8 +99,16 @@ export const AUDIO_ASSETS = {
   },
 } as const;
 
+/** 台本で参照できる動画アセット（public/ 以下の相対パス。日本語ファイル名可） */
+export const MOVIE_ASSETS = {
+  explosionPunchline: 'movie/bakuhatsu.mp4',
+} as const;
+
 /** 台本の sfx.file に使えるパス一覧 */
 export const SFX_FILE_PATHS = Object.values(AUDIO_ASSETS.sfx);
 
 /** 台本の bgm.file に使えるパス一覧 */
 export const BGM_FILE_PATHS = Object.values(AUDIO_ASSETS.bgm);
+
+/** 台本の movie.file に使えるパス一覧 */
+export const MOVIE_FILE_PATHS = Object.values(MOVIE_ASSETS);

@@ -16,7 +16,11 @@ export const Subtitle: React.FC<EventViewProps<ResolvedSubtitleEvent>> = ({
       durationInFrames={durationInFrames}
       layout="none"
     >
-      <SubtitleView text={event.props.text} variant={event.props.variant} />
+      <SubtitleView
+        text={event.props.text}
+        position={event.props.position}
+        variant={event.props.variant}
+      />
     </EventFrame>
   );
 };

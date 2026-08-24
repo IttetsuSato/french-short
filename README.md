@@ -37,8 +37,10 @@ manifest/
   <timestamp>.json                 # 動画生成用の冪等な宣言（台本 + 音声ファイル参照）
 cli/
   generate-voiceover.ts            # ElevenLabs 音声生成
+  regenerate-voiceover.ts          # 特定 Speech id の音声だけ再生成
   remotion-cli.ts                  # Studio / render（--manifest 対応）
   extract-character-parts.ts       # PSD → パーツ PNG
+  lib/synthesize-speech.ts         # ElevenLabs TTS 共通
 src/
   compositions/FrenchShort.tsx     # メインコンポジション
   components/
@@ -46,7 +48,7 @@ src/
       Alice.tsx / Patchouli.tsx         # 顔のみ（config → CharacterFace）
       AliceFull.tsx / PatchouliFull.tsx # 全身立ち絵
       characterFace/                    # レイヤー合成・表情解決・口パク
-    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx + registry）
+    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx / Movie + registry）
     stage/                         # 合成固定（Background / CharacterStage）
     Subtitle.tsx                   # 字幕 UI（Subtitle イベントが利用）
   lib/
@@ -87,6 +89,17 @@ npm run generate:voiceover -- scripts/my-script.json
 - `manifest/<id>.json` — 動画生成用の冪等な宣言（台本と Speech の `props.audioFile` など音声参照を含む）
 - `public/voiceover/<id>/*.mp3` — セリフごとの音声（ファイル名はイベント ID）
 - 同一 generate 内で `speaker` + `text` が同じものは API を 1 回だけ呼び、各イベント ID の MP3 に書き出す（APIリクエスト削減のため）
+
+特定の Speech id の音声だけ再生成（既存 manifest が必要。無い場合は失敗して終了）:
+
+```bash
+npm run regenerate:voiceover -- speech_01
+npm run regenerate:voiceover -- --manifest=20260809-040046 speech_03
+```
+
+- 対象: `manifest/<id>.json` と `public/voiceover/<id>/<speech-id>.mp3` のみ更新
+- `manifest/<id>.json` が無い場合はエラーメッセージを出して終了
+- 台本（`sourceScript`）に同 id があれば、そちらの文言で再生成する
 
 ### 開発
 
@@ -154,7 +167,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | プロパティ       | 説明                                          |
 | ----------- | ------------------------------------------- |
 | `id`        | イベント ID（一意）                                 |
-| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx`       |
+| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx` / `Movie` |
 | `start`     | 開始位置（参照 + 任意の `offset`）                     |
 | `end`       | 終了位置（`Subtitle` のみ必須。形式は `start` と同じ）       |
 | `props`     | コンポーネント固有のパラメータ                             |
@@ -168,29 +181,62 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `props`        | 説明                                      |
 | -------------- | --------------------------------------- |
 | `speaker`      | 話者 ID（`alice` / `patchouli`）            |
-| `text`         | 読み上げテキスト                                |
-| `expression`   | （任意）表情 ID。省略時はキャラのデフォルト                 |
+| `text`         | 読み上げテキスト。ElevenLabs の audio tags をインラインで書いてよい |
+| `expression`   | （任意）表情 ID。省略時はキャラのデフォルト。声の演技は audio tags 側 |
 
+
+##### audio tags（ElevenLabs v3）
+
+`Speech` の `text` は `eleven_v3` にそのまま渡る。角括弧の **audio tags** は、感情・口調・笑いなどの演技指示として読まれ、基本的には読み上げられない。許可リストはなく、**聴覚的な**自然言語なら自由に書いてよい（enum ではない）。
+
+字幕の `text` には書かない（画面に出る）。立ち絵の表情は `expression`、声の演技は audio tags。両方使ってよい。
+
+```text
+[cheerful] Où est la gare ?
+[surprised] ん、、？ここ？[confused] ここって、、壁だよ？
+```
+
+よく使う例（非網羅。類似の言い回しも可）:
+
+| 種類 | 例 |
+| --- | --- |
+| 感情・口調 | `[happy]` `[cheerful]` `[sad]` `[excited]` `[angry]` `[annoyed]` `[surprised]` `[confused]` `[curious]` `[sarcastic]` `[mischievously]` `[thoughtful]` `[whispers]` `[shouts]` `[softly]` |
+| 非言語 | `[laughs]` `[chuckles]` `[sighs]` `[clears throat]` `[exhales]` |
+| 間 | `[short pause]` `[long pause]`（多用すると不安定になりやすい。基本は `...` や句読点） |
+
+避けること:
+
+- 視覚だけの指示（`[grinning]` `[standing]` `[pacing]`）や `[music]`
+- SSML（v3 は非対応。ポーズは `...` や改行）
+- 銃声・拍手などの効果音タグ。効果音は `Sfx` イベントを使う
+
+効き方は Voice の感情レンジと `stability` に依存する。詳細は [Eleven v3 prompting](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices#prompting-eleven-v3)。実例は `scripts/ou-est-la-gare.json`。
 
 #### `Subtitle`
 
 画面に出す字幕。表示区間は `start` と `end` の両方で指定します。
 
 
-| `props`   | 説明                                                |
-| --------- | ------------------------------------------------- |
-| `variant` | 見た目の種類（`question` / `question_anchor` / `answer`） |
-| `text`    | 表示テキスト                                            |
+| `props`     | 説明                                    |
+| ----------- | ------------------------------------- |
+| `position`  | 配置（`top` / `center`）                  |
+| `variant`   | 見た目（`primary` / `secondary`）          |
+| `text`      | 表示テキスト                                |
 
 
-##### `variant`
+##### `position` / `variant`
 
 
-| `variant`         | 見た目                                               |
-| ----------------- | ------------------------------------------------- |
-| `question`        | 画面上半分の大きな白いボックスに黒文字（質問の紹介）                        |
-| `question_anchor` | 右上の小さな白いボックスに黒文字（お題として常時表示）。文言は `フランス語 /\n日本語` 形式 |
-| `answer`          | 画面上半分の大きな黒いボックスに白文字                               |
+| `position` | 配置                         |
+| ---------- | -------------------------- |
+| `center`   | 画面中央（セリフ字幕）                |
+| `top`      | 画面上部（お題として常時表示）            |
+
+
+| `variant`   | 見た目                      |
+| ----------- | ------------------------ |
+| `primary`   | 黒背景に白文字                  |
+| `secondary` | 白背景に黒文字                  |
 
 
 #### `expression`（表情）
@@ -219,13 +265,17 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `osoroshii` | 恐ろしい子…！ |
 
 
-#### `Bgm` / `Sfx`
+#### `Bgm` / `Sfx` / `Movie`
 
 
-| `props` | 説明                                    |
-| ------- | ------------------------------------- |
-| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`） |
+| `props` | 説明                                                          |
+| ------- | ----------------------------------------------------------- |
+| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`, `movie/bakuhatsu.mp4`） |
 
+
+`Movie` はフル画面で動画クリップを再生します（尺は動画ファイルから自動解決）。締めのオチ映像などに使います。
+
+`Bgm` は任意で `end` を指定できます（形式は `start` と同じ）。省略時は動画末尾まで鳴り続けます。爆発オチの直前で止めたいときは `"end": {"ref": "movie_01.start"}` のように書きます。
 
 #### `start` / `end`（時刻参照）
 
@@ -241,7 +291,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 `offset`（秒）で前後にずらせます。効果音をセリフと重ねるときや、字幕の表示区間を微調整するときに使います。
 
-#### 使用できる音声ファイル
+#### 使用できる音声・動画ファイル
 
 `file` には `public/` からの相対パスを書きます（日本語ファイル名もそのまま指定可。`encodeURI` は不要）。
 
@@ -249,7 +299,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 - SFX: `public/sfx/`
 - BGM: `public/bgm/`
-- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS`）
+- Movie: `public/movie/`
+- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `MOVIE_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS`）
 
 #### 話者
 
@@ -283,7 +334,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "props": {
         "speaker": "alice",
         "expression": "smile",
-        "text": "Quelle taille, s'il vous plaît ?"
+        "text": "[cheerful] Quelle taille, s'il vous plaît ?"
       }
     },
     {
@@ -311,7 +362,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_intro.start"},
       "end": {"ref": "speech_intro.end"},
       "props": {
-        "variant": "question",
+        "position": "center",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ?\n "
       }
     },
@@ -321,7 +373,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_ja.start"},
       "end": {"ref": "speech_ja.end"},
       "props": {
-        "variant": "question",
+        "position": "center",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ?\nサイズはどうしますか？"
       }
     },
@@ -331,7 +384,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_reply.start"},
       "end": {"ref": "speech_reply.end"},
       "props": {
-        "variant": "question_anchor",
+        "position": "top",
+        "variant": "secondary",
         "text": "Quelle taille, s'il vous plaît ? /\nサイズはどうしますか？"
       }
     },
@@ -341,7 +395,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
       "start": {"ref": "speech_reply.start"},
       "end": {"ref": "speech_reply.end"},
       "props": {
-        "variant": "answer",
+        "position": "center",
+        "variant": "primary",
         "text": "Un petit.\n "
       }
     },
@@ -359,11 +414,11 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 この例では:
 
-- BGM と最初のセリフは動画開始と同時（アリスは笑顔）
+- BGM と最初のセリフは動画開始と同時（アリスは笑顔。`[cheerful]` は音声の口調）
 - 2 つ目のセリフは 1 つ目の終了後に開始
 - パチュリーの返答はジト目
-- 字幕は `question`（紹介）→ `question_anchor`（お題）＋ `answer`（返答）で表示
-- 仏語 speech 中は `フランス語\n` （改行＋スペース）、日本語 speech 中は `フランス語\n日本語` を表示。anchor は `フランス語 /\n日本語`
+- 字幕は `position: center` + `variant: secondary`（紹介）→ `position: top` + `variant: secondary`（お題）＋ `position: center` + `variant: primary`（返答）で表示
+- 仏語 speech 中は `フランス語\n` （改行＋スペース）、日本語 speech 中は `フランス語\n日本語` を表示。top のお題は `フランス語 /\n日本語`
 - 効果音は 1 つ目のセリフ開始から 0.2 秒後（重なり再生）
 
 #### LLM 向けルール
@@ -374,4 +429,6 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - イベント同士の関係は `start.ref`（字幕は `end.ref` も）で表現する
 - 画面に出す文言は `Subtitle` イベントとして別途出力する（`Speech` だけでは字幕にならない）
 - 並列な演出は独立したイベントとして出力する
+- `Speech.text` には ElevenLabs の audio tags（`[cheerful]` など）を使ってよい。字幕の `text` には書かない
+- 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag は使わない
 

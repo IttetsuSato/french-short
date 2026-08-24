@@ -1,6 +1,7 @@
 import {
-  DEFAULT_SPEECH_DURATION_SECONDS,
+  DEFAULT_MOVIE_DURATION_SECONDS,
   DEFAULT_SFX_DURATION_SECONDS,
+  DEFAULT_SPEECH_DURATION_SECONDS,
 } from './constants';
 import {detectLanguage} from './detect-language';
 import type {
@@ -97,9 +98,12 @@ export const resolveTimeline = (
   speechDurations: DurationMap = {},
   sfxDurations: DurationMap = {},
   speechAudioFiles: Record<string, string> = {},
+  movieDurations: DurationMap = {},
 ): ResolvedEvent[] => {
   const durations = new Map<string, number>();
-  const timelineEvents = script.events.filter((event) => !isSubtitleEvent(event));
+  const timelineEvents = script.events.filter(
+    (event) => !isSubtitleEvent(event),
+  );
   const subtitleEvents = script.events.filter(isSubtitleEvent);
 
   for (const event of timelineEvents) {
@@ -115,6 +119,14 @@ export const resolveTimeline = (
       durations.set(
         event.id,
         sfxDurations[event.id] ?? DEFAULT_SFX_DURATION_SECONDS,
+      );
+      continue;
+    }
+
+    if (event.component === 'Movie') {
+      durations.set(
+        event.id,
+        movieDurations[event.id] ?? DEFAULT_MOVIE_DURATION_SECONDS,
       );
     }
   }
@@ -163,6 +175,7 @@ export const resolveTimeline = (
         startSeconds,
         durationSeconds: durations.get(event.id)!,
         props: {
+          position: event.props.position,
           variant: event.props.variant,
           text: event.props.text,
         },
@@ -181,14 +194,49 @@ export const resolveTimeline = (
       };
     }
 
-    return {
-      id: event.id,
-      component: 'Bgm',
-      startSeconds,
-      props: {
-        file: event.props.file,
-      },
-    };
+    if (event.component === 'Movie') {
+      return {
+        id: event.id,
+        component: 'Movie',
+        startSeconds,
+        durationSeconds: durations.get(event.id)!,
+        props: {
+          file: event.props.file,
+        },
+      };
+    }
+
+    if (event.component === 'Bgm') {
+      if (event.end) {
+        const endSeconds = resolveStartSeconds(event.end, starts, durations);
+        if (endSeconds <= startSeconds) {
+          throw new Error(
+            `Bgm "${event.id}" end (${endSeconds}) must be after start (${startSeconds})`,
+          );
+        }
+
+        return {
+          id: event.id,
+          component: 'Bgm',
+          startSeconds,
+          durationSeconds: endSeconds - startSeconds,
+          props: {
+            file: event.props.file,
+          },
+        };
+      }
+
+      return {
+        id: event.id,
+        component: 'Bgm',
+        startSeconds,
+        props: {
+          file: event.props.file,
+        },
+      };
+    }
+
+    throw new Error(`Unhandled event component: ${(event as ScriptEvent).component}`);
   });
 };
 

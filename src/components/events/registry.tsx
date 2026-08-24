@@ -4,6 +4,7 @@ import type {
   ScriptComponentName,
 } from '../../lib/types';
 import {Bgm} from './Bgm';
+import {Movie} from './Movie';
 import {Sfx} from './Sfx';
 import {Speech} from './Speech';
 import {Subtitle} from './Subtitle';
@@ -20,6 +21,7 @@ export const EVENT_COMPONENTS: EventComponentMap = {
   Subtitle,
   Bgm,
   Sfx,
+  Movie,
 };
 
 export const secondsToFrames = (seconds: number, fps: number): number =>
@@ -32,6 +34,10 @@ export const getEventDurationInFrames = (
   compositionDurationInFrames: number,
 ): number => {
   if (event.component === 'Bgm') {
+    if (event.durationSeconds !== undefined) {
+      return secondsToFrames(event.durationSeconds, fps);
+    }
+
     return Math.max(compositionDurationInFrames - from, 1);
   }
 

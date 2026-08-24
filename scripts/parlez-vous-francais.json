@@ -336,8 +336,9 @@
         "ref": "video.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Parlez-vous français ?\n "
+        "variant": "secondary",
+        "text": "Parlez-vous français ?\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.start"
@@ -350,8 +351,9 @@
         "ref": "speech_02.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Parlez-vous français ?\nフランス語話せますか？"
+        "variant": "secondary",
+        "text": "Parlez-vous français ?\nフランス語話せますか？",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.end"
@@ -364,8 +366,9 @@
         "ref": "speech_03.start"
       },
       "props": {
-        "variant": "question_anchor",
-        "text": "Parlez-vous français ?\nフランス語話せますか？"
+        "variant": "secondary",
+        "text": "Parlez-vous français ?\nフランス語話せますか？",
+        "position": "top"
       },
       "end": {
         "ref": "sfx_07.end"
@@ -378,8 +381,9 @@
         "ref": "speech_04.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Oui, je parle.\nはい、話せます"
+        "variant": "primary",
+        "text": "Oui, je parle.\nはい、話せます",
+        "position": "center"
       },
       "end": {
         "ref": "speech_05.end"
@@ -392,8 +396,9 @@
         "ref": "speech_07.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Non, je ne parle pas.\nいいえ、話せません"
+        "variant": "primary",
+        "text": "Non, je ne parle pas.\nいいえ、話せません",
+        "position": "center"
       },
       "end": {
         "ref": "speech_08.end"
@@ -406,8 +411,9 @@
         "ref": "speech_10.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Non, mais je parle japonais.\n日本語なら話せます"
+        "variant": "primary",
+        "text": "Non, mais je parle japonais.\n日本語なら話せます",
+        "position": "center"
       },
       "end": {
         "ref": "speech_11.end"
@@ -420,8 +426,9 @@
         "ref": "speech_13.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Non, mais je parle anglais.\n英語なら話せます"
+        "variant": "primary",
+        "text": "Non, mais je parle anglais.\n英語なら話せます",
+        "position": "center"
       },
       "end": {
         "ref": "speech_14.end"
@@ -434,8 +441,9 @@
         "ref": "speech_16.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Non, mais je parle italien.\nイタリア語なら話せます"
+        "variant": "primary",
+        "text": "Non, mais je parle italien.\nイタリア語なら話せます",
+        "position": "center"
       },
       "end": {
         "ref": "speech_17.end"
@@ -448,8 +456,9 @@
         "ref": "speech_19.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Non, mais je parle aïnou.\nアイヌ語なら話せます"
+        "variant": "primary",
+        "text": "Non, mais je parle aïnou.\nアイヌ語なら話せます",
+        "position": "center"
       },
       "end": {
         "ref": "speech_20.end"

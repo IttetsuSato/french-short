@@ -23,8 +23,9 @@
         "ref": "speech_01.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\ndefault\n通常（default）"
+        "variant": "primary",
+        "text": "アリス\ndefault\n通常（default）",
+        "position": "center"
       }
     },
     {
@@ -49,8 +50,9 @@
         "ref": "speech_02.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\njito\nジト目（jito）"
+        "variant": "primary",
+        "text": "アリス\njito\nジト目（jito）",
+        "position": "center"
       }
     },
     {
@@ -75,8 +77,9 @@
         "ref": "speech_03.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsmile\n笑顔（smile）"
+        "variant": "primary",
+        "text": "アリス\nsmile\n笑顔（smile）",
+        "position": "center"
       }
     },
     {
@@ -101,8 +104,9 @@
         "ref": "speech_04.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nangry\n怒り（angry）"
+        "variant": "primary",
+        "text": "アリス\nangry\n怒り（angry）",
+        "position": "center"
       }
     },
     {
@@ -127,8 +131,9 @@
         "ref": "speech_05.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsurprised\n驚き（surprised）"
+        "variant": "primary",
+        "text": "アリス\nsurprised\n驚き（surprised）",
+        "position": "center"
       }
     },
     {
@@ -153,8 +158,9 @@
         "ref": "speech_06.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsad\n悲しみ（sad）"
+        "variant": "primary",
+        "text": "アリス\nsad\n悲しみ（sad）",
+        "position": "center"
       }
     },
     {
@@ -179,8 +185,9 @@
         "ref": "speech_07.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsmug\nニヤつき（smug）"
+        "variant": "primary",
+        "text": "アリス\nsmug\nニヤつき（smug）",
+        "position": "center"
       }
     },
     {
@@ -205,8 +212,9 @@
         "ref": "speech_08.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nblush\n照れ・赤らめ（blush）"
+        "variant": "primary",
+        "text": "アリス\nblush\n照れ・赤らめ（blush）",
+        "position": "center"
       }
     },
     {
@@ -231,8 +239,9 @@
         "ref": "speech_09.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\npale\n青ざめ（pale）"
+        "variant": "primary",
+        "text": "アリス\npale\n青ざめ（pale）",
+        "position": "center"
       }
     },
     {
@@ -257,8 +266,9 @@
         "ref": "speech_10.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nred\n真っ赤（red）"
+        "variant": "primary",
+        "text": "アリス\nred\n真っ赤（red）",
+        "position": "center"
       }
     },
     {
@@ -283,8 +293,9 @@
         "ref": "speech_11.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsparkle\nキラキラ（sparkle）"
+        "variant": "primary",
+        "text": "アリス\nsparkle\nキラキラ（sparkle）",
+        "position": "center"
       }
     },
     {
@@ -309,8 +320,9 @@
         "ref": "speech_12.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nheart\nハート目（heart）"
+        "variant": "primary",
+        "text": "アリス\nheart\nハート目（heart）",
+        "position": "center"
       }
     },
     {
@@ -335,8 +347,9 @@
         "ref": "speech_13.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nnervous\n動揺（nervous）"
+        "variant": "primary",
+        "text": "アリス\nnervous\n動揺（nervous）",
+        "position": "center"
       }
     },
     {
@@ -361,8 +374,9 @@
         "ref": "speech_14.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nsmug_tear\nニヤ泣き（smug_tear）"
+        "variant": "primary",
+        "text": "アリス\nsmug_tear\nニヤ泣き（smug_tear）",
+        "position": "center"
       }
     },
     {
@@ -387,8 +401,9 @@
         "ref": "speech_15.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\ngaunt\nげっそり（gaunt）"
+        "variant": "primary",
+        "text": "アリス\ngaunt\nげっそり（gaunt）",
+        "position": "center"
       }
     },
     {
@@ -413,8 +428,9 @@
         "ref": "speech_16.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nnikkori\nにっこり（nikkori）"
+        "variant": "primary",
+        "text": "アリス\nnikkori\nにっこり（nikkori）",
+        "position": "center"
       }
     },
     {
@@ -439,8 +455,9 @@
         "ref": "speech_17.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\ndark\n暗黒（dark）"
+        "variant": "primary",
+        "text": "アリス\ndark\n暗黒（dark）",
+        "position": "center"
       }
     },
     {
@@ -465,8 +482,9 @@
         "ref": "speech_18.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nbump\nたんこぶ（bump）"
+        "variant": "primary",
+        "text": "アリス\nbump\nたんこぶ（bump）",
+        "position": "center"
       }
     },
     {
@@ -491,8 +509,9 @@
         "ref": "speech_19.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "アリス\nosoroshii\n恐ろしい子（osoroshii）"
+        "variant": "primary",
+        "text": "アリス\nosoroshii\n恐ろしい子（osoroshii）",
+        "position": "center"
       }
     },
     {
@@ -517,8 +536,9 @@
         "ref": "speech_20.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\ndefault\n通常（default）"
+        "variant": "primary",
+        "text": "パチュリー\ndefault\n通常（default）",
+        "position": "center"
       }
     },
     {
@@ -543,8 +563,9 @@
         "ref": "speech_21.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\njito\nジト目（jito）"
+        "variant": "primary",
+        "text": "パチュリー\njito\nジト目（jito）",
+        "position": "center"
       }
     },
     {
@@ -569,8 +590,9 @@
         "ref": "speech_22.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsmile\n笑顔（smile）"
+        "variant": "primary",
+        "text": "パチュリー\nsmile\n笑顔（smile）",
+        "position": "center"
       }
     },
     {
@@ -595,8 +617,9 @@
         "ref": "speech_23.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nangry\n怒り（angry）"
+        "variant": "primary",
+        "text": "パチュリー\nangry\n怒り（angry）",
+        "position": "center"
       }
     },
     {
@@ -621,8 +644,9 @@
         "ref": "speech_24.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsurprised\n驚き（surprised）"
+        "variant": "primary",
+        "text": "パチュリー\nsurprised\n驚き（surprised）",
+        "position": "center"
       }
     },
     {
@@ -647,8 +671,9 @@
         "ref": "speech_25.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsad\n悲しみ（sad）"
+        "variant": "primary",
+        "text": "パチュリー\nsad\n悲しみ（sad）",
+        "position": "center"
       }
     },
     {
@@ -673,8 +698,9 @@
         "ref": "speech_26.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsmug\nニヤつき（smug）"
+        "variant": "primary",
+        "text": "パチュリー\nsmug\nニヤつき（smug）",
+        "position": "center"
       }
     },
     {
@@ -699,8 +725,9 @@
         "ref": "speech_27.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nblush\n照れ・赤らめ（blush）"
+        "variant": "primary",
+        "text": "パチュリー\nblush\n照れ・赤らめ（blush）",
+        "position": "center"
       }
     },
     {
@@ -725,8 +752,9 @@
         "ref": "speech_28.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\npale\n青ざめ（pale）"
+        "variant": "primary",
+        "text": "パチュリー\npale\n青ざめ（pale）",
+        "position": "center"
       }
     },
     {
@@ -751,8 +779,9 @@
         "ref": "speech_29.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nred\n真っ赤（red）"
+        "variant": "primary",
+        "text": "パチュリー\nred\n真っ赤（red）",
+        "position": "center"
       }
     },
     {
@@ -777,8 +806,9 @@
         "ref": "speech_30.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsparkle\nキラキラ（sparkle）"
+        "variant": "primary",
+        "text": "パチュリー\nsparkle\nキラキラ（sparkle）",
+        "position": "center"
       }
     },
     {
@@ -803,8 +833,9 @@
         "ref": "speech_31.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nheart\nハート目（heart）"
+        "variant": "primary",
+        "text": "パチュリー\nheart\nハート目（heart）",
+        "position": "center"
       }
     },
     {
@@ -829,8 +860,9 @@
         "ref": "speech_32.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nnervous\n動揺（nervous）"
+        "variant": "primary",
+        "text": "パチュリー\nnervous\n動揺（nervous）",
+        "position": "center"
       }
     },
     {
@@ -855,8 +887,9 @@
         "ref": "speech_33.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nsmug_tear\nニヤ泣き（smug_tear）"
+        "variant": "primary",
+        "text": "パチュリー\nsmug_tear\nニヤ泣き（smug_tear）",
+        "position": "center"
       }
     },
     {
@@ -881,8 +914,9 @@
         "ref": "speech_34.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\ngaunt\nげっそり（gaunt）"
+        "variant": "primary",
+        "text": "パチュリー\ngaunt\nげっそり（gaunt）",
+        "position": "center"
       }
     },
     {
@@ -907,8 +941,9 @@
         "ref": "speech_35.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nnikkori\nにっこり（nikkori）"
+        "variant": "primary",
+        "text": "パチュリー\nnikkori\nにっこり（nikkori）",
+        "position": "center"
       }
     },
     {
@@ -933,8 +968,9 @@
         "ref": "speech_36.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\ndark\n暗黒（dark）"
+        "variant": "primary",
+        "text": "パチュリー\ndark\n暗黒（dark）",
+        "position": "center"
       }
     },
     {
@@ -959,8 +995,9 @@
         "ref": "speech_37.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nbump\nたんこぶ（bump）"
+        "variant": "primary",
+        "text": "パチュリー\nbump\nたんこぶ（bump）",
+        "position": "center"
       }
     },
     {
@@ -985,8 +1022,9 @@
         "ref": "speech_38.end"
       },
       "props": {
-        "variant": "answer",
-        "text": "パチュリー\nosoroshii\n恐ろしい子（osoroshii）"
+        "variant": "primary",
+        "text": "パチュリー\nosoroshii\n恐ろしい子（osoroshii）",
+        "position": "center"
       }
     }
   ]

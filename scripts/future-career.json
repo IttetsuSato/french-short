@@ -352,8 +352,9 @@
         "ref": "speech_01.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Tu veux être quoi plus tard ?\n "
+        "variant": "secondary",
+        "text": "Tu veux être quoi plus tard ?\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_01.end"
@@ -366,8 +367,9 @@
         "ref": "speech_02.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Tu veux être quoi plus tard ?\n将来何になりたいの？"
+        "variant": "secondary",
+        "text": "Tu veux être quoi plus tard ?\n将来何になりたいの？",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.end"
@@ -380,8 +382,9 @@
         "ref": "speech_03.start"
       },
       "props": {
-        "variant": "question_anchor",
-        "text": "Tu veux être quoi plus tard ? /\n将来何になりたいの？"
+        "variant": "secondary",
+        "text": "Tu veux être quoi plus tard ? /\n将来何になりたいの？",
+        "position": "top"
       },
       "end": {
         "ref": "sfx_07.end"
@@ -394,8 +397,9 @@
         "ref": "speech_04.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Fonctionnaire à Kagoshima.\n "
+        "variant": "primary",
+        "text": "Fonctionnaire à Kagoshima.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_04.end"
@@ -408,8 +412,9 @@
         "ref": "speech_05.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Fonctionnaire à Kagoshima.\n鹿児島の公務員です。"
+        "variant": "primary",
+        "text": "Fonctionnaire à Kagoshima.\n鹿児島の公務員です。",
+        "position": "center"
       },
       "end": {
         "ref": "speech_05.end"
@@ -422,8 +427,9 @@
         "ref": "speech_07.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Médecin en chirurgie esthétique.\n "
+        "variant": "primary",
+        "text": "Médecin en chirurgie esthétique.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_07.end"
@@ -436,8 +442,9 @@
         "ref": "speech_08.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Médecin en chirurgie esthétique.\n美容整形のお医者さんです。"
+        "variant": "primary",
+        "text": "Médecin en chirurgie esthétique.\n美容整形のお医者さんです。",
+        "position": "center"
       },
       "end": {
         "ref": "speech_08.end"
@@ -450,8 +457,9 @@
         "ref": "speech_10.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Artisan de yakiniku-sushi.\n "
+        "variant": "primary",
+        "text": "Artisan de yakiniku-sushi.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_10.end"
@@ -464,8 +472,9 @@
         "ref": "speech_11.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Artisan de yakiniku-sushi.\n焼肉寿司の職人です。"
+        "variant": "primary",
+        "text": "Artisan de yakiniku-sushi.\n焼肉寿司の職人です。",
+        "position": "center"
       },
       "end": {
         "ref": "speech_11.end"
@@ -478,8 +487,9 @@
         "ref": "speech_13.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Athlète pro de la gym à la radio.\n "
+        "variant": "primary",
+        "text": "Athlète pro de la gym à la radio.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_13.end"
@@ -492,8 +502,9 @@
         "ref": "speech_14.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Athlète pro de la gym à la radio.\nラジオ体操のプロ選手です。"
+        "variant": "primary",
+        "text": "Athlète pro de la gym à la radio.\nラジオ体操のプロ選手です。",
+        "position": "center"
       },
       "end": {
         "ref": "speech_14.end"
@@ -506,8 +517,9 @@
         "ref": "speech_16.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Pain de mie aux oreilles trop exagérées.\n "
+        "variant": "primary",
+        "text": "Pain de mie aux oreilles trop exagérées.\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_16.end"
@@ -520,8 +532,9 @@
         "ref": "speech_17.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Pain de mie aux oreilles trop exagérées.\n耳を誇張しすぎた食パンマンです。"
+        "variant": "primary",
+        "text": "Pain de mie aux oreilles trop exagérées.\n耳を誇張しすぎた食パンマンです。",
+        "position": "center"
       },
       "end": {
         "ref": "speech_17.end"
@@ -534,8 +547,9 @@
         "ref": "speech_19.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "YouTubeur～～ !\n "
+        "variant": "primary",
+        "text": "YouTubeur～～ !\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_19.end"
@@ -548,8 +562,9 @@
         "ref": "speech_20.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "YouTubeur～～ !\nYouTuber～～"
+        "variant": "primary",
+        "text": "YouTubeur～～ !\nYouTuber～～",
+        "position": "center"
       },
       "end": {
         "ref": "speech_20.end"

@@ -268,8 +268,9 @@
         "ref": "video.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Où est la gare ?\n "
+        "variant": "secondary",
+        "text": "Où est la gare ?\n ",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.start"
@@ -282,8 +283,9 @@
         "ref": "speech_02.start"
       },
       "props": {
-        "variant": "question",
-        "text": "Où est la gare ?\n駅はどこですか？"
+        "variant": "secondary",
+        "text": "Où est la gare ?\n駅はどこですか？",
+        "position": "center"
       },
       "end": {
         "ref": "speech_02.end"
@@ -296,8 +298,9 @@
         "ref": "speech_03.start"
       },
       "props": {
-        "variant": "question_anchor",
-        "text": "Où est la gare ?\n駅はどこですか？"
+        "variant": "secondary",
+        "text": "Où est la gare ?\n駅はどこですか？",
+        "position": "top"
       },
       "end": {
         "ref": "sfx_05.end"
@@ -310,8 +313,9 @@
         "ref": "speech_04.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "C'est par là.\nあっちです"
+        "variant": "primary",
+        "text": "C'est par là.\nあっちです",
+        "position": "center"
       },
       "end": {
         "ref": "speech_05.end"
@@ -324,8 +328,9 @@
         "ref": "speech_07.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Tournez à droite là-bas.\nあそこを右です"
+        "variant": "primary",
+        "text": "Tournez à droite là-bas.\nあそこを右です",
+        "position": "center"
       },
       "end": {
         "ref": "speech_08.end"
@@ -338,8 +343,9 @@
         "ref": "speech_10.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Tournez à gauche au prochain feu.\n次の信号を左です"
+        "variant": "primary",
+        "text": "Tournez à gauche au prochain feu.\n次の信号を左です",
+        "position": "center"
       },
       "end": {
         "ref": "speech_11.end"
@@ -352,8 +358,9 @@
         "ref": "speech_13.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "C'est ici.\nここです"
+        "variant": "primary",
+        "text": "C'est ici.\nここです",
+        "position": "center"
       },
       "end": {
         "ref": "speech_15.start"
@@ -366,8 +373,9 @@
         "ref": "speech_15.start"
       },
       "props": {
-        "variant": "answer",
-        "text": "Foncez dans ce mur! Allez!\nこの壁に突っ込んで！\nせーの！"
+        "variant": "primary",
+        "text": "Foncez dans ce mur! Allez!\nこの壁に突っ込んで！\nせーの！",
+        "position": "center"
       },
       "end": {
         "ref": "speech_16.end"
