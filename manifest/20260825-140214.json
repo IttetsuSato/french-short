@@ -1,0 +1,338 @@
+{
+  "compositionId": "FrenchShort",
+  "generatedAt": "2026-08-25T14:02:14.113Z",
+  "sourceScript": "scripts/a-votre-sante.json",
+  "script": {
+    "version": 2,
+    "events": [
+      {
+        "id": "bgm_main",
+        "component": "Bgm",
+        "start": {
+          "ref": "video.start"
+        },
+        "props": {
+          "file": "bgm/andriih-paris-france-music-571620.mp3"
+        },
+        "end": {
+          "ref": "movie_01.start"
+        }
+      },
+      {
+        "id": "speech_01",
+        "component": "Speech",
+        "start": {
+          "ref": "video.start"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] フランス語で乾杯ってなんて言うの？",
+          "expression": "smile",
+          "audioFile": "speech_01.mp3"
+        }
+      },
+      {
+        "id": "speech_02",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] À votre santé !",
+          "expression": "smile",
+          "audioFile": "speech_02.mp3"
+        }
+      },
+      {
+        "id": "speech_03",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[cheerful] 直訳するとみんなの健康に！って意味だね。練習してみよう！",
+          "expression": "smile",
+          "audioFile": "speech_03.mp3"
+        }
+      },
+      {
+        "id": "sfx_02",
+        "component": "Sfx",
+        "start": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "file": "sfx/ピコッ.mp3"
+        }
+      },
+      {
+        "id": "speech_04",
+        "component": "Speech",
+        "start": {
+          "ref": "sfx_02.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] 今日も頑張った！ビール飲もう！",
+          "expression": "smile",
+          "audioFile": "speech_04.mp3"
+        }
+      },
+      {
+        "id": "speech_05",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] À votre santé !",
+          "expression": "smile",
+          "audioFile": "speech_05.mp3"
+        }
+      },
+      {
+        "id": "speech_06",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] 二次会はワインバーに来たよ",
+          "expression": "default",
+          "audioFile": "speech_06.mp3"
+        }
+      },
+      {
+        "id": "speech_07",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] À votre santé !",
+          "expression": "smile",
+          "audioFile": "speech_07.mp3"
+        }
+      },
+      {
+        "id": "speech_08",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] 朝までカラオケで飲むぞ〜！",
+          "expression": "surprised",
+          "audioFile": "speech_08.mp3"
+        }
+      },
+      {
+        "id": "speech_09",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] À votre santé !",
+          "expression": "smug",
+          "audioFile": "speech_09.mp3"
+        }
+      },
+      {
+        "id": "speech_10",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[annoyed][anguished] 健康からかけ離れてるよ〜",
+          "expression": "nervous",
+          "audioFile": "speech_10.mp3"
+        }
+      },
+      {
+        "id": "movie_01",
+        "component": "Movie",
+        "start": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "file": "movie/bakuhatsu.mp4"
+        }
+      },
+      {
+        "id": "subtitle_anchor",
+        "component": "Subtitle",
+        "start": {
+          "ref": "video.start"
+        },
+        "end": {
+          "ref": "movie_01.end"
+        },
+        "props": {
+          "position": "top",
+          "variant": "secondary",
+          "text": "フランス語で何て言う？\n「乾杯」"
+        }
+      },
+      {
+        "id": "subtitle_01",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_01.start"
+        },
+        "end": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "Comment dit-on « 乾杯 » en français ?"
+        }
+      },
+      {
+        "id": "subtitle_02",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_02.start"
+        },
+        "end": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "À votre santé !"
+        }
+      },
+      {
+        "id": "subtitle_03",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_03.start"
+        },
+        "end": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "直訳すると\n「みんなの健康に！」"
+        }
+      },
+      {
+        "id": "subtitle_04",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_04.start"
+        },
+        "end": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "On a bien travaillé aujourd'hui ! On boit une bière !"
+        }
+      },
+      {
+        "id": "subtitle_05",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_05.start"
+        },
+        "end": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "À votre santé !"
+        }
+      },
+      {
+        "id": "subtitle_06",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_06.start"
+        },
+        "end": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "Pour l'after, on est au bar à vin."
+        }
+      },
+      {
+        "id": "subtitle_07",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_07.start"
+        },
+        "end": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "À votre santé !"
+        }
+      },
+      {
+        "id": "subtitle_08",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_08.start"
+        },
+        "end": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "On boit au karaoké jusqu'au matin !"
+        }
+      },
+      {
+        "id": "subtitle_09",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_09.start"
+        },
+        "end": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "À votre santé !"
+        }
+      },
+      {
+        "id": "subtitle_10",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_10.start"
+        },
+        "end": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "position": "center",
+          "variant": "primary",
+          "text": "C'est loin d'être la santé~"
+        }
+      }
+    ]
+  }
+}
