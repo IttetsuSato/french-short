@@ -83,7 +83,7 @@ npm run generate:voiceover
 npm run generate:voiceover -- scripts/my-script.json
 ```
 
-生成先:
+生成先（いずれも Git 管理。別環境では `git pull` 後に `npm run render` だけで同じ成果物を得られる）:
 
 - `manifest/<YYYYMMDD-HHmmss>.json` + `public/voiceover/<YYYYMMDD-HHmmss>/*.mp3`
 - `manifest/<id>.json` — 動画生成用の冪等な宣言（台本と Speech の `props.audioFile` など音声参照を含む）

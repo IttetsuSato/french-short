@@ -1,0 +1,1074 @@
+{
+  "compositionId": "FrenchShort",
+  "generatedAt": "2026-08-24T00:34:43.940Z",
+  "sourceScript": "scripts/expression-gallery.json",
+  "script": {
+    "version": 2,
+    "events": [
+      {
+        "id": "speech_01",
+        "component": "Speech",
+        "start": {
+          "ref": "video.start"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 通常（default）",
+          "expression": "default",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_01",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_01.start"
+        },
+        "end": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\ndefault\n通常（default）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_02",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / ジト目（jito）",
+          "expression": "jito",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_02",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_02.start"
+        },
+        "end": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\njito\nジト目（jito）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_03",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 笑顔（smile）",
+          "expression": "smile",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_03",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_03.start"
+        },
+        "end": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsmile\n笑顔（smile）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_04",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 怒り（angry）",
+          "expression": "angry",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_04",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_04.start"
+        },
+        "end": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nangry\n怒り（angry）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_05",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 驚き（surprised）",
+          "expression": "surprised",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_05",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_05.start"
+        },
+        "end": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsurprised\n驚き（surprised）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_06",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 悲しみ（sad）",
+          "expression": "sad",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_06",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_06.start"
+        },
+        "end": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsad\n悲しみ（sad）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_07",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / ニヤつき（smug）",
+          "expression": "smug",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_07",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_07.start"
+        },
+        "end": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsmug\nニヤつき（smug）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_08",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 照れ・赤らめ（blush）",
+          "expression": "blush",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_08",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_08.start"
+        },
+        "end": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nblush\n照れ・赤らめ（blush）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_09",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 青ざめ（pale）",
+          "expression": "pale",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_09",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_09.start"
+        },
+        "end": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\npale\n青ざめ（pale）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_10",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 真っ赤（red）",
+          "expression": "red",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_10",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_10.start"
+        },
+        "end": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nred\n真っ赤（red）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_11",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / キラキラ（sparkle）",
+          "expression": "sparkle",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_11",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_11.start"
+        },
+        "end": {
+          "ref": "speech_11.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsparkle\nキラキラ（sparkle）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_12",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_11.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / ハート目（heart）",
+          "expression": "heart",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_12",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_12.start"
+        },
+        "end": {
+          "ref": "speech_12.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nheart\nハート目（heart）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_13",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_12.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 動揺（nervous）",
+          "expression": "nervous",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_13",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_13.start"
+        },
+        "end": {
+          "ref": "speech_13.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nnervous\n動揺（nervous）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_14",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_13.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / ニヤ泣き（smug_tear）",
+          "expression": "smug_tear",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_14",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_14.start"
+        },
+        "end": {
+          "ref": "speech_14.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nsmug_tear\nニヤ泣き（smug_tear）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_15",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_14.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / げっそり（gaunt）",
+          "expression": "gaunt",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_15",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_15.start"
+        },
+        "end": {
+          "ref": "speech_15.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\ngaunt\nげっそり（gaunt）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_16",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_15.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / にっこり（nikkori）",
+          "expression": "nikkori",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_16",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_16.start"
+        },
+        "end": {
+          "ref": "speech_16.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nnikkori\nにっこり（nikkori）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_17",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_16.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 暗黒（dark）",
+          "expression": "dark",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_17",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_17.start"
+        },
+        "end": {
+          "ref": "speech_17.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\ndark\n暗黒（dark）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_18",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_17.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / たんこぶ（bump）",
+          "expression": "bump",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_18",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_18.start"
+        },
+        "end": {
+          "ref": "speech_18.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nbump\nたんこぶ（bump）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_19",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_18.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "アリス / 恐ろしい子（osoroshii）",
+          "expression": "osoroshii",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_19",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_19.start"
+        },
+        "end": {
+          "ref": "speech_19.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "アリス\nosoroshii\n恐ろしい子（osoroshii）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_20",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_19.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 通常（default）",
+          "expression": "default",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_20",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_20.start"
+        },
+        "end": {
+          "ref": "speech_20.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\ndefault\n通常（default）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_21",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_20.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / ジト目（jito）",
+          "expression": "jito",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_21",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_21.start"
+        },
+        "end": {
+          "ref": "speech_21.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\njito\nジト目（jito）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_22",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_21.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 笑顔（smile）",
+          "expression": "smile",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_22",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_22.start"
+        },
+        "end": {
+          "ref": "speech_22.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsmile\n笑顔（smile）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_23",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_22.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 怒り（angry）",
+          "expression": "angry",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_23",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_23.start"
+        },
+        "end": {
+          "ref": "speech_23.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nangry\n怒り（angry）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_24",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_23.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 驚き（surprised）",
+          "expression": "surprised",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_24",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_24.start"
+        },
+        "end": {
+          "ref": "speech_24.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsurprised\n驚き（surprised）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_25",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_24.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 悲しみ（sad）",
+          "expression": "sad",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_25",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_25.start"
+        },
+        "end": {
+          "ref": "speech_25.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsad\n悲しみ（sad）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_26",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_25.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / ニヤつき（smug）",
+          "expression": "smug",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_26",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_26.start"
+        },
+        "end": {
+          "ref": "speech_26.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsmug\nニヤつき（smug）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_27",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_26.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 照れ・赤らめ（blush）",
+          "expression": "blush",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_27",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_27.start"
+        },
+        "end": {
+          "ref": "speech_27.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nblush\n照れ・赤らめ（blush）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_28",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_27.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 青ざめ（pale）",
+          "expression": "pale",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_28",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_28.start"
+        },
+        "end": {
+          "ref": "speech_28.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\npale\n青ざめ（pale）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_29",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_28.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 真っ赤（red）",
+          "expression": "red",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_29",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_29.start"
+        },
+        "end": {
+          "ref": "speech_29.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nred\n真っ赤（red）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_30",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_29.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / キラキラ（sparkle）",
+          "expression": "sparkle",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_30",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_30.start"
+        },
+        "end": {
+          "ref": "speech_30.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsparkle\nキラキラ（sparkle）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_31",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_30.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / ハート目（heart）",
+          "expression": "heart",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_31",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_31.start"
+        },
+        "end": {
+          "ref": "speech_31.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nheart\nハート目（heart）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_32",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_31.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 動揺（nervous）",
+          "expression": "nervous",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_32",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_32.start"
+        },
+        "end": {
+          "ref": "speech_32.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nnervous\n動揺（nervous）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_33",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_32.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / ニヤ泣き（smug_tear）",
+          "expression": "smug_tear",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_33",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_33.start"
+        },
+        "end": {
+          "ref": "speech_33.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nsmug_tear\nニヤ泣き（smug_tear）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_34",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_33.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / げっそり（gaunt）",
+          "expression": "gaunt",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_34",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_34.start"
+        },
+        "end": {
+          "ref": "speech_34.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\ngaunt\nげっそり（gaunt）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_35",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_34.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / にっこり（nikkori）",
+          "expression": "nikkori",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_35",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_35.start"
+        },
+        "end": {
+          "ref": "speech_35.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nnikkori\nにっこり（nikkori）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_36",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_35.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 暗黒（dark）",
+          "expression": "dark",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_36",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_36.start"
+        },
+        "end": {
+          "ref": "speech_36.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\ndark\n暗黒（dark）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_37",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_36.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / たんこぶ（bump）",
+          "expression": "bump",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_37",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_37.start"
+        },
+        "end": {
+          "ref": "speech_37.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nbump\nたんこぶ（bump）",
+          "position": "center"
+        }
+      },
+      {
+        "id": "speech_38",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_37.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "パチュリー / 恐ろしい子（osoroshii）",
+          "expression": "osoroshii",
+          "audioFile": "silence-2s.wav"
+        }
+      },
+      {
+        "id": "subtitle_38",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_38.start"
+        },
+        "end": {
+          "ref": "speech_38.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "パチュリー\nosoroshii\n恐ろしい子（osoroshii）",
+          "position": "center"
+        }
+      }
+    ]
+  }
+}

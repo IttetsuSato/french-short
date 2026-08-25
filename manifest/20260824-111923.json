@@ -1,0 +1,335 @@
+{
+  "compositionId": "FrenchShort",
+  "generatedAt": "2026-08-24T02:19:23.031Z",
+  "sourceScript": "scripts/gros-sel.json",
+  "script": {
+    "version": 2,
+    "events": [
+      {
+        "id": "bgm_main",
+        "component": "Bgm",
+        "start": {
+          "ref": "video.start"
+        },
+        "props": {
+          "file": "bgm/andriih-paris-france-music-571620.mp3"
+        }
+      },
+      {
+        "id": "speech_01",
+        "component": "Speech",
+        "start": {
+          "ref": "video.start"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] フランス語で粗塩ってなんて言うの？",
+          "expression": "smile",
+          "audioFile": "speech_01.mp3"
+        }
+      },
+      {
+        "id": "speech_02",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] Gros sel.",
+          "expression": "smile",
+          "audioFile": "speech_02.mp3"
+        }
+      },
+      {
+        "id": "speech_03",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[cheerful] なるほど、それじゃあ実際に使ってみましょう！",
+          "expression": "smile",
+          "audioFile": "speech_03.mp3"
+        }
+      },
+      {
+        "id": "sfx_02",
+        "component": "Sfx",
+        "start": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "file": "sfx/ピコッ.mp3"
+        }
+      },
+      {
+        "id": "speech_04",
+        "component": "Speech",
+        "start": {
+          "ref": "sfx_02.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[curious] おすすめの調味料は？",
+          "expression": "smile",
+          "audioFile": "speech_04.mp3"
+        }
+      },
+      {
+        "id": "speech_05",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] Gros sel.",
+          "expression": "smug",
+          "audioFile": "speech_05.mp3"
+        }
+      },
+      {
+        "id": "speech_06",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[confused] おすすめの洗顔フォームは？",
+          "expression": "nervous",
+          "audioFile": "speech_06.mp3"
+        }
+      },
+      {
+        "id": "speech_07",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] Gros sel.",
+          "expression": "smug",
+          "audioFile": "speech_07.mp3"
+        }
+      },
+      {
+        "id": "speech_08",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[shy] 好きな男性のタイプは？",
+          "expression": "blush",
+          "audioFile": "speech_08.mp3"
+        }
+      },
+      {
+        "id": "speech_09",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "speaker": "patchouli",
+          "text": "[eager french] Gros sel.",
+          "expression": "heart",
+          "audioFile": "speech_09.mp3"
+        }
+      },
+      {
+        "id": "speech_10",
+        "component": "Speech",
+        "start": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "speaker": "alice",
+          "text": "[annoyed] 塩分の取りすぎで、むくんじゃ[emphasized]うよ～",
+          "expression": "jito",
+          "audioFile": "speech_10.mp3"
+        }
+      },
+      {
+        "id": "movie_01",
+        "component": "Movie",
+        "start": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "file": "movie/bakuhatsu.mp4"
+        }
+      },
+      {
+        "id": "subtitle_anchor",
+        "component": "Subtitle",
+        "start": {
+          "ref": "video.start"
+        },
+        "end": {
+          "ref": "movie_01.end"
+        },
+        "props": {
+          "variant": "secondary",
+          "text": "フランス語で粗塩\n何て言う？",
+          "position": "top"
+        }
+      },
+      {
+        "id": "subtitle_01",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_01.start"
+        },
+        "end": {
+          "ref": "speech_01.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Comment dit-on « 粗塩 » en français ?",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_02",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_02.start"
+        },
+        "end": {
+          "ref": "speech_02.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Gros sel.",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_03",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_03.start"
+        },
+        "end": {
+          "ref": "speech_03.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Essayons de l'utiliser !",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_04",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_04.start"
+        },
+        "end": {
+          "ref": "speech_04.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Quel assaisonnement recommandez-vous ?",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_05",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_05.start"
+        },
+        "end": {
+          "ref": "speech_05.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Gros sel.",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_06",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_06.start"
+        },
+        "end": {
+          "ref": "speech_06.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Quelle mousse nettoyante recommandez-vous ?",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_07",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_07.start"
+        },
+        "end": {
+          "ref": "speech_07.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Gros sel.",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_08",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_08.start"
+        },
+        "end": {
+          "ref": "speech_08.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Quel type d'homme aimes-tu ?",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_09",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_09.start"
+        },
+        "end": {
+          "ref": "speech_09.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Gros sel.",
+          "position": "center"
+        }
+      },
+      {
+        "id": "subtitle_10",
+        "component": "Subtitle",
+        "start": {
+          "ref": "speech_10.start"
+        },
+        "end": {
+          "ref": "speech_10.end"
+        },
+        "props": {
+          "variant": "primary",
+          "text": "Avec trop de sel, tu vas gonfler～",
+          "position": "center"
+        }
+      }
+    ]
+  }
+}
