@@ -31,38 +31,21 @@ flowchart TD
 ### プロジェクト構成
 
 ```
-scripts/
-  <name>.json                      # 各動画の台本
-manifest/
-  <timestamp>.json                 # 動画生成用の冪等な宣言（台本 + 音声ファイル参照）
-cli/
-  generate-voiceover.ts            # ElevenLabs 音声生成
-  regenerate-voiceover.ts          # 特定 Speech id の音声だけ再生成
-  remotion-cli.ts                  # Studio / render（--manifest 対応）
-  extract-character-parts.ts       # PSD → パーツ PNG
-  lib/synthesize-speech.ts         # ElevenLabs TTS 共通
+scripts/                           # 各動画の台本（JSON）
+manifest/                          # 動画生成用の冪等な宣言（台本 + 音声ファイル参照）
+cli/                               # 音声生成・Studio / render・キャラクター抽出
 src/
   compositions/FrenchShort.tsx     # メインコンポジション
   components/
-    character/
-      Alice.tsx / Patchouli.tsx         # 顔のみ（config → CharacterFace）
-      AliceFull.tsx / PatchouliFull.tsx # 全身立ち絵
-      characterFace/                    # レイヤー合成・表情解決・口パク
-    events/                        # 台本の component から指定（Speech / Subtitle / Bgm / Sfx / Movie + registry）
-    stage/                         # 合成固定（Background / CharacterStage）
-    Subtitle.tsx                   # 字幕 UI（Subtitle イベントが利用）
-  lib/
-    parse-script.ts                # JSON パーサー
-    resolve-timeline.ts            # タイムライン解決
-    load-manifest.ts               # manifest props の検証・音声パス解決
-    constants.ts                   # 定数・音声アセットパス
+    character/                     # 立ち絵（顔のみ / 全身）
+    events/                        # Speech / Subtitle / Bgm / Sfx / Movie
+    stage/                         # Background / CharacterStage
+  lib/                             # 台本パース・タイムライン解決・manifest 読み込み
 public/
   assets/characters/               # PSD・抽出済みパーツ PNG
-  voiceover/
-    sample/                        # デフォルト音声
-    <timestamp>/                   # 生成ランの mp3
-  sfx/                             # 効果音 MP3
-  bgm/                             # BGM MP3
+  voiceover/                       # 生成したセリフ音声
+  sfx/                             # 効果音
+  bgm/                             # BGM
 ```
 
 ### セットアップ
@@ -431,4 +414,12 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - 並列な演出は独立したイベントとして出力する
 - `Speech.text` には ElevenLabs の audio tags（`[cheerful]` など）を使ってよい。字幕の `text` には書かない
 - 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag は使わない
+
+## Why ElevenLabs
+
+- [ElevenLabs Documentation](https://elevenlabs.io/docs)
+
+## Why Remotion
+
+- [Remotion Documentation](https://www.remotion.dev/docs)
 
