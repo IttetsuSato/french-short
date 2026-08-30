@@ -167,7 +167,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | プロパティ       | 説明                                          |
 | ----------- | ------------------------------------------- |
 | `id`        | イベント ID（一意）                                 |
-| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx` / `Movie` |
+| `component` | `Speech` / `Subtitle` / `Bgm` / `Sfx` / `Movie` / `Background` |
 | `start`     | 開始位置（参照 + 任意の `offset`）                     |
 | `end`       | 終了位置（`Subtitle` のみ必須。形式は `start` と同じ）       |
 | `props`     | コンポーネント固有のパラメータ                             |
@@ -180,7 +180,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 
 | `props`        | 説明                                      |
 | -------------- | --------------------------------------- |
-| `speaker`      | 話者 ID（`alice` / `patchouli`）            |
+| `speaker`      | 話者 ID（`alice` / `patchouli` / `kenji`） |
 | `text`         | 読み上げテキスト。ElevenLabs の audio tags をインラインで書いてよい |
 | `expression`   | （任意）表情 ID。省略時はキャラのデフォルト。声の演技は audio tags 側 |
 
@@ -220,7 +220,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `props`     | 説明                                    |
 | ----------- | ------------------------------------- |
 | `position`  | 配置（`top` / `center`）                  |
-| `variant`   | 見た目（`primary` / `secondary`）          |
+| `variant`   | 見た目（`primary` / `secondary` / `tertiary`） |
 | `text`      | 表示テキスト                                |
 
 
@@ -237,6 +237,7 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | ----------- | ------------------------ |
 | `primary`   | 黒背景に白文字                  |
 | `secondary` | 白背景に黒文字                  |
+| `tertiary`  | 白文字のみ（背景なし）            |
 
 
 #### `expression`（表情）
@@ -265,21 +266,24 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | `osoroshii` | 恐ろしい子…！ |
 
 
-#### `Bgm` / `Sfx` / `Movie`
+#### `Bgm` / `Sfx` / `Movie` / `Background`
 
 
 | `props` | 説明                                                          |
 | ------- | ----------------------------------------------------------- |
-| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`, `movie/bakuhatsu.mp4`） |
+| `file`  | `public/` 以下の相対パス（例: `sfx/right.mp3`, `movie/bakuhatsu.mp4`, `assets/bg/izakaya_seat01.png`） |
 
 
 `Movie` はフル画面で動画クリップを再生します（尺は動画ファイルから自動解決）。締めのオチ映像などに使います。
 
 `Bgm` は任意で `end` を指定できます（形式は `start` と同じ）。省略時は動画末尾まで鳴り続けます。爆発オチの直前で止めたいときは `"end": {"ref": "movie_01.start"}` のように書きます。
 
+`Background` も同様に `start` / 任意の `end` で背景画像を指定します。台本に無い場合はデフォルト背景（エッフェル塔）を使います。
+
+
 #### `start` / `end`（時刻参照）
 
-秒数ではなく参照で指定します。`end` は `Subtitle` でのみ必須です。
+秒数ではなく参照で指定します。`end` は `Subtitle` で必須、`Bgm` / `Background` では任意です。
 
 
 | `ref` の値          | 意味          |
@@ -300,7 +304,8 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - SFX: `public/sfx/`
 - BGM: `public/bgm/`
 - Movie: `public/movie/`
-- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `MOVIE_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS`）
+- Background: `public/assets/bg/`
+- パス定数: `src/lib/constants.ts`（`AUDIO_ASSETS` / `MOVIE_ASSETS` / `BACKGROUND_ASSETS` / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS` / `BACKGROUND_FILE_PATHS`）
 
 #### 話者
 
@@ -309,9 +314,10 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 | ----------- | ----- | ------------ | --- |
 | `alice`     | アリス   | `AliceFull`    | `Alice` |
 | `patchouli` | パチュリー | `PatchouliFull` | `Patchouli` |
+| `kenji`     | ナレーター | なし（音声のみ） | — |
 
 
-立ち絵の位置はコンポジション側で固定されています。
+立ち絵の位置はコンポジション側で固定されています。`kenji` は場面転換などのナレーション用で、立ち絵は出ません。ナレーション中はアリス／パチュリーも非表示になります。`expression` は付けられません。Voice ID は `.env` の `ELEVENLABS_VOICE_ID_KENJI` です。
 
 #### 例
 
@@ -431,4 +437,5 @@ LLM には秒数を書かせず、イベント同士の関係（`start.ref` / �
 - 並列な演出は独立したイベントとして出力する
 - `Speech.text` には ElevenLabs の audio tags（`[cheerful]` など）を使ってよい。字幕の `text` には書かない
 - 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag は使わない
+- 場面転換は `speaker: kenji` の Speech で説明する（立ち絵なし、音声のみ。`expression` は付けない）
 

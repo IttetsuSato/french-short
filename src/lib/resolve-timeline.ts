@@ -236,6 +236,36 @@ export const resolveTimeline = (
       };
     }
 
+    if (event.component === 'Background') {
+      if (event.end) {
+        const endSeconds = resolveStartSeconds(event.end, starts, durations);
+        if (endSeconds <= startSeconds) {
+          throw new Error(
+            `Background "${event.id}" end (${endSeconds}) must be after start (${startSeconds})`,
+          );
+        }
+
+        return {
+          id: event.id,
+          component: 'Background',
+          startSeconds,
+          durationSeconds: endSeconds - startSeconds,
+          props: {
+            file: event.props.file,
+          },
+        };
+      }
+
+      return {
+        id: event.id,
+        component: 'Background',
+        startSeconds,
+        props: {
+          file: event.props.file,
+        },
+      };
+    }
+
     throw new Error(`Unhandled event component: ${(event as ScriptEvent).component}`);
   });
 };
@@ -244,7 +274,7 @@ export const getTimelineDurationSeconds = (events: ResolvedEvent[]): number => {
   let maxEnd = 0;
 
   for (const event of events) {
-    if (event.component === 'Bgm') {
+    if (event.component === 'Bgm' || event.component === 'Background') {
       continue;
     }
 

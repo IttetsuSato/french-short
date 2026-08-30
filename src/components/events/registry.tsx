@@ -4,6 +4,7 @@ import type {
   ScriptComponentName,
 } from '../../lib/types';
 import {Bgm} from './Bgm';
+import {Background} from './Background';
 import {Movie} from './Movie';
 import {Sfx} from './Sfx';
 import {Speech} from './Speech';
@@ -22,6 +23,7 @@ export const EVENT_COMPONENTS: EventComponentMap = {
   Bgm,
   Sfx,
   Movie,
+  Background,
 };
 
 export const secondsToFrames = (seconds: number, fps: number): number =>
@@ -33,7 +35,7 @@ export const getEventDurationInFrames = (
   fps: number,
   compositionDurationInFrames: number,
 ): number => {
-  if (event.component === 'Bgm') {
+  if (event.component === 'Bgm' || event.component === 'Background') {
     if (event.durationSeconds !== undefined) {
       return secondsToFrames(event.durationSeconds, fps);
     }

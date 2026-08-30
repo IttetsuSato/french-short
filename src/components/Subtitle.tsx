@@ -24,6 +24,7 @@ export const Subtitle: React.FC<SubtitleProps> = ({
 }) => {
   const variantStyle = SUBTITLE_VARIANT_STYLE[variant];
   const isTop = position === 'top';
+  const isPlain = variant === 'tertiary';
   const layout = isTop ? SUBTITLE_ANCHOR_LAYOUT : SUBTITLE_HERO_LAYOUT;
 
   const boxStyle: React.CSSProperties = {
@@ -43,15 +44,24 @@ export const Subtitle: React.FC<SubtitleProps> = ({
     lineHeight: 1.3,
     whiteSpace: 'pre-wrap',
     wordBreak: 'break-word',
-    padding: `${layout.paddingY}px ${layout.paddingX}px`,
-    borderRadius: layout.borderRadius,
+    ...(isPlain
+      ? {
+          padding: 0,
+          borderRadius: 0,
+          textShadow: '0 2px 8px rgba(0, 0, 0, 0.75)',
+        }
+      : {
+          padding: `${layout.paddingY}px ${layout.paddingX}px`,
+          borderRadius: layout.borderRadius,
+        }),
   };
 
   return (
     <AbsoluteFill
       style={{
         pointerEvents: 'none',
-        zIndex: isTop ? 5 : 10,
+        // Movie (zIndex 30) の上にも出せるよう top は高め
+        zIndex: isTop ? 40 : 10,
       }}
     >
       <div style={boxStyle}>{text}</div>

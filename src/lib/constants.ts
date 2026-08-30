@@ -1,4 +1,4 @@
-import type {SpeakerId} from './types';
+import type {CharacterSpeakerId, SpeakerId} from './types';
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -9,19 +9,33 @@ export const DEFAULT_SPEECH_DURATION_SECONDS = 3;
 export const DEFAULT_SFX_DURATION_SECONDS = 1;
 export const DEFAULT_MOVIE_DURATION_SECONDS = 3;
 
-export const SPEAKER_IDS = new Set<SpeakerId>(['alice', 'patchouli']);
+export const CHARACTER_SPEAKER_IDS = new Set<CharacterSpeakerId>([
+  'alice',
+  'patchouli',
+]);
+
+export const SPEAKER_IDS = new Set<SpeakerId>(['alice', 'patchouli', 'kenji']);
+
+export const isCharacterSpeaker = (
+  speaker: SpeakerId,
+): speaker is CharacterSpeakerId =>
+  CHARACTER_SPEAKER_IDS.has(speaker as CharacterSpeakerId);
+
+export const isNarratorSpeaker = (speaker: SpeakerId): boolean =>
+  speaker === 'kenji';
 
 /** .env の環境変数名（話者ごとの ElevenLabs Voice ID） */
 export const SPEAKER_VOICE_ENV: Record<SpeakerId, string> = {
   alice: 'ELEVENLABS_VOICE_ID_ALICE',
   patchouli: 'ELEVENLABS_VOICE_ID_PATCHOULI',
+  kenji: 'ELEVENLABS_VOICE_ID_KENJI',
 };
 
 export const ELEVENLABS_MODEL_ID = 'eleven_v3';
 
 export const SPEAKER_DISPLAY: Record<
   SpeakerId,
-  {name: string; side: 'left' | 'right'; color: string}
+  {name: string; side?: 'left' | 'right'; color: string}
 > = {
   alice: {
     name: 'アリス',
@@ -32,6 +46,10 @@ export const SPEAKER_DISPLAY: Record<
     name: 'パチュリー',
     side: 'right',
     color: '#9333ea',
+  },
+  kenji: {
+    name: 'ナレーター',
+    color: '#94a3b8',
   },
 };
 
@@ -53,6 +71,10 @@ export const SUBTITLE_VARIANT_STYLE = {
   secondary: {
     backgroundColor: '#ffffff',
     color: '#000000',
+  },
+  tertiary: {
+    backgroundColor: 'transparent',
+    color: '#ffffff',
   },
 } as const;
 
@@ -104,6 +126,12 @@ export const MOVIE_ASSETS = {
   explosionPunchline: 'movie/bakuhatsu.mp4',
 } as const;
 
+/** 台本で参照できる背景画像（public/ 以下の相対パス） */
+export const BACKGROUND_ASSETS = {
+  eiffelSunset: 'assets/bg/35061631_m.jpg',
+  izakayaSeat: 'assets/bg/izakaya_seat01.png',
+} as const;
+
 /** 台本の sfx.file に使えるパス一覧 */
 export const SFX_FILE_PATHS = Object.values(AUDIO_ASSETS.sfx);
 
@@ -112,3 +140,6 @@ export const BGM_FILE_PATHS = Object.values(AUDIO_ASSETS.bgm);
 
 /** 台本の movie.file に使えるパス一覧 */
 export const MOVIE_FILE_PATHS = Object.values(MOVIE_ASSETS);
+
+/** 台本の background.file に使えるパス一覧 */
+export const BACKGROUND_FILE_PATHS = Object.values(BACKGROUND_ASSETS);

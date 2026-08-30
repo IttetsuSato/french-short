@@ -15,6 +15,19 @@
       }
     },
     {
+      "id": "bg_main",
+      "component": "Background",
+      "start": {
+        "ref": "video.start"
+      },
+      "end": {
+        "ref": "movie_01.start"
+      },
+      "props": {
+        "file": "assets/bg/izakaya_seat01.png"
+      }
+    },
+    {
       "id": "speech_01",
       "component": "Speech",
       "start": {
@@ -30,7 +43,8 @@
       "id": "speech_02",
       "component": "Speech",
       "start": {
-        "ref": "speech_01.end"
+        "ref": "speech_01.end",
+        "offset": 0.2
       },
       "props": {
         "speaker": "patchouli",
@@ -68,7 +82,7 @@
       },
       "props": {
         "speaker": "alice",
-        "text": "[curious] 今日も頑張った！ビール飲もう！",
+        "text": "[cheerful] えーアリスです。本日はお集まりいただきありがとうございます。",
         "expression": "smile"
       }
     },
@@ -92,20 +106,21 @@
       },
       "props": {
         "speaker": "alice",
-        "text": "[curious] 二次会はワインバーに来たよ",
-        "expression": "default"
+        "text": "[annoyed] あ、ちょっと待って。えー、本日は楽しい時間を過ごしましょう！",
+        "expression": "jito"
       }
     },
     {
       "id": "speech_07",
       "component": "Speech",
       "start": {
-        "ref": "speech_06.end"
+        "ref": "speech_06.end",
+        "offset": -0.2
       },
       "props": {
         "speaker": "patchouli",
         "text": "[eager french] À votre santé !",
-        "expression": "smile"
+        "expression": "smug"
       }
     },
     {
@@ -116,8 +131,8 @@
       },
       "props": {
         "speaker": "alice",
-        "text": "[curious] 朝までカラオケで飲むぞ〜！",
-        "expression": "surprised"
+        "text": "[hurried][flustered] ちょっとまってね。[panicked] 皆さんグラスを持ってください！",
+        "expression": "nervous"
       }
     },
     {
@@ -140,8 +155,8 @@
       },
       "props": {
         "speaker": "alice",
-        "text": "[annoyed][anguished] 健康からかけ離れてるよ〜",
-        "expression": "nervous"
+        "text": "[flustered][anguished] いや挨拶が長くてごめん～！",
+        "expression": "surprised"
       }
     },
     {
@@ -161,11 +176,26 @@
         "ref": "video.start"
       },
       "end": {
-        "ref": "movie_01.end"
+        "ref": "movie_01.start"
       },
       "props": {
         "variant": "secondary",
         "text": "フランス語で何て言う？\n「乾杯」",
+        "position": "top"
+      }
+    },
+    {
+      "id": "subtitle_subscribe",
+      "component": "Subtitle",
+      "start": {
+        "ref": "movie_01.start"
+      },
+      "end": {
+        "ref": "movie_01.end"
+      },
+      "props": {
+        "variant": "tertiary",
+        "text": "チャンネル登録\nおねがいします！",
         "position": "top"
       }
     },
@@ -225,7 +255,7 @@
       },
       "props": {
         "variant": "primary",
-        "text": "On a bien travaillé aujourd'hui ! On boit une bière !",
+        "text": "Euh, je suis Alice. Merci d'être venus aujourd'hui.",
         "position": "center"
       }
     },
@@ -255,7 +285,7 @@
       },
       "props": {
         "variant": "primary",
-        "text": "Pour l'after, on est au bar à vin.",
+        "text": "Ah, attends un peu. Euh, passons un moment agréable!",
         "position": "center"
       }
     },
@@ -285,7 +315,7 @@
       },
       "props": {
         "variant": "primary",
-        "text": "On boit au karaoké jusqu'au matin !",
+        "text": "Attendez encore! Tout le monde, prenez vos verres!",
         "position": "center"
       }
     },
@@ -315,7 +345,7 @@
       },
       "props": {
         "variant": "primary",
-        "text": "C'est loin d'être la santé~",
+        "text": "Pardon, mon discours était trop long~",
         "position": "center"
       }
     }

@@ -30,9 +30,9 @@ disable-model-invocation: true
 - 声の演技は audio tags、立ち絵は `expression`。視覚だけの tag（`[grinning]` 等）は使わない。詳細は README「audio tags」
 - `props.expression` は任意。使う場合は許可 ID のみ
 - `props.position`（Subtitle）は `top` / `center` のみ
-- `props.variant`（Subtitle）は `primary` / `secondary` のみ（`primary` は黒背景白文字、`secondary` は白背景黒文字）
+- `props.variant`（Subtitle）は `primary` / `secondary` / `tertiary` のみ（`primary` は黒背景白文字、`secondary` は白背景黒文字、`tertiary` は白文字のみ）
 - セリフ字幕は `center`、お題として残すなら `top`
-- 仏語 speech に対応する字幕は `フランス語\n `（末尾は改行＋スペース）。日本語 speech に対応する字幕は `フランス語\n日本語`
+- 仏語 speech に対応する字幕は `フランス語\n `（末尾は改行＋スペース）。日本語 speech に対応する字幕は `フランス語\n日本語`。`kenji` の場面説明は日本語のみでよい
 - `position: top` のお題 `text` は `フランス語 /\n日本語` 形式（`/` の直後で改行）
 
 ## Schema
@@ -45,9 +45,9 @@ disable-model-invocation: true
 
 | component | props 必須 | props 任意 |
 | --- | --- | --- |
-| `Speech` | `speaker`, `text`（audio tags 可。字幕には書かない） | `expression` |
+| `Speech` | `speaker`, `text`（audio tags 可。字幕には書かない） | `expression`（`kenji` には付けない） |
 | `Subtitle` | `position`, `variant`, `text` | — |
-| `Bgm` / `Sfx` / `Movie` | `file` | — |
+| `Bgm` / `Sfx` / `Movie` / `Background` | `file` | — |
 
 `start` / `end`:
 
@@ -57,15 +57,16 @@ disable-model-invocation: true
 
 許可値:
 
-- `speaker`: `alice` | `patchouli`
+- `speaker`: `alice` | `patchouli` | `kenji`（ナレーター。立ち絵なし。`expression` 不可）
 - `position`: `top` | `center`
-- `variant`: `primary` | `secondary`
+- `variant`: `primary` | `secondary` | `tertiary`
 - `expression`: `default` | `jito` | `smile` | `angry` | `surprised` | `sad` | `smug` | `blush` | `pale` | `red` | `sparkle` | `heart` | `nervous` | `smug_tear` | `gaunt` | `nikkori` | `dark` | `bump` | `osoroshii`
 - `file`: `public/` を除いた相対パス。日本語ファイル名もそのまま指定可。台本で使う正規アセット:
   - SFX: `sfx/announcement.mp3`, `sfx/right.mp3`, `sfx/bomb2.mp3`, `sfx/「わぁーーっ♪」.mp3`, `sfx/ジャジャーン.mp3`, `sfx/ジャン！.mp3`, `sfx/ドンドンパフパフ.mp3`, `sfx/ピコッ.mp3`, `sfx/レベルアップ.mp3`, `sfx/中歓声.mp3`, `sfx/大歓声.mp3`, `sfx/決定ボタンを押す3.mp3`, `sfx/特大歓声.mp3`, `sfx/男声「オーッ！」.mp3`, `sfx/男衆「イエーイ！」.mp3`, `sfx/黄色い悲鳴.mp3`
   - BGM: `bgm/andriih-paris-france-music-571620.mp3`
   - Movie: `movie/bakuhatsu.mp4`
-  - 一覧の正典は README「使用できる音声・動画ファイル」と `src/lib/constants.ts` の `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS`
+  - Background: `assets/bg/35061631_m.jpg`, `assets/bg/izakaya_seat01.png`
+  - 一覧の正典は README「使用できる音声・動画ファイル」と `src/lib/constants.ts` の `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS` / `BACKGROUND_FILE_PATHS`
 
 JSON には `startSeconds` / `durationSeconds` / `language` / `audioFile` を書かない（解決後フィールド。`audioFile` は generate:voiceover の manifest スナップショットのみ）。
 
@@ -78,8 +79,10 @@ JSON には `startSeconds` / `durationSeconds` / `language` / `audioFile` を書
 3. **返答セット**: FR answer Speech + JA answer Speech（字幕も FR のみ → 両言語の順。返答は `center` + `primary`）
 4. **Sfx / Movie**: 正解・区切りは `right`、締めやオチは `bomb2` または `Movie`（爆発映像など）、冒頭は `announcement` など。重ならせるときは `offset`
 5. **Bgm**: 使うなら `video.start` から 1 本（尺は動画長に含めない）
+6. **Background**: 使うなら `Bgm` の近くに書く。`file` は `public/` 抜き。省略時はデフォルト背景
+7. **場面転換**: 会話の途中で場所が変わるときは `speaker: kenji` の Speech で説明する。ナレーション中は立ち絵が出ない
 
-ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `movie_01`, `bgm_main`
+ID 命名例: `speech_01`, `speech_scene_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `movie_01`, `bgm_main`, `bg_main`
 
 ## Workflow
 
@@ -107,16 +110,16 @@ ID 命名例: `speech_01`, `subtitle_01`, `subtitle_anchor`, `sfx_01`, `movie_01
 ```
 - [ ] version === 2 かつ events 非空
 - [ ] 全 id が一意
-- [ ] component が Speech | Subtitle | Bgm | Sfx | Movie のみ
+- [ ] component が Speech | Subtitle | Bgm | Sfx | Movie | Background のみ
 - [ ] 各イベントに props オブジェクトがある
-- [ ] speaker / expression / variant / position が許可値のみ
+- [ ] speaker / expression / variant / position が許可値のみ（`kenji` に `expression` を付けていない）
 - [ ] 全イベントに start.ref。Subtitle は end.ref もある
 - [ ] ref 先の eventId が存在する（video.start 以外）
 - [ ] 秒数フィールドを書いていない
 - [ ] Speech ごとに必要な Subtitle がある（画面に出す文言）
 - [ ] 字幕テキスト規約（FRのみ / 両言語 / top お題）が正しい。audio tags は Speech のみ（字幕に `[cheerful]` 等を書かない）
 - [ ] セリフは center、お題は top（必要な場合）
-- [ ] file パスが public/ 抜きで、README / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS` にある正規アセット
+- [ ] file パスが public/ 抜きで、README / `SFX_FILE_PATHS` / `BGM_FILE_PATHS` / `MOVIE_FILE_PATHS` / `BACKGROUND_FILE_PATHS` にある正規アセット
 ```
 
 任意の機械検証: パーサ相当で読み、失敗メッセージを直す。プロジェクト内では `parseScript` / Studio 読み込みで確認できる。

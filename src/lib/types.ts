@@ -1,6 +1,8 @@
 import type {ExpressionId} from '../components/character/characterFace/face-types';
 
-export type SpeakerId = 'alice' | 'patchouli';
+export type CharacterSpeakerId = 'alice' | 'patchouli';
+export type NarratorSpeakerId = 'kenji';
+export type SpeakerId = CharacterSpeakerId | NarratorSpeakerId;
 
 export type ScriptStartRef = {
   ref: 'video.start' | `${string}.start` | `${string}.end`;
@@ -8,14 +10,15 @@ export type ScriptStartRef = {
 };
 
 export type SubtitlePosition = 'top' | 'center';
-export type SubtitleVariant = 'primary' | 'secondary';
+export type SubtitleVariant = 'primary' | 'secondary' | 'tertiary';
 
 export type ScriptComponentName =
   | 'Speech'
   | 'Subtitle'
   | 'Bgm'
   | 'Sfx'
-  | 'Movie';
+  | 'Movie'
+  | 'Background';
 
 export type ScriptSpeechProps = {
   speaker: SpeakerId;
@@ -40,6 +43,10 @@ export type ScriptSfxProps = {
 };
 
 export type ScriptMovieProps = {
+  file: string;
+};
+
+export type ScriptBackgroundProps = {
   file: string;
 };
 
@@ -81,12 +88,22 @@ export type ScriptMovieEvent = {
   props: ScriptMovieProps;
 };
 
+export type ScriptBackgroundEvent = {
+  id: string;
+  component: 'Background';
+  start: ScriptStartRef;
+  /** 省略時は動画末尾まで。指定時はその参照まで表示 */
+  end?: ScriptStartRef;
+  props: ScriptBackgroundProps;
+};
+
 export type ScriptEvent =
   | ScriptSpeechEvent
   | ScriptSubtitleEvent
   | ScriptBgmEvent
   | ScriptSfxEvent
-  | ScriptMovieEvent;
+  | ScriptMovieEvent
+  | ScriptBackgroundEvent;
 
 export type VideoScript = {
   version: 2;
@@ -134,12 +151,22 @@ export type ResolvedMovieEvent = {
   props: ScriptMovieProps;
 };
 
+export type ResolvedBackgroundEvent = {
+  id: string;
+  component: 'Background';
+  startSeconds: number;
+  /** 省略時はコンポジション末尾まで */
+  durationSeconds?: number;
+  props: ScriptBackgroundProps;
+};
+
 export type ResolvedEvent =
   | ResolvedSpeechEvent
   | ResolvedSubtitleEvent
   | ResolvedBgmEvent
   | ResolvedSfxEvent
-  | ResolvedMovieEvent;
+  | ResolvedMovieEvent
+  | ResolvedBackgroundEvent;
 
 export type VoiceoverManifest = {
   compositionId: string;
