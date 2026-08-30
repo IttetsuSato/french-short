@@ -5,6 +5,7 @@ import {
 import {SPEAKER_IDS} from './constants';
 import type {
   ScriptBgmEvent,
+  ScriptBackgroundEvent,
   ScriptEvent,
   ScriptMovieEvent,
   ScriptSfxEvent,
@@ -19,7 +20,11 @@ import type {
 
 const EXPRESSION_ID_SET = new Set<string>(EXPRESSION_IDS);
 const SUBTITLE_POSITIONS = new Set<SubtitlePosition>(['top', 'center']);
-const SUBTITLE_VARIANTS = new Set<SubtitleVariant>(['primary', 'secondary']);
+const SUBTITLE_VARIANTS = new Set<SubtitleVariant>([
+  'primary',
+  'secondary',
+  'tertiary',
+]);
 
 const isSpeakerId = (value: string): value is SpeakerId =>
   SPEAKER_IDS.has(value as SpeakerId);
@@ -103,6 +108,12 @@ const parseSpeechEvent = (
   };
 
   if (props.expression !== undefined) {
+    if (props.speaker === 'kenji') {
+      throw new Error(
+        `props.expression is not allowed for narrator speaker kenji at ${context} (${id})`,
+      );
+    }
+
     if (
       typeof props.expression !== 'string' ||
       !isExpressionId(props.expression)
@@ -168,11 +179,14 @@ const parseSubtitleEvent = (
   };
 };
 
-const parseAudioEvent = (
+const parseAudioEvent = <T extends 'Bgm' | 'Sfx' | 'Movie' | 'Background'>(
   raw: Record<string, unknown>,
   index: number,
-  component: 'Bgm' | 'Sfx' | 'Movie',
-): ScriptBgmEvent | ScriptSfxEvent | ScriptMovieEvent => {
+  component: T,
+): Extract<
+  ScriptBgmEvent | ScriptSfxEvent | ScriptMovieEvent | ScriptBackgroundEvent,
+  {component: T}
+> => {
   const context = `events[${index}]`;
   const id = requireId(raw, context);
   const props = requireProps(raw, context, id);
@@ -188,7 +202,10 @@ const parseAudioEvent = (
     props: {
       file: props.file.trim(),
     },
-  };
+  } as Extract<
+    ScriptBgmEvent | ScriptSfxEvent | ScriptMovieEvent | ScriptBackgroundEvent,
+    {component: T}
+  >;
 };
 
 const parseEvent = (value: unknown, index: number): ScriptEvent => {
@@ -214,6 +231,16 @@ const parseEvent = (value: unknown, index: number): ScriptEvent => {
         };
       }
       return bgm;
+    }
+    case 'Background': {
+      const background = parseAudioEvent(value, index, 'Background');
+      if (value.end !== undefined) {
+        return {
+          ...background,
+          end: parseStartRef(value.end, `events[${index}].end`),
+        };
+      }
+      return background;
     }
     case 'Sfx':
       return parseAudioEvent(value, index, 'Sfx');

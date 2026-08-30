@@ -1,6 +1,6 @@
 import React from 'react';
 import {SAFE_AREA} from '../../lib/constants';
-import type {SpeakerId} from '../../lib/types';
+import type {CharacterSpeakerId} from '../../lib/types';
 import type {ExpressionId} from '../character/characterFace/face-types';
 import {AliceFull} from '../character/AliceFull';
 import {PatchouliFull} from '../character/PatchouliFull';
@@ -23,8 +23,8 @@ const PATCHOULI_STYLE: React.CSSProperties = {
 };
 
 type CharacterStageProps = {
-  activeSpeakers: SpeakerId[];
-  activeSpeaker?: SpeakerId;
+  activeSpeakers: CharacterSpeakerId[];
+  activeSpeaker?: CharacterSpeakerId;
   expression?: ExpressionId;
 };
 
